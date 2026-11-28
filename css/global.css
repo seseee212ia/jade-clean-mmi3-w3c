@@ -1127,7 +1127,7 @@ footer .description {
    ========================================================================== */
 @media (max-width: 991.98px) {
 
-    /* 1. MENU BURGER À 3 TRAITS IDENTIQUE AU W3C */
+    /* MENU BURGER À 3 TRAITS IDENTIQUE AU W3C */
     #mainNavbar .navbar-toggler,
     #mainNavbar .burger-btn {
         display: inline-flex !important;
@@ -1179,7 +1179,7 @@ footer .description {
         background-color: #241720 !important;
     }
 
-    /* 2. PREMIÈRE SECTION (HERO #home) : CONTENU ET TEXTES CENTRÉS */
+    /* PREMIÈRE SECTION (HERO #home) : CONTENU ET TEXTES CENTRÉS */
     #home,
     header.header#home,
     #home .container,
@@ -1231,7 +1231,7 @@ footer .description {
         text-align: center !important;
     }
 
-    /* 3. SECTION "PARLONS DE VOTRE ÉTABLISSEMENT" : MISE EN PAGE IDENTIQUE AU W3C */
+    /* SECTION "PARLONS DE VOTRE ÉTABLISSEMENT" : MISE EN PAGE IDENTIQUE AU W3C */
     .cta-section,
     section[class*="cta"] {
         padding-left: 1.25rem !important;
@@ -1287,7 +1287,7 @@ footer .description {
         text-align: center !important;
     }
 
-    /* 4. FOOTER : TOUS LES ÉLÉMENTS CENTRÉS COMME EN W3C */
+    /* FOOTER : TOUS LES ÉLÉMENTS CENTRÉS COMME EN W3C */
     footer,
     .site-footer,
     footer .container,
@@ -1342,7 +1342,7 @@ footer .description {
         text-align: center !important;
     }
 
-    /* 5. TOGGLE FLOTTANT MODE CLAIR / SOMBRE EN BAS À DROITE (COMME W3C) */
+    /* TOGGLE FLOTTANT MODE CLAIR / SOMBRE EN BAS À DROITE (COMME W3C) */
     .mobile-theme-fab {
         position: fixed !important;
         right: 16px !important;
