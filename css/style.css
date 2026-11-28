@@ -7409,12 +7409,10 @@ body.page-accueil .btn-cta-phone .phone-icon {
 }
 
 /* ==========================================================================
-   MENU MOBILE OUVERT W3C IDENTIQUE À LA VERSION BOOTSTRAP
+   MENU MOBILE OUVERT W3C (.main-nav) IDENTIQUE À LA VERSION BOOTSTRAP
    ========================================================================== */
 @media (max-width: 991.98px) {
-    .site-header .nav-menu,
-    .site-header .mobile-nav-overlay,
-    #mobileMenu {
+    .site-header .main-nav {
         position: fixed !important;
         inset: 0 !important;
         width: 100% !important;
@@ -7433,17 +7431,19 @@ body.page-accueil .btn-cta-phone .phone-icon {
         transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
-    .site-header.menu-open .nav-menu,
-    .site-header .nav-menu.active,
-    .site-header .nav-menu.open,
-    #mobileMenu.open,
-    #mobileMenu.active {
+    .site-header .main-nav.active {
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
     }
 
-    /* Barre supérieure du menu ouvert : Logo + Se connecter + Croix */
+    /* Masquer l'ancien bouton burger quand le menu est ouvert (remplacé par .w3c-mobile-menu-close) */
+    .site-header .burger-menu.active {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    /* Barre supérieure : Logo + Se connecter + Croix */
     .w3c-mobile-menu-header {
         display: flex;
         align-items: center;
@@ -7496,7 +7496,7 @@ body.page-accueil .btn-cta-phone .phone-icon {
         background: transparent;
         border: none;
         color: var(--jade-cream, #f5efe6);
-        font-size: 1.65rem;
+        font-size: 1.75rem;
         line-height: 1;
         cursor: pointer;
         padding: 0;
@@ -7516,9 +7516,8 @@ body.page-accueil .btn-cta-phone .phone-icon {
         margin: 0;
     }
 
-    /* Liste des pages en grand format serif */
-    .site-header .nav-menu ul,
-    .site-header .nav-links {
+    /* Liens de pages en grand format serif */
+    .site-header .main-nav ul {
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
@@ -7529,16 +7528,15 @@ body.page-accueil .btn-cta-phone .phone-icon {
         gap: 0 !important;
     }
 
-    .site-header .nav-menu li,
-    .site-header .nav-links li {
+    .site-header .main-nav li {
         width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         border-bottom: 1px solid var(--jade-line, hsla(312, 20%, 24%, 0.6)) !important;
     }
 
-    .site-header .nav-menu a,
-    .site-header .nav-links a {
+    .site-header .main-nav ul a,
+    .site-header .main-nav > a {
         display: block !important;
         width: 100% !important;
         padding: 1.15rem 0 !important;
@@ -7550,40 +7548,41 @@ body.page-accueil .btn-cta-phone .phone-icon {
         text-transform: none !important;
         color: var(--jade-cream, #f5efe6) !important;
         text-decoration: none !important;
-        transition: color 0.25s ease, padding-left 0.25s ease;
+        transition: color 0.25s ease;
     }
 
     /* Page sélectionnée / active en rose */
-    .site-header .nav-menu a.active,
-    .site-header .nav-menu a[aria-current="page"],
-    .site-header .nav-links a.active,
-    .site-header .nav-links a[aria-current="page"],
-    .site-header .nav-menu a:hover {
+    .site-header .main-nav ul a.active,
+    .site-header .main-nav ul a[aria-current="page"],
+    .site-header .main-nav > a.active,
+    .site-header .main-nav > a[aria-current="page"],
+    .site-header .main-nav ul a:hover,
+    .site-header .main-nav > a:hover {
         color: var(--jade-rose, #c8717e) !important;
     }
 
-    /* Masquer l'ancien bouton fermer isolé s'il existe en doublon */
-    .site-header .nav-menu > .close-menu,
-    .site-header .nav-menu > .menu-close {
-        display: none !important;
-    }
-
     /* Adaptation Mode Clair */
-    body.light-mode .site-header .nav-menu,
-    body.light-mode #mobileMenu {
+    body.light-mode .site-header .main-nav {
         background-color: #f7f4f0 !important;
     }
 
     body.light-mode .w3c-mobile-menu-close,
-    body.light-mode .site-header .nav-menu a,
-    body.light-mode .site-header .nav-links a {
+    body.light-mode .site-header .main-nav ul a,
+    body.light-mode .site-header .main-nav > a {
         color: #241720 !important;
     }
 
-    body.light-mode .site-header .nav-menu a.active,
-    body.light-mode .site-header .nav-menu a[aria-current="page"],
-    body.light-mode .site-header .nav-links a.active,
-    body.light-mode .site-header .nav-links a[aria-current="page"] {
+    body.light-mode .site-header .main-nav ul a.active,
+    body.light-mode .site-header .main-nav ul a[aria-current="page"],
+    body.light-mode .site-header .main-nav > a.active,
+    body.light-mode .site-header .main-nav > a[aria-current="page"] {
         color: var(--jade-wine, #6b2433) !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .w3c-mobile-menu-header,
+    .w3c-mobile-menu-label {
+        display: none !important;
     }
 }
