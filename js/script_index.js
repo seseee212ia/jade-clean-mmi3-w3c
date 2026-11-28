@@ -353,4 +353,16 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+
+    // Alignement des textes des cartes "Savoir-faire" avec la version Bootstrap
+    const cartesSavoirFaire = document.querySelectorAll('.page-accueil .services-grid-new .service-card-img');
+    if (cartesSavoirFaire.length >= 4) {
+        const carte2Titre = cartesSavoirFaire[1].querySelector('h3');
+        const carte2Desc = cartesSavoirFaire[1].querySelector('p');
+        if (carte2Titre) carte2Titre.textContent = 'Vitres & Parois';
+        if (carte2Desc) carte2Desc.textContent = 'Marbre, robinetterie, surfaces vitrées';
+
+        const carte4Desc = cartesSavoirFaire[3].querySelector('p');
+        if (carte4Desc) carte4Desc.textContent = 'Intervention complète par équipe dédiée';
+    }
 });
