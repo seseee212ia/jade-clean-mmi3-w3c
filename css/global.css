@@ -1121,3 +1121,282 @@ footer .description {
 :root[data-theme="light"] .lien-decouverte:hover .rond {
   color: #f5efe6 !important;
 }
+
+/* ==========================================================================
+   HARMONISATION MOBILE BOOTSTRAP -> W3C (BURGER 3 TRAITS, HERO, CTA, FOOTER, THEME)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+
+    /* 1. MENU BURGER À 3 TRAITS IDENTIQUE AU W3C */
+    #mainNavbar .navbar-toggler,
+    #mainNavbar .burger-btn {
+        display: inline-flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 5px !important;
+        width: 38px !important;
+        height: 38px !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        position: relative !important;
+    }
+
+    /* Si le bouton utilise 2 <span> ou ::before/::after, on dessine 3 traits nets de 22px */
+    #mainNavbar .navbar-toggler span,
+    #mainNavbar .burger-btn span {
+        display: block !important;
+        width: 22px !important;
+        height: 1.5px !important;
+        background-color: var(--jade-cream, #f5efe6) !important;
+        border-radius: 2px !important;
+        margin: 0 !important;
+        transition: transform 0.25s ease, opacity 0.25s ease !important;
+    }
+
+    #mainNavbar .navbar-toggler:not(.ouvert)[aria-expanded="false"]::after,
+    #mainNavbar .burger-btn:not(.ouvert)::after {
+        content: "";
+        display: block;
+        width: 22px;
+        height: 1.5px;
+        background-color: var(--jade-cream, #f5efe6);
+        border-radius: 2px;
+    }
+
+    /* Si le bouton contient déjà 3 <span>, éviter un 4e trait */
+    #mainNavbar .navbar-toggler:has(span:nth-child(3))::after,
+    #mainNavbar .burger-btn:has(span:nth-child(3))::after {
+        content: none !important;
+    }
+
+    html[data-theme="light"] #mainNavbar .navbar-toggler span,
+    html[data-theme="light"] #mainNavbar .burger-btn span,
+    html[data-theme="light"] #mainNavbar .navbar-toggler::after,
+    html[data-theme="light"] #mainNavbar .burger-btn::after {
+        background-color: #241720 !important;
+    }
+
+    /* 2. PREMIÈRE SECTION (HERO #home) : CONTENU ET TEXTES CENTRÉS */
+    #home,
+    header.header#home,
+    #home .container,
+    #home .row,
+    #home [class*="col-"],
+    #home .hero-content {
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    #home .hero-badge,
+    #home .section-tag,
+    #home h1,
+    #home p,
+    #home .hero-subtitle {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #home h1 {
+        max-width: 340px !important;
+    }
+
+    #home p,
+    #home .hero-subtitle {
+        max-width: 360px !important;
+    }
+
+    #home .hero-buttons,
+    #home .hero-actions,
+    #home .d-flex {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.75rem !important;
+    }
+
+    #home .hero-buttons .btn,
+    #home .hero-actions a,
+    #home .hero-buttons a {
+        width: 100% !important;
+        max-width: 320px !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    /* 3. SECTION "PARLONS DE VOTRE ÉTABLISSEMENT" : MISE EN PAGE IDENTIQUE AU W3C */
+    .cta-section,
+    section[class*="cta"] {
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+    }
+
+    .cta-section .cta-card,
+    .cta-section .cta-box,
+    section[class*="cta"] .container > div {
+        padding: 2.5rem 1.35rem !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .cta-section h2,
+    section[class*="cta"] h2 {
+        font-size: clamp(1.75rem, 6.6vw, 2.15rem) !important;
+        line-height: 1.18 !important;
+        max-width: 310px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        text-align: center !important;
+    }
+
+    .cta-section p,
+    section[class*="cta"] p {
+        font-size: 0.88rem !important;
+        line-height: 1.55 !important;
+        max-width: 315px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        text-align: center !important;
+    }
+
+    .cta-section .cta-buttons,
+    .cta-section .d-flex,
+    section[class*="cta"] .d-flex {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.75rem !important;
+    }
+
+    .cta-section .cta-buttons a,
+    .cta-section .d-flex a,
+    section[class*="cta"] .d-flex a {
+        width: 100% !important;
+        max-width: 240px !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    /* 4. FOOTER : TOUS LES ÉLÉMENTS CENTRÉS COMME EN W3C */
+    footer,
+    .site-footer,
+    footer .container,
+    footer .row,
+    footer [class*="col-"] {
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    footer .footer-tagline,
+    footer .footer-quote,
+    footer p,
+    footer h3,
+    footer h4,
+    footer h5,
+    footer .footer-title,
+    footer .section-tag {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    footer img,
+    footer .footer-logo,
+    footer .navbar-brand {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        display: block !important;
+    }
+
+    footer ul,
+    footer .footer-links,
+    footer .footer-contact {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding-left: 0 !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        list-style: none !important;
+    }
+
+    footer li,
+    footer a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    /* 5. TOGGLE FLOTTANT MODE CLAIR / SOMBRE EN BAS À DROITE (COMME W3C) */
+    .mobile-theme-fab {
+        position: fixed !important;
+        right: 16px !important;
+        bottom: 18px !important;
+        z-index: 1045 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        width: 58px !important;
+        height: 32px !important;
+        padding: 3px !important;
+        border-radius: 999px !important;
+        border: 1px solid rgba(200, 113, 126, 0.35) !important;
+        background-color: rgba(38, 27, 36, 0.94) !important;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4) !important;
+        cursor: pointer !important;
+        transition: background-color 0.3s ease, border-color 0.3s ease, opacity 0.25s ease !important;
+    }
+
+    .mobile-theme-fab.hidden-menu {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    .mobile-theme-fab .fab-thumb {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: #f5efe6;
+        color: #1c1219;
+        font-size: 13px;
+        transform: translateX(0);
+        transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    html[data-theme="light"] .mobile-theme-fab,
+    body.light-mode .mobile-theme-fab {
+        background-color: rgba(247, 244, 240, 0.96) !important;
+        border-color: rgba(107, 36, 51, 0.28) !important;
+        box-shadow: 0 8px 22px rgba(36, 23, 32, 0.14) !important;
+    }
+
+    html[data-theme="light"] .mobile-theme-fab .fab-thumb,
+    body.light-mode .mobile-theme-fab .fab-thumb {
+        transform: translateX(26px);
+        background-color: #6b2433;
+        color: #f5efe6;
+    }
+}
+
+@media (min-width: 992px) {
+    .mobile-theme-fab {
+        display: none !important;
+    }
+}
