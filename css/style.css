@@ -1,5 +1,5 @@
 /* style.css – Feuille de style commune unifiée (Jade Clean)
-   Pages : Accueil, Présentation, Connexion, Contact, Avis, Espace client */
+   Pages : Accueil, Présentation, Prestations, Connexion, Contact, Avis, Espace client & interne et cgv */
 
 /* Variables globales & reset */
 :root {
@@ -7243,4 +7243,76 @@ body.page-accueil .footer-bottom {
 body.page-accueil.light-mode .footer-bottom {
     border-top-color: rgba(28, 18, 25, 0.1);
     color: rgba(28, 18, 25, 0.55);
+}
+
+/* ==========================================================================
+   AJUSTEMENTS FINAUX : LA MAISON, ABONNEMENTS ANNUELS & ICÔNE TÉLÉPHONE identique au bootstrap
+   ========================================================================== */
+
+/* Section "La Maison" : vignette de linge blanc identique à Bootstrap */
+body.page-accueil .about-images,
+body.page-accueil .img-tall,
+body.page-accueil .img-small {
+    box-sizing: border-box;
+}
+
+body.page-accueil .img-small img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 1.1rem;
+    transform: none;
+}
+
+/* Section "Abonnements annuels" : animations & effets au survol identiques à Bootstrap */
+body.page-accueil .pricing-section .section-tag.center::after {
+    content: none;
+}
+
+body.page-accueil .pricing-card {
+    box-shadow: none !important;
+    transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease, background-color 0.3s ease !important;
+}
+
+body.page-accueil .pricing-card:hover,
+body.page-accueil .pricing-card:focus-visible {
+    transform: translateY(-6px) !important;
+    border-color: var(--jade-rose) !important;
+    box-shadow: 0 16px 36px rgba(107, 36, 51, 0.28) !important;
+    color: var(--jade-cream);
+}
+
+body.page-accueil .pricing-card.featured:hover,
+body.page-accueil .pricing-card.featured:focus-visible {
+    background-color: var(--jade-action) !important;
+    border-color: var(--jade-rose) !important;
+}
+
+body.page-accueil .pricing-card:active {
+    transform: translateY(-6px) !important;
+}
+
+body.page-accueil .pricing-card:not(.featured):active {
+    background-color: var(--jade-surface) !important;
+}
+
+body.page-accueil .pricing-card .btn-devis .devis-arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+body.page-accueil .pricing-card:hover .btn-devis .devis-arrow,
+body.page-accueil .pricing-card:focus-visible .btn-devis .devis-arrow {
+    transform: translateX(4px);
+}
+
+/* Section "Parlons de votre établissement" : icône téléphone vectorielle */
+body.page-accueil .btn-cta-phone .phone-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
 }
