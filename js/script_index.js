@@ -286,4 +286,73 @@ document.addEventListener('DOMContentLoaded', function() {
             applySavedTheme();
         });
     }
+
+    const navMenu = document.querySelector('.site-header .nav-menu, #mobileMenu');
+    const siteHeader = document.querySelector('.site-header');
+    if (!navMenu || !siteHeader) return;
+
+    // Injecter l'en-tête du menu mobile (Logo + Se connecter + Croix) s'il n'existe pas encore
+    if (!navMenu.querySelector('.w3c-mobile-menu-header')) {
+        const headerLogo = siteHeader.querySelector('.logo img, .brand img');
+        const headerLogin = siteHeader.querySelector('a[href*="connexion"], a[href*="login"], .btn-login');
+        const oldCloseBtn = navMenu.querySelector('.close-menu, .menu-close, button[aria-label*="Fermer"]');
+
+        const topBar = document.createElement('div');
+        topBar.className = 'w3c-mobile-menu-header';
+
+        const logoLink = document.createElement('a');
+        logoLink.className = 'w3c-menu-logo';
+        logoLink.href = 'index.html';
+        if (headerLogo) {
+            logoLink.appendChild(headerLogo.cloneNode(true));
+        } else {
+            logoLink.textContent = 'JADE clean';
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'w3c-mobile-menu-actions';
+
+        const loginBtn = document.createElement('a');
+        loginBtn.className = 'w3c-mobile-menu-login';
+        loginBtn.href = headerLogin ? headerLogin.getAttribute('href') : 'connexion.html';
+        loginBtn.textContent = 'Se connecter';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'w3c-mobile-menu-close';
+        closeBtn.setAttribute('aria-label', 'Fermer le menu');
+        closeBtn.innerHTML = '&times;';
+        closeBtn.addEventListener('click', () => {
+            if (oldCloseBtn) {
+                oldCloseBtn.click();
+            } else {
+                siteHeader.classList.remove('menu-open');
+                navMenu.classList.remove('active', 'open');
+                document.body.style.overflow = '';
+            }
+        });
+
+        actions.appendChild(loginBtn);
+        actions.appendChild(closeBtn);
+        topBar.appendChild(logoLink);
+        topBar.appendChild(actions);
+
+        const navLabel = document.createElement('p');
+        navLabel.className = 'w3c-mobile-menu-label';
+        navLabel.textContent = 'NAVIGATION';
+
+        navMenu.insertBefore(navLabel, navMenu.firstChild);
+        navMenu.insertBefore(topBar, navMenu.firstChild);
+    }
+
+    // Détecter automatiquement la page courante et appliquer la classe .active (rose)
+    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+    navMenu.querySelectorAll('a').forEach((link) => {
+        if (link.closest('.w3c-mobile-menu-header')) return;
+        const linkFile = (link.getAttribute('href') || '').split('/').pop().split('#')[0];
+        if (linkFile === currentFile || (currentFile === '' && linkFile === 'index.html')) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+        }
+    });
 });
