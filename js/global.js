@@ -1,4 +1,3 @@
-
 /* ---------- Bascule Thème Sombre / Clair ---------- */
 (function appliquerThemeInitial() {
   const saved = localStorage.getItem('jadeclean-theme');
@@ -41,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBarreLecture();
   initReveal();
   initThemeToggle();
+  initMobileThemeFab();
   initSessionGlobale();
 });
 
@@ -503,5 +503,75 @@ function initSessionGlobale() {
     }, 30000);
 
     monterMenuProfilNavbar(role, pageCourante, estSurEspacePrive);
+  }
+}
+
+/* ---------- Toggle flottant mobile mode clair / sombre (identique à W3C) ---------- */
+function initMobileThemeFab() {
+  const htmlEl = document.documentElement;
+  const bodyEl = document.body;
+
+  // 1. Créer le bouton flottant mobile s'il n'est pas déjà dans le HTML
+  let fabBtn = document.getElementById('mobileThemeBtn');
+  if (!fabBtn) {
+    fabBtn = document.createElement('button');
+    fabBtn.type = 'button';
+    fabBtn.id = 'mobileThemeBtn';
+    fabBtn.className = 'mobile-theme-fab visible';
+    fabBtn.setAttribute('role', 'switch');
+    fabBtn.setAttribute('aria-label', 'Changer de thème');
+    fabBtn.innerHTML = '<span class="fab-thumb" aria-hidden="true">&#9790;</span>';
+    bodyEl.appendChild(fabBtn);
+  }
+
+  const thumb = fabBtn.querySelector('.fab-thumb');
+
+  // 2. Synchronisation de l'état clair/sombre (compatible avec le thème existant Bootstrap)
+  const syncVisualState = (theme) => {
+    const isLight = theme === 'light';
+    bodyEl.classList.toggle('light-mode', isLight);
+    fabBtn.setAttribute('aria-checked', String(isLight));
+    if (thumb) {
+      thumb.innerHTML = isLight ? '&#9728;' : '&#9790;';
+    }
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute('title', isLight ? 'Passer en mode sombre' : 'Passer en mode clair');
+    });
+  };
+
+  const applyThemeState = (theme) => {
+    const next = theme === 'light' ? 'light' : 'dark';
+    htmlEl.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('jadeclean-theme', next);
+    } catch (e) {}
+    syncVisualState(next);
+  };
+
+  // Initialisation au chargement
+  const savedTheme = htmlEl.getAttribute('data-theme') || localStorage.getItem('jadeclean-theme') || 'dark';
+  applyThemeState(savedTheme);
+
+  // Bascule au clic sur le bouton flottant mobile
+  fabBtn.addEventListener('click', () => {
+    const currentIsLight = htmlEl.getAttribute('data-theme') === 'light' || bodyEl.classList.contains('light-mode');
+    applyThemeState(currentIsLight ? 'dark' : 'light');
+  });
+
+  // Synchronisation automatique si le bouton desktop (.theme-toggle) modifie data-theme
+  const themeObserver = new MutationObserver(() => {
+    const currentTheme = htmlEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    syncVisualState(currentTheme);
+  });
+  themeObserver.observe(htmlEl, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // 3. Masquer le toggle quand #menu-mobile est ouvert (comme .hidden-menu sur W3C)
+  const mobileMenu = document.getElementById('menu-mobile');
+  if (mobileMenu) {
+    const menuObserver = new MutationObserver(() => {
+      fabBtn.classList.toggle('hidden-menu', mobileMenu.classList.contains('ouvert'));
+    });
+    menuObserver.observe(mobileMenu, { attributes: true, attributeFilter: ['class'] });
   }
 }
