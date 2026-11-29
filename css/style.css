@@ -7699,3 +7699,102 @@ body.page-accueil .site-header .btn-login,
         order: 5 !important;
     }
 }
+
+/* ==========================================================================
+   HARMONISATION PAGE CONNEXION (BOOTSTRAP <-> W3C — WEB & MOBILE)
+   ========================================================================== */
+
+/* Masque la toggle flottant du bas sur la page connexion (évite le doublon sur mobile) */
+body:has(.page-connexion) .mobile-theme-fab,
+.page-connexion .mobile-theme-fab {
+  display: none !important;
+}
+
+/* Force l'affichage en pilule W3C pour le toggle en haut à droite (.auth-theme-bar) */
+.auth-theme-bar {
+  position: fixed !important;
+  top: 1.15rem !important;
+  right: 1.25rem !important;
+  z-index: 1070 !important;
+}
+
+.auth-theme-bar .theme-toggle,
+.auth-theme-bar button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  width: auto !important;
+  min-width: 66px !important;
+  height: 36px !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(28, 18, 25, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+  cursor: pointer !important;
+}
+
+.auth-theme-bar .theme-toggle-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+}
+
+.auth-theme-bar img.theme-icon-img {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  object-fit: contain !important;
+}
+
+:root[data-theme="light"] .auth-theme-bar .theme-toggle,
+:root[data-theme="light"] .auth-theme-bar button {
+  background: rgba(247, 244, 240, 0.95) !important;
+  border-color: rgba(28, 18, 25, 0.18) !important;
+  box-shadow: 0 6px 20px rgba(28, 18, 25, 0.12) !important;
+}
+
+/* Uniformisation des arrondis (15px) et du sélecteur CLIENT / INTERNE */
+.icone,
+.auth-icon-badge {
+  border-radius: 15px !important;
+}
+
+.toggle-group {
+  padding: 4px;
+  border-radius: 15px;
+  background: var(--jade-ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="light"] .toggle-group {
+  background: #f2ede8;
+  border-color: rgba(28, 18, 25, 0.12);
+}
+
+.toggle-btn {
+  border: none !important;
+}
+
+/* Proportions mobile harmonisées (vitrine + formulaire) */
+@media (max-width: 900px) {
+  .page-connexion .vitrine,
+  .auth-split-showcase {
+    padding: 3.5rem 1.5rem 2rem !important;
+  }
+
+  .page-connexion .vitrine .logo,
+  .page-connexion .vitrine img {
+    height: 54px !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .page-connexion .panneau-formulaire,
+  .auth-split-panel {
+    padding: 2rem 1.5rem 3rem !important;
+  }
+}
