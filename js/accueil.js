@@ -1,5 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
- // initForfaitsSlider();
+  // Défilement fluide pour les liens d'ancrage internes de la page d'accueil
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (targetId && targetId.length > 1) {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
 });
 
 function initForfaitsSlider() {
