@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initMobileThemeFab();
   initSessionGlobale();
+  initPresentationPage();
 });
 
 /* ---------- Menu burger (aligné à l'identique sur W3C) ---------- */
@@ -632,5 +633,81 @@ function initMobileThemeFab() {
       fabBtn.classList.toggle('hidden-menu', mobileMenu.classList.contains('ouvert'));
     });
     menuObserver.observe(mobileMenu, { attributes: true, attributeFilter: ['class'] });
+  }
+}
+
+/* ---------- Interactions spécifiques à la page Présentation ---------- */
+function initPresentationPage() {
+  if (!document.body.classList.contains('page-presentation')) return;
+
+  // Animation des cartes adresses ("Pour qui") au clic / toucher sur mobile et tablette
+  const clientItems = document.querySelectorAll('.clients-list .client-item');
+  clientItems.forEach((item) => {
+    const toggleItem = () => {
+      item.classList.toggle('mobile-open');
+      clientItems.forEach((otherItem) => {
+        if (otherItem !== item) {
+          otherItem.classList.remove('mobile-open');
+        }
+      });
+    };
+
+    item.addEventListener('click', toggleItem);
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleItem();
+      }
+    });
+  });
+
+  // Compatibilité si la navbar utilise #burgerMenuBtn / #themeCheckbox
+  const burgerMenu = document.getElementById('burgerMenuBtn');
+  const mainNav = document.getElementById('mainNav');
+  const mobileThemeBtn = document.getElementById('mobileThemeBtn');
+  const themeCheckbox = document.getElementById('themeCheckbox');
+
+  if (burgerMenu && mainNav && !document.getElementById('menu-btn')) {
+    const closeMenu = () => {
+      burgerMenu.classList.remove('active');
+      mainNav.classList.remove('active');
+      burgerMenu.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (mobileThemeBtn) mobileThemeBtn.classList.remove('hidden-menu');
+    };
+
+    burgerMenu.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('active');
+      burgerMenu.classList.toggle('active', isOpen);
+      burgerMenu.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+      if (mobileThemeBtn) mobileThemeBtn.classList.toggle('hidden-menu', isOpen);
+    });
+
+    mainNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  }
+
+  if (themeCheckbox) {
+    const syncCheckbox = () => {
+      themeCheckbox.checked = document.documentElement.getAttribute('data-theme') === 'light';
+    };
+    syncCheckbox();
+
+    themeCheckbox.addEventListener('change', function () {
+      const next = this.checked ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.body.classList.toggle('light-mode', this.checked);
+      try {
+        localStorage.setItem('jadeclean-theme', next);
+      } catch (e) {}
+    });
+
+    new MutationObserver(syncCheckbox).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
   }
 }
