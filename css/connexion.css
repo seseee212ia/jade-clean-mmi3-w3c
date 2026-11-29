@@ -443,19 +443,55 @@ body:has(.page-connexion) .mobile-theme-fab,
 }
 
 .toggle-group {
-  padding: 4px;
-  border-radius: 15px;
-  background: var(--jade-ink);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-:root[data-theme="light"] .toggle-group {
-  background: #f2ede8;
-  border-color: rgba(28, 18, 25, 0.12);
+    display: flex !important;
+    gap: 0.5rem !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin-bottom: 1.5rem !important;
 }
 
 .toggle-btn {
-  border: none !important;
+    flex: 1 !important;
+    min-height: 46px !important;
+    padding: 0 12px !important;
+    border-radius: 999px !important;
+    border: 1px solid #3d2b39 !important;
+    background: transparent !important;
+    color: #b1a9b1 !important;
+    font-size: 0.62rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    transition: all 0.2s ease !important;
+}
+
+.toggle-btn.active,
+.toggle-btn[aria-pressed="true"] {
+    border-color: #6b2433 !important;
+    background-color: #6b2433 !important;
+    color: #f5efe6 !important;
+}
+
+.toggle-btn:not(.active):hover {
+    border-color: #c8717e !important;
+    color: #f5efe6 !important;
+}
+
+:root[data-theme="light"] .toggle-btn,
+body.light-mode .toggle-btn {
+    border-color: #dcd3cd !important;
+    background: transparent !important;
+    color: #5a4f57 !important;
+}
+
+:root[data-theme="light"] .toggle-btn.active,
+:root[data-theme="light"] .toggle-btn[aria-pressed="true"],
+body.light-mode .toggle-btn.active {
+    border-color: #6b2433 !important;
+    background-color: #6b2433 !important;
+    color: #ffffff !important;
 }
 
 /* Proportions mobile harmonisées (vitrine + formulaire) */
