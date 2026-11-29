@@ -20,7 +20,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    webkit-tap-highlight-color: transparent;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -7797,4 +7797,182 @@ body:has(.page-connexion) .mobile-theme-fab,
   .auth-split-panel {
     padding: 2rem 1.5rem 3rem !important;
   }
+}
+
+/* ==========================================================================
+   CORRECTIFS DEFINITIFS W3C <-> BOOTSTRAP (SAVOIR-FAIRE, LA MAISON, MENU MOBILE)
+   ========================================================================== */
+
+/* SECTION "SAVOIR-FAIRE" : cadrage complet de linge-soyeux + zoom au survol */
+body.page-accueil .services-grid-new .service-card-img,
+body.page-accueil .services-grid-new .service-card-img[style*="linge-soyeux.png"] {
+    min-height: 430px !important;
+    height: auto !important;
+    border-radius: 1.75rem !important;
+    overflow: hidden !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    transform: none !important;
+}
+
+body.page-accueil .services-grid-new .service-card-img::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-image: inherit !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    transform: scale(1) !important;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    z-index: 0 !important;
+}
+
+body.page-accueil .services-grid-new .service-card-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    transform: scale(1) !important;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+body.page-accueil .services-grid-new .service-card-img:hover {
+    transform: none !important;
+}
+
+body.page-accueil .services-grid-new .service-card-img:hover::before,
+body.page-accueil .services-grid-new .service-card-img:hover img {
+    transform: scale(1.06) !important;
+}
+
+/* SECTION "LA MAISON" : miniature carree sans bordure epaisse */
+body.page-accueil .about-images {
+    padding: 0 1.6rem 2.6rem 0 !important;
+}
+
+body.page-accueil .img-small,
+body.page-accueil .img-small:hover,
+body.page-accueil .about-images .img-small,
+body.page-accueil.light-mode .img-small,
+body.page-accueil.light-mode .img-small:hover,
+body.page-accueil.light-mode .about-images .img-small {
+    width: 39% !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    border-radius: 1.25rem !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45) !important;
+    overflow: hidden !important;
+    transform: none !important;
+}
+
+body.page-accueil.light-mode .img-small,
+body.page-accueil.light-mode .about-images .img-small {
+    box-shadow: 0 16px 36px rgba(28, 18, 25, 0.16) !important;
+}
+
+body.page-accueil .img-small img,
+body.page-accueil .img-small:hover img,
+body.page-accueil.light-mode .img-small img {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    outline: none !important;
+    border-radius: 1.25rem !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    transform: none !important;
+}
+
+/* MENU MOBILE BURGER : logo sans trait, bouton "Se connecter" compact et croix alignee */
+@media (max-width: 991.98px) {
+    .site-header .main-nav,
+    .site-header .main-nav * {
+        box-sizing: border-box !important;
+    }
+
+    .site-header .main-nav {
+        width: 100% !important;
+        max-width: 100vw !important;
+        padding: 0 1.5rem 2rem !important;
+    }
+
+    .w3c-mobile-menu-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        min-height: 76px !important;
+        padding: 0 !important;
+        margin: 0 0 1.5rem 0 !important;
+        border: none !important;
+    }
+
+    .site-header .main-nav .w3c-menu-logo {
+        display: inline-flex !important;
+        align-items: center !important;
+        width: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-bottom: none !important;
+    }
+
+    .site-header .main-nav .w3c-menu-logo img {
+        height: 36px !important;
+        width: auto !important;
+    }
+
+    .w3c-mobile-menu-actions {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.75rem !important;
+        margin-left: auto !important;
+    }
+
+    .site-header .main-nav .w3c-mobile-menu-login {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        height: 34px !important;
+        padding: 0 1rem !important;
+        border-radius: 999px !important;
+        border: none !important;
+        border-bottom: none !important;
+        background-color: #6b2433 !important;
+        color: #f5efe6 !important;
+        font-family: var(--font-body) !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.03em !important;
+        text-transform: none !important;
+        white-space: nowrap !important;
+    }
+
+    .w3c-mobile-menu-close {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 34px !important;
+        height: 34px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        color: #f5efe6 !important;
+        font-size: 1.5rem !important;
+        line-height: 1 !important;
+        cursor: pointer !important;
+    }
+
+    body.light-mode .w3c-mobile-menu-close {
+        color: #1c1219 !important;
+    }
 }
