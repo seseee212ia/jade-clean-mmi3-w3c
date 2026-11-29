@@ -5762,8 +5762,8 @@ body.page-connexion.light-mode .icon-moon .theme-icon-img {
    ALIGNEMENT À L'IDENTIQUE DE TOUTES LES SECTIONS DE L'ACCUEIL SUR BOOTSTRAP
    (Strictement isolé sur body.page-accueil )
    ========================================================================== */
-
-body.page-accueil {
+body.page-accueil,
+body.page-presentation {
     --jade-ink: #1c1219;
     --jade-surface: #261b24;
     --jade-plum: #3d2b39;
@@ -5782,7 +5782,8 @@ body.page-accueil {
     font-family: var(--font-body);
 }
 
-body.page-accueil.light-mode {
+body.page-accueil.light-mode,
+body.page-presentation.light-mode {
     --jade-ink: #f7f4f0;
     --jade-surface: #ffffff;
     --jade-plum: #dcd3cd;
@@ -5798,7 +5799,8 @@ body.page-accueil.light-mode {
     color: var(--jade-cream);
 }
 
-body.page-accueil main {
+body.page-accueil main,
+body.page-presentation main {
     padding-bottom: 0;
 }
 
@@ -5814,31 +5816,37 @@ body.page-accueil main {
 }
 
 /* Animations d'apparition au défilement (.reveal) */
-.js .page-accueil .reveal {
+.js .page-accueil .reveal,
+.js .page-presentation .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.js .page-accueil .reveal.visible {
+.js .page-accueil .reveal.visible,
+.js .page-presentation .reveal.visible {
     opacity: 1;
     transform: none;
 }
 
-.js .page-accueil .reveal-d1 {
+.js .page-accueil .reveal-d1,
+.js .page-presentation .reveal-d1 {
     transition-delay: 0.15s;
 }
 
-.js .page-accueil .reveal-d2 {
+.js .page-accueil .reveal-d2,
+.js .page-presentation .reveal-d2 {
     transition-delay: 0.3s;
 }
 
-.js .page-accueil .reveal-d3 {
+.js .page-accueil .reveal-d3,
+.js .page-presentation .reveal-d3 {
     transition-delay: 0.45s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .js .page-accueil .reveal {
+    .js .page-accueil .reveal,
+    .js .page-presentation .reveal {
         opacity: 1;
         transform: none;
         transition: none;
@@ -5846,7 +5854,8 @@ body.page-accueil main {
 }
 
 /* Navigation & Header fixe */
-body.page-accueil .site-header {
+body.page-accueil .site-header,
+body.page-presentation .site-header {
     position: fixed;
     top: 0;
     left: 0;
@@ -5859,16 +5868,19 @@ body.page-accueil .site-header {
     transition: transform 0.35s ease-in-out, background-color 0.3s ease;
 }
 
-body.page-accueil .site-header.nav-hidden {
+body.page-accueil .site-header.nav-hidden,
+body.page-presentation .site-header.nav-hidden {
     transform: translateY(-100%);
 }
 
-body.page-accueil.light-mode .site-header {
+body.page-accueil.light-mode .site-header,
+body.page-presentation.light-mode .site-header {
     background-color: #f7f4f0;
     border-bottom: 1px solid rgba(28, 18, 25, 0.08);
 }
 
-body.page-accueil .site-header .brand-logo {
+body.page-accueil .site-header .brand-logo,
+body.page-presentation .site-header .brand-logo {
     height: 64px;
     max-height: none;
     width: auto;
@@ -5876,33 +5888,40 @@ body.page-accueil .site-header .brand-logo {
 }
 
 body.page-accueil.light-mode .site-header .brand-logo,
-body.page-accueil.light-mode .footer-logo-img {
+body.page-accueil.light-mode .footer-logo-img,
+body.page-presentation.light-mode .site-header .brand-logo,
+body.page-presentation.light-mode .footer-logo-img {
     filter: invert(1) hue-rotate(180deg) contrast(1.1);
 }
 
 @media (min-width: 992px) {
-    body.page-accueil .site-header {
+    body.page-accueil .site-header,
+    body.page-presentation .site-header {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
     }
 
-    body.page-accueil .logo-container {
+    body.page-accueil .logo-container,
+    body.page-presentation .logo-container {
         justify-self: start;
     }
 
-    body.page-accueil .main-nav {
+    body.page-accueil .main-nav,
+    body.page-presentation .main-nav {
         justify-self: center;
         gap: 1.5rem;
     }
 
-    body.page-accueil .header-right-actions {
+    body.page-accueil .header-right-actions,
+    body.page-presentation .header-right-actions {
         justify-self: end;
         gap: 1rem;
     }
 }
 
-body.page-accueil .main-nav a {
+body.page-accueil .main-nav a,
+body.page-presentation .main-nav a {
     font-family: var(--font-body);
     font-size: 0.62rem;
     font-weight: 500;
@@ -5913,26 +5932,33 @@ body.page-accueil .main-nav a {
 }
 
 body.page-accueil .main-nav a:hover,
-body.page-accueil .main-nav a.active {
+body.page-accueil .main-nav a.active,
+body.page-presentation .main-nav a:hover,
+body.page-presentation .main-nav a.active {
     color: var(--jade-cream);
 }
 
-body.page-accueil .main-nav a::after {
+body.page-accueil .main-nav a::after,
+body.page-presentation .main-nav a::after {
     height: 1px;
     bottom: -4px;
     background-color: var(--jade-rose);
 }
 
-body.page-accueil.light-mode .main-nav a {
+body.page-accueil.light-mode .main-nav a,
+body.page-presentation.light-mode .main-nav a {
     color: rgba(28, 18, 25, 0.72);
 }
 
 body.page-accueil.light-mode .main-nav a:hover,
-body.page-accueil.light-mode .main-nav a.active {
+body.page-accueil.light-mode .main-nav a.active,
+body.page-presentation.light-mode .main-nav a:hover,
+body.page-presentation.light-mode .main-nav a.active {
     color: #1c1219;
 }
 
-body.page-accueil .btn-login {
+body.page-accueil .btn-login,
+body.page-presentation .btn-login {
     display: inline-flex;
     align-items: center;
     height: 38px;
@@ -5947,18 +5973,21 @@ body.page-accueil .btn-login {
     transition: background-color 0.25s ease;
 }
 
-body.page-accueil .btn-login:hover {
+body.page-accueil .btn-login:hover,
+body.page-presentation .btn-login:hover {
     background-color: var(--jade-action);
     color: #f5efe6;
 }
 
 /* Switch thème identique à Bootstrap */
-body.page-accueil .theme-switch {
+body.page-accueil .theme-switch,
+body.page-presentation .theme-switch {
     width: auto;
     height: auto;
 }
 
-body.page-accueil .switch-track {
+body.page-accueil .switch-track,
+body.page-presentation .switch-track {
     position: static;
     inset: auto;
     display: inline-flex;
@@ -5970,20 +5999,27 @@ body.page-accueil .switch-track {
     border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-body.page-accueil.light-mode .switch-track {
+body.page-accueil.light-mode .switch-track,
+body.page-presentation.light-mode .switch-track {
     background: rgba(28, 18, 25, 0.06);
     border-color: rgba(28, 18, 25, 0.16);
 }
 
 body.page-accueil .switch-thumb,
-body.page-accueil .mini-toggle-thumb {
+body.page-accueil .mini-toggle-thumb,
+body.page-presentation .switch-thumb,
+body.page-presentation .mini-toggle-thumb {
     display: none;
 }
 
 body.page-accueil .icon-moon,
 body.page-accueil .icon-sun,
 body.page-accueil .mini-icon-moon,
-body.page-accueil .mini-icon-sun {
+body.page-accueil .mini-icon-sun,
+body.page-presentation .icon-moon,
+body.page-presentation .icon-sun,
+body.page-presentation .mini-icon-moon,
+body.page-presentation .mini-icon-sun {
     width: 28px;
     height: 28px;
     border-radius: 50%;
@@ -5993,7 +6029,8 @@ body.page-accueil .mini-icon-sun {
     transition: all 0.25s ease;
 }
 
-body.page-accueil .theme-icon-img {
+body.page-accueil .theme-icon-img,
+body.page-presentation .theme-icon-img {
     width: 15px;
     height: 15px;
     transform: none;
@@ -6001,35 +6038,47 @@ body.page-accueil .theme-icon-img {
 }
 
 body.page-accueil:not(.light-mode) .icon-moon,
-body.page-accueil:not(.light-mode) .mini-icon-moon {
+body.page-accueil:not(.light-mode) .mini-icon-moon,
+body.page-presentation:not(.light-mode) .icon-moon,
+body.page-presentation:not(.light-mode) .mini-icon-moon {
     background: var(--jade-cream);
 }
 
 body.page-accueil:not(.light-mode) .icon-moon .theme-icon-img,
-body.page-accueil:not(.light-mode) .mini-icon-moon .theme-icon-img {
+body.page-accueil:not(.light-mode) .mini-icon-moon .theme-icon-img,
+body.page-presentation:not(.light-mode) .icon-moon .theme-icon-img,
+body.page-presentation:not(.light-mode) .mini-icon-moon .theme-icon-img {
     filter: brightness(0) saturate(100%) invert(8%) sepia(18%) saturate(1350%) hue-rotate(275deg) brightness(95%) contrast(96%);
     transform: none;
 }
 
 body.page-accueil:not(.light-mode) .icon-sun .theme-icon-img,
-body.page-accueil:not(.light-mode) .mini-icon-sun .theme-icon-img {
+body.page-accueil:not(.light-mode) .mini-icon-sun .theme-icon-img,
+body.page-presentation:not(.light-mode) .icon-sun .theme-icon-img,
+body.page-presentation:not(.light-mode) .mini-icon-sun .theme-icon-img {
     filter: brightness(0) invert(0.75);
     opacity: 1;
 }
 
 body.page-accueil.light-mode .icon-sun,
-body.page-accueil.light-mode .mini-icon-sun {
+body.page-accueil.light-mode .mini-icon-sun,
+body.page-presentation.light-mode .icon-sun,
+body.page-presentation.light-mode .mini-icon-sun {
     background: var(--jade-wine);
 }
 
 body.page-accueil.light-mode .icon-sun .theme-icon-img,
-body.page-accueil.light-mode .mini-icon-sun .theme-icon-img {
+body.page-accueil.light-mode .mini-icon-sun .theme-icon-img,
+body.page-presentation.light-mode .icon-sun .theme-icon-img,
+body.page-presentation.light-mode .mini-icon-sun .theme-icon-img {
     filter: brightness(0) invert(1);
     transform: none;
 }
 
 body.page-accueil.light-mode .icon-moon .theme-icon-img,
-body.page-accueil.light-mode .mini-icon-moon .theme-icon-img {
+body.page-accueil.light-mode .mini-icon-moon .theme-icon-img,
+body.page-presentation.light-mode .icon-moon .theme-icon-img,
+body.page-presentation.light-mode .mini-icon-moon .theme-icon-img {
     filter: brightness(0) saturate(100%) invert(32%) sepia(10%) saturate(600%) hue-rotate(275deg) brightness(92%) contrast(90%);
     transform: none;
     opacity: 1;
@@ -7156,18 +7205,21 @@ body.page-accueil .btn-cta-phone:hover {
 }
 
 /* Pied de page (Footer) */
-body.page-accueil .site-footer {
+body.page-accueil .site-footer,
+body.page-presentation .site-footer {
     background-color: var(--jade-ink);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     padding: 4.5rem max(1.5rem, calc((100vw - 1140px) / 2)) 3rem;
 }
 
-body.page-accueil.light-mode .site-footer {
+body.page-accueil.light-mode .site-footer,
+body.page-presentation.light-mode .site-footer {
     background-color: var(--jade-ink);
     border-top-color: rgba(28, 18, 25, 0.1);
 }
 
-body.page-accueil .footer-quote {
+body.page-accueil .footer-quote,
+body.page-presentation .footer-quote {
     max-width: 1140px;
     margin: 0 auto 3.5rem;
     font-family: var(--font-heading);
@@ -7178,36 +7230,43 @@ body.page-accueil .footer-quote {
     text-align: left;
 }
 
-body.page-accueil .footer-quote span {
+body.page-accueil .footer-quote span,
+body.page-presentation .footer-quote span {
     color: var(--jade-rose);
 }
 
-body.page-accueil .footer-divider-top {
+body.page-accueil .footer-divider-top,
+body.page-presentation .footer-divider-top {
     display: none;
 }
 
-body.page-accueil .footer-container {
+body.page-accueil .footer-container,
+body.page-presentation .footer-container {
     max-width: 1140px;
 }
 
 @media (min-width: 1025px) {
-    body.page-accueil .footer-brand-col {
+    body.page-accueil .footer-brand-col,
+    body.page-presentation .footer-brand-col {
         padding-left: 0;
     }
 }
 
-body.page-accueil .footer-logo-img {
+body.page-accueil .footer-logo-img,
+body.page-presentation .footer-logo-img {
     height: 70px;
     margin-bottom: 1rem;
 }
 
-body.page-accueil .footer-brand-desc {
+body.page-accueil .footer-brand-desc,
+body.page-presentation .footer-brand-desc {
     color: var(--jade-grey);
     font-size: 14px;
     max-width: 400px;
 }
 
-body.page-accueil .footer-heading {
+body.page-accueil .footer-heading,
+body.page-presentation .footer-heading {
     margin-bottom: 1rem;
     font-size: 0.6rem;
     font-weight: 500;
@@ -7215,22 +7274,28 @@ body.page-accueil .footer-heading {
     color: var(--jade-rose);
 }
 
-body.page-accueil .footer-links {
+body.page-accueil .footer-links,
+body.page-presentation .footer-links {
     gap: 0.35rem;
 }
 
 body.page-accueil .footer-links a,
-body.page-accueil .footer-contact-link {
+body.page-accueil .footer-contact-link,
+body.page-presentation .footer-links a,
+body.page-presentation .footer-contact-link {
     font-size: 0.85rem;
     color: var(--jade-grey);
 }
 
 body.page-accueil .footer-links a:hover,
-body.page-accueil .footer-contact-link:hover {
+body.page-accueil .footer-contact-link:hover,
+body.page-presentation .footer-links a:hover,
+body.page-presentation .footer-contact-link:hover {
     color: var(--jade-cream);
 }
 
-body.page-accueil .footer-bottom {
+body.page-accueil .footer-bottom,
+body.page-presentation .footer-bottom {
     max-width: 1140px;
     margin-top: 3rem;
     padding-top: 1.5rem;
@@ -7240,13 +7305,14 @@ body.page-accueil .footer-bottom {
     color: rgba(245, 239, 230, 0.4);
 }
 
-body.page-accueil.light-mode .footer-bottom {
+body.page-accueil.light-mode .footer-bottom,
+body.page-presentation.light-mode .footer-bottom {
     border-top-color: rgba(28, 18, 25, 0.1);
     color: rgba(28, 18, 25, 0.55);
 }
 
 /* ==========================================================================
-   BLOC FINAL UNIFIE W3C <-> BOOTSTRAP (SANS DOUBLONS NI CONFLITS)
+   BLOC FINAL UNIFIE W3C <-> BOOTSTRAP
    ========================================================================== */
 
 /* SECTION "LA MAISON" : alignement des colonnes & miniature carree sans bordure */
@@ -7464,18 +7530,21 @@ body.page-accueil .site-header .btn-login,
 /* VERSION MOBILE : Logo header, toggle theme flottant & menu burger identiques a Bootstrap */
 @media (max-width: 991.98px) {
     /* Header & Logo mobile */
-    body.page-accueil .site-header {
+    body.page-accueil .site-header,
+    body.page-presentation .site-header {
         min-height: 68px !important;
         padding: 0 1.25rem !important;
     }
 
-    body.page-accueil .site-header .brand-logo {
+    body.page-accueil .site-header .brand-logo,
+    body.page-presentation .site-header .brand-logo {
         height: 44px !important;
         max-height: 44px !important;
         width: auto !important;
     }
 
-    body.page-accueil .header-right-actions {
+    body.page-accueil .header-right-actions,
+    body.page-presentation .header-right-actions {
         gap: 0.85rem !important;
     }
 
@@ -7776,4 +7845,162 @@ body.page-accueil .site-header .btn-login,
     .w3c-mobile-menu-label {
         display: none !important;
     }
+}
+
+/* ==========================================================================
+   ALIGNEMENT PAGE PRÉSENTATION W3C SUR BOOTSTRAP & ACCUEIL
+   ========================================================================== */
+
+/* Hero Présentation : plein écran derrière le header fixe */
+body.page-presentation .hero-presentation {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 150px 20px 85px 20px;
+    background: linear-gradient(90deg, rgba(28, 18, 26, 0.95) 0%, rgba(28, 18, 26, 0.65) 50%, rgba(28, 18, 26, 0.1) 100%),
+                url('../images/Lobby_h%C3%B4tel_prestige.png');
+    background-color: var(--jade-ink);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.page-presentation.light-mode .hero-presentation {
+    background: linear-gradient(90deg, rgba(247, 245, 243, 0.95) 0%, rgba(247, 245, 243, 0.78) 50%, rgba(247, 245, 243, 0.35) 100%),
+                url('../images/Lobby_h%C3%B4tel_prestige.png');
+    background-color: var(--jade-ink);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.page-presentation .hero-presentation .hero-content {
+    max-width: 1140px;
+}
+
+@media (min-width: 768px) {
+    body.page-presentation .hero-presentation {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 160px 40px 85px 40px;
+    }
+}
+
+@media (min-width: 1025px) {
+    body.page-presentation .hero-presentation {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 160px 40px 80px 40px;
+    }
+}
+
+/* Photo + carte citation après l'intro (sans retour à la ligne du "»") */
+body.page-presentation .feature-card {
+    padding: 28px 18px;
+}
+
+body.page-presentation .feature-card h3 {
+    font-size: clamp(1.15rem, 4.3vw, 1.38rem);
+    line-height: 1.3;
+}
+
+@media (min-width: 1025px) {
+    body.page-presentation .feature-card {
+        padding: 40px;
+    }
+}
+
+/* Section "Nos valeurs" : animation identique à "Nos engagements" */
+body.page-presentation .values-container {
+    max-width: 1140px;
+    gap: 1.5rem;
+}
+
+body.page-presentation .value-card {
+    background: var(--jade-surface);
+    border: 1px solid var(--jade-line);
+    border-radius: 1.5rem;
+    padding: 2.25rem 2.5rem;
+    box-shadow: none;
+    transition: background-color 0.4s ease, transform 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+}
+
+body.page-presentation .value-card:hover,
+body.page-presentation .value-card:active {
+    background-color: var(--jade-surface) !important;
+    border-color: var(--jade-rose) !important;
+    transform: translateY(-4px) !important;
+    box-shadow: none !important;
+}
+
+body.page-presentation .value-num {
+    font-family: var(--font-heading);
+    font-size: clamp(3.2rem, 5vw, 4.4rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--jade-wine);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    transition: color 0.4s ease;
+}
+
+body.page-presentation .value-card:hover .value-num,
+body.page-presentation .value-card:active .value-num {
+    color: var(--jade-rose);
+    transform: none;
+}
+
+body.page-presentation .value-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    font-weight: 500;
+    color: var(--jade-cream);
+    margin-bottom: 0.75rem;
+}
+
+body.page-presentation .value-card:hover h3,
+body.page-presentation .value-card:active h3 {
+    color: var(--jade-cream);
+}
+
+body.page-presentation .value-card p {
+    color: var(--jade-grey);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+body.page-presentation .value-line {
+    margin-top: 2rem;
+    height: 1px;
+    width: 40px;
+    background: hsla(350, 40%, 60%, 0.5);
+    box-shadow: none;
+    transition: width 0.4s ease;
+}
+
+body.page-presentation .value-card:hover .value-line,
+body.page-presentation .value-card:active .value-line {
+    width: 75px;
+    height: 1px;
+    background: hsla(350, 40%, 60%, 0.5);
+    box-shadow: none;
+}
+
+body.page-presentation.light-mode .value-card {
+    background-color: #FFFFFF;
+    border-color: rgba(28, 18, 25, 0.16);
+    box-shadow: none;
+}
+
+body.page-presentation.light-mode .value-card:hover,
+body.page-presentation.light-mode .value-card:active {
+    background-color: #FFFFFF !important;
+    border-color: var(--jade-rose) !important;
+    box-shadow: none !important;
+}
+
+body.page-presentation.light-mode .value-card:hover .value-num,
+body.page-presentation.light-mode .value-card:active .value-num {
+    color: var(--jade-rose);
 }
