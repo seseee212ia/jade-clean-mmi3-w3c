@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const loginBtn = document.createElement('a');
             loginBtn.className = 'w3c-mobile-menu-login';
             loginBtn.href = headerLogin ? headerLogin.getAttribute('href') : 'connexion.html';
-            loginBtn.textContent = headerLogin ? (headerLogin.textContent.trim() || 'Se connecter') : 'Se connecter';
+            loginBtn.textContent = 'Se connecter';
 
             const closeBtn = document.createElement('button');
             closeBtn.type = 'button';
