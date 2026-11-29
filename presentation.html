@@ -36,33 +36,37 @@
   </script>
 
   <!-- Navbar Bootstrap identique aux autres pages (compatible global.js + avatar profil) -->
-  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar" aria-label="Navigation principale">
-    <div class="container-fluid px-3 px-md-5">
-      <a class="navbar-brand" href="index.html" aria-label="Jade Clean — accueil">
-        <img src="img/jadeclean-logo.webp" alt="Jade Clean">
+  <nav class="navbar navbar-expand-lg fixed-top navbar-principale scrolled" id="mainNavbar">
+    <div class="container-fluid nav-grid-container">
+      <a class="navbar-brand py-0 d-flex align-items-center" href="index.html" aria-label="Jade Clean — accueil">
+        <img src="img/jadeclean-logo.webp" alt="Jade Clean" class="logo">
       </a>
 
-      <ul class="navbar-nav nav-center-links mx-auto d-none d-lg-flex">
-        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
-        <li class="nav-item"><a class="nav-link active" aria-current="page" href="presentation.html">Présentation</a></li>
-        <li class="nav-item"><a class="nav-link" href="competences.html">Prestations</a></li>
-        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-        <li class="nav-item"><a class="nav-link" href="avis-clients.html">Avis</a></li>
+      <ul class="navbar-nav flex-row align-items-center gap-4 my-0 nav-center-links">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="presentation.html">Présentation</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="competences.html">Prestations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="avis-clients.html">Avis</a>
+        </li>
       </ul>
 
-      <div class="nav-right-actions d-flex align-items-center gap-2 gap-md-3">
-        <button type="button" class="theme-toggle d-none d-md-inline-flex" aria-label="Changer de thème">
-          <span class="theme-toggle-icon moon">
-            <img src="img/icons-lune.png" alt="Mode sombre" class="theme-icon-img">
-          </span>
-          <span class="theme-toggle-icon sun">
-            <img src="img/icons-soleil.png" alt="Mode clair" class="theme-icon-img">
-          </span>
+      <div class="d-flex align-items-center gap-2 gap-lg-3 nav-right-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Changer de thème" aria-pressed="false">
+          <span class="theme-toggle-icon moon"><img src="img/icons-lune.png" alt="Mode sombre" class="theme-icon-img"></span>
+          <span class="theme-toggle-icon sun"><img src="img/icons-soleil.png" alt="Mode clair" class="theme-icon-img"></span>
         </button>
-
         <a href="connexion.html" class="nav-cta" id="navAuthBtn">Se connecter</a>
-
-        <button type="button" id="menu-btn" class="d-lg-none" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+        <button id="menu-btn" class="burger d-lg-none" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile">
           <span></span>
           <span></span>
           <span></span>
@@ -71,16 +75,24 @@
     </div>
   </nav>
 
-  <!-- Menu Mobile -->
-  <div id="menu-mobile" aria-label="Menu mobile">
+  <nav id="menu-mobile" aria-label="Menu mobile">
+    <p class="titre">NAVIGATION</p>
+
     <ul>
-      <li><a href="index.html">Accueil</a></li>
-      <li class="actif"><a href="presentation.html" class="active" aria-current="page">Présentation</a></li>
+      <li class="actif"><a href="index.html">Accueil</a></li>
+      <li><a href="presentation.html">Présentation</a></li>
       <li><a href="competences.html">Prestations</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li><a href="avis-clients.html">Avis</a></li>
     </ul>
-  </div>
+
+    <div class="d-flex justify-content-center mt-auto">
+      <button type="button" class="theme-toggle" aria-label="Changer de thème" aria-pressed="false">
+        <span class="theme-toggle-icon moon"><img src="img/icons-lune.png" alt="Mode sombre" class="theme-icon-img"></span>
+        <span class="theme-toggle-icon sun"><img src="img/icons-soleil.png" alt="Mode clair" class="theme-icon-img"></span>
+      </button>
+    </div>
+  </nav>
 
   <main>
     <!-- Hero Section Présentation -->
