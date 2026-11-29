@@ -7848,7 +7848,7 @@ body.page-accueil .site-header .btn-login,
 }
 
 /* ==========================================================================
-   ALIGNEMENT PAGE PRÉSENTATION W3C SUR BOOTSTRAP & ACCUEIL
+   CORRECTIFS COMPLETS PAGE PRÉSENTATION & FOOTER (ALIGNEMENT BOOTSTRAP)
    ========================================================================== */
 
 /* Hero Présentation : plein écran derrière le header fixe */
@@ -7877,23 +7877,7 @@ body.page-presentation .hero-presentation .hero-content {
     max-width: 1140px;
 }
 
-@media (min-width: 768px) {
-    body.page-presentation .hero-presentation {
-        min-height: 100vh;
-        min-height: 100svh;
-        padding: 160px 40px 85px 40px;
-    }
-}
-
-@media (min-width: 1025px) {
-    body.page-presentation .hero-presentation {
-        min-height: 100vh;
-        min-height: 100svh;
-        padding: 160px 40px 80px 40px;
-    }
-}
-
-/* Photo + carte citation après l'intro (sans retour à la ligne du "»") */
+/* Carte citation sous la photo (mobile sans retour à la ligne du "»") */
 body.page-presentation .feature-card {
     padding: 28px 18px;
 }
@@ -7909,98 +7893,182 @@ body.page-presentation .feature-card h3 {
     }
 }
 
-/* Section "Nos valeurs" : animation identique à "Nos engagements" */
+/* Section "Nos valeurs" : rendu et survol identiques à Bootstrap */
+body.page-presentation .values-section {
+    border-bottom: 1px solid var(--jade-line);
+}
+
 body.page-presentation .values-container {
     max-width: 1140px;
     gap: 1.5rem;
 }
 
 body.page-presentation .value-card {
-    background: var(--jade-surface);
+    background-color: var(--jade-surface);
     border: 1px solid var(--jade-line);
     border-radius: 1.5rem;
-    padding: 2.25rem 2.5rem;
+    padding: 2.5rem 2.25rem;
     box-shadow: none;
-    transition: background-color 0.4s ease, transform 0.3s ease, border-color 0.3s ease;
+    transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
     cursor: default;
 }
 
 body.page-presentation .value-card:hover,
 body.page-presentation .value-card:active {
-    background-color: var(--jade-surface) !important;
+    background-color: #361922 !important;
     border-color: var(--jade-rose) !important;
+    box-shadow: 0 12px 32px rgba(200, 113, 126, 0.16) !important;
     transform: translateY(-4px) !important;
-    box-shadow: none !important;
 }
 
 body.page-presentation .value-num {
     font-family: var(--font-heading);
-    font-size: clamp(3.2rem, 5vw, 4.4rem);
+    font-size: 2.3rem;
     font-style: italic;
     font-weight: 400;
-    color: var(--jade-wine);
+    color: var(--jade-rose);
     line-height: 1;
     margin-bottom: 1.5rem;
-    transition: color 0.4s ease;
+    transition: color 0.35s ease;
 }
 
 body.page-presentation .value-card:hover .value-num,
 body.page-presentation .value-card:active .value-num {
-    color: var(--jade-rose);
+    color: #ffffff;
     transform: none;
 }
 
 body.page-presentation .value-card h3 {
-    font-family: var(--font-heading);
-    font-size: 1.9rem;
+    font-family: var(--font-body);
+    font-size: 1.25rem;
     font-weight: 500;
+    letter-spacing: -0.01em;
     color: var(--jade-cream);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
+    transition: color 0.35s ease;
 }
 
 body.page-presentation .value-card:hover h3,
 body.page-presentation .value-card:active h3 {
-    color: var(--jade-cream);
+    color: var(--jade-rose);
 }
 
 body.page-presentation .value-card p {
+    font-family: var(--font-body);
     color: var(--jade-grey);
     font-size: 0.9rem;
-    line-height: 1.6;
+    line-height: 1.65;
     margin-bottom: 0;
 }
 
 body.page-presentation .value-line {
     margin-top: 2rem;
     height: 1px;
-    width: 40px;
-    background: hsla(350, 40%, 60%, 0.5);
+    width: 32px;
+    background: var(--jade-rose);
+    opacity: 0.55;
     box-shadow: none;
-    transition: width 0.4s ease;
+    transition: width 0.35s ease, height 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
 }
 
 body.page-presentation .value-card:hover .value-line,
 body.page-presentation .value-card:active .value-line {
-    width: 75px;
-    height: 1px;
-    background: hsla(350, 40%, 60%, 0.5);
-    box-shadow: none;
+    width: 56px;
+    height: 2px;
+    opacity: 1;
+    background: var(--jade-rose);
+    box-shadow: 0 0 10px rgba(200, 113, 126, 0.65);
 }
 
 body.page-presentation.light-mode .value-card {
-    background-color: #FFFFFF;
+    background-color: #ffffff;
     border-color: rgba(28, 18, 25, 0.16);
-    box-shadow: none;
 }
 
 body.page-presentation.light-mode .value-card:hover,
 body.page-presentation.light-mode .value-card:active {
-    background-color: #FFFFFF !important;
-    border-color: var(--jade-rose) !important;
-    box-shadow: none !important;
+    background-color: #fcf4f5 !important;
+    border-color: var(--jade-wine) !important;
+    box-shadow: 0 12px 30px rgba(107, 36, 51, 0.12) !important;
 }
 
 body.page-presentation.light-mode .value-card:hover .value-num,
 body.page-presentation.light-mode .value-card:active .value-num {
-    color: var(--jade-rose);
+    color: var(--jade-wine);
+}
+
+body.page-presentation.light-mode .value-card:hover h3,
+body.page-presentation.light-mode .value-card:active h3 {
+    color: var(--jade-wine);
+}
+
+/* Footer page Présentation : citation centrée + trait de séparation + espacement liens */
+body.page-presentation .footer-quote {
+    text-align: center;
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    margin: 0 auto 2.5rem;
+}
+
+body.page-presentation .footer-divider-top {
+    display: block;
+    max-width: 1140px;
+    height: 1px;
+    margin: 0 auto 3.5rem;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+body.page-presentation.light-mode .footer-divider-top {
+    background-color: rgba(28, 18, 25, 0.1);
+}
+
+body.page-presentation .footer-logo-img {
+    margin-bottom: 1.5rem;
+}
+
+body.page-presentation .footer-heading {
+    margin-bottom: 1.4rem;
+}
+
+body.page-presentation .footer-links {
+    gap: 0.85rem;
+}
+
+body.page-presentation .footer-contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+body.page-presentation .footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Mobile : icône lune visible sur le bouton flottant & espacement menu burger */
+@media (max-width: 991.98px) {
+    body:not(.light-mode) .mobile-theme-fab .mini-icon-moon {
+        background-color: #f5efe6 !important;
+    }
+
+    body:not(.light-mode) .mobile-theme-fab .mini-icon-moon img.theme-icon-img {
+        filter: brightness(0) saturate(100%) invert(8%) sepia(18%) saturate(1350%) hue-rotate(275deg) brightness(95%) contrast(96%) !important;
+        opacity: 1 !important;
+    }
+
+    body:not(.light-mode) .mobile-theme-fab .mini-icon-sun img.theme-icon-img {
+        filter: brightness(0) invert(0.75) !important;
+        opacity: 1 !important;
+    }
+
+    .w3c-mobile-menu-label {
+        font-size: 0.58rem !important;
+        padding-bottom: 0.9rem !important;
+    }
+
+    .site-header .main-nav ul a,
+    .site-header .main-nav > a {
+        font-size: 1.45rem !important;
+        padding: 0.95rem 0 !important;
+    }
 }
