@@ -44,10 +44,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initSessionGlobale();
 });
 
-/* ---------- Menu burger ---------- */
+/* ---------- Menu burger (aligné à l'identique sur W3C) ---------- */
 function initMenuMobile() {
   const menuBtn = document.getElementById('menu-btn');
   const menuMobile = document.getElementById('menu-mobile');
+  const navbar = document.getElementById('mainNavbar');
   if (!menuBtn || !menuMobile) return;
 
   const fermer = () => {
@@ -55,14 +56,74 @@ function initMenuMobile() {
     menuMobile.classList.remove('ouvert');
     menuBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    const fabBtn = document.getElementById('mobileThemeBtn');
+    if (fabBtn) fabBtn.classList.remove('hidden-menu');
   };
+
+  // Injecter la barre supérieure (Logo + Se connecter + Croix) identique à la version W3C
+  if (!menuMobile.querySelector('.bs-mobile-menu-header')) {
+    const headerLogo = navbar ? navbar.querySelector('.navbar-brand img') : null;
+    const headerLogin = navbar ? navbar.querySelector('#navAuthBtn, .nav-cta') : null;
+
+    const topBar = document.createElement('div');
+    topBar.className = 'bs-mobile-menu-header';
+
+    const logoLink = document.createElement('a');
+    logoLink.className = 'bs-menu-logo';
+    logoLink.href = 'index.html';
+    logoLink.setAttribute('aria-label', 'Jade Clean — accueil');
+    if (headerLogo) {
+      logoLink.appendChild(headerLogo.cloneNode(true));
+    } else {
+      logoLink.textContent = 'JADE clean';
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'bs-mobile-menu-actions';
+
+    const loginBtn = document.createElement('a');
+    loginBtn.className = 'bs-mobile-menu-login';
+    loginBtn.href = headerLogin ? headerLogin.getAttribute('href') : 'connexion.html';
+    loginBtn.textContent = 'Se connecter';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'bs-mobile-menu-close';
+    closeBtn.setAttribute('aria-label', 'Fermer le menu');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.addEventListener('click', fermer);
+
+    actions.appendChild(loginBtn);
+    actions.appendChild(closeBtn);
+    topBar.appendChild(logoLink);
+    topBar.appendChild(actions);
+
+    menuMobile.insertBefore(topBar, menuMobile.firstChild);
+  }
+
+  // Détecter automatiquement la page courante pour colorer le lien actif en rose
+  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  menuMobile.querySelectorAll('ul li').forEach((li) => {
+    const link = li.querySelector('a');
+    if (!link) return;
+    const linkFile = (link.getAttribute('href') || '').split('/').pop().split('#')[0];
+    const isCurrent = linkFile === currentFile || (currentFile === 'index.html' && (linkFile === '' || linkFile === 'index.html'));
+    li.classList.toggle('actif', isCurrent);
+    link.classList.toggle('active', isCurrent);
+    if (isCurrent) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
 
   menuBtn.addEventListener('click', () => {
     const ouvert = menuMobile.classList.toggle('ouvert');
     menuBtn.classList.toggle('ouvert', ouvert);
-    menuBtn.setAttribute('aria-expanded', ouvert);
-    // Bloque le défilement de la page quand le menu est ouvert
+    menuBtn.setAttribute('aria-expanded', String(ouvert));
     document.body.style.overflow = ouvert ? 'hidden' : '';
+    const fabBtn = document.getElementById('mobileThemeBtn');
+    if (fabBtn) fabBtn.classList.toggle('hidden-menu', ouvert);
   });
 
   // Un clic sur un lien ou la touche Échap referme le menu
@@ -118,7 +179,6 @@ function initReveal() {
   elements.forEach(el => observateur.observe(el));
 }
 
-
 /* ---------- Affichage / Masquage de la navbar au scroll ---------- */
 function initNavbarScroll() {
   const navbar = document.getElementById('mainNavbar');
@@ -150,7 +210,6 @@ function initNavbarScroll() {
     lastScroll = currentScroll;
   }, { passive: true });
 }
-
 
 /* ---------- Gestion de la session utilisateur, avatar & menu profil sur tout le site (validité 25 min) ---------- */
 const DUREE_SESSION_MS = 25 * 60 * 1000; // 25 minutes
@@ -277,7 +336,7 @@ function ouvrirModaleProfilUtilisateur(role, nomUtilisateur) {
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content jade-profil-modal">
           <div class="modal-header border-0 pb-0">
-            <h5 class="modal-title" style="font-family: var(--font-display); font-size: 1.65rem; font-weight: 400;">Mon profil</h5>
+            <h5 class="modal-title" style="font-family: var(--font-heading); font-size: 1.65rem; font-weight: 400;">Mon profil</h5>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
           </div>
           <form id="jadeFormProfilUtilisateur">
@@ -353,7 +412,7 @@ function monterMenuProfilNavbar(role, pageCourante, estSurEspacePrive) {
   const nomUtilisateur = lireDonneeSession('jadeUserName') || 'rvmioraniaina';
   const sousTitreRole = role === 'interne' ? 'Jade Clean · Administration' : 'Hôtel Le Prestige · Directeur';
 
-  // 1. Ajouter le lien "Espace client" (ou "Espace interne") dans les liens centraux de la navbar comme sur la maquette
+  // 1. Ajouter le lien "Espace client" (ou "Espace interne") dans les liens centraux de la navbar
   if (navCenterLinks && !navCenterLinks.querySelector('.nav-item-espace')) {
     const liEspace = document.createElement('li');
     liEspace.className = 'nav-item nav-item-espace';
@@ -506,12 +565,11 @@ function initSessionGlobale() {
   }
 }
 
-/* ---------- Toggle flottant mobile mode clair / sombre (identique à W3C) ---------- */
+/* ---------- Toggle flottant mobile mode clair / sombre (identique à W3C avec icônes PNG) ---------- */
 function initMobileThemeFab() {
   const htmlEl = document.documentElement;
   const bodyEl = document.body;
 
-  // Créer le bouton flottant mobile s'il n'est pas déjà dans le HTML
   let fabBtn = document.getElementById('mobileThemeBtn');
   if (!fabBtn) {
     fabBtn = document.createElement('button');
@@ -523,12 +581,16 @@ function initMobileThemeFab() {
     bodyEl.appendChild(fabBtn);
   }
 
-  // Générer la piste complète avec les deux icônes lune et soleil (alignée sur W3C et global.css)
-  fabBtn.innerHTML =
-    '<span class="theme-toggle-icon fab-icon moon" aria-hidden="true">&#9790;</span>' +
-    '<span class="theme-toggle-icon fab-icon sun" aria-hidden="true">&#9728;</span>';
+  // Utiliser exactement les mêmes icônes images (icons-lune.png / icons-soleil.png) que le toggle desktop et W3C
+  fabBtn.innerHTML = `
+    <span class="theme-toggle-icon moon">
+      <img src="img/icons-lune.png" alt="Mode sombre" class="theme-icon-img">
+    </span>
+    <span class="theme-toggle-icon sun">
+      <img src="img/icons-soleil.png" alt="Mode clair" class="theme-icon-img">
+    </span>
+  `;
 
-  // Synchronisation de l'état clair/sombre (compatible avec le thème existant Bootstrap)
   const syncVisualState = (theme) => {
     const isLight = theme === 'light';
     bodyEl.classList.toggle('light-mode', isLight);
@@ -550,24 +612,20 @@ function initMobileThemeFab() {
     syncVisualState(next);
   };
 
-  // Initialisation au chargement
   const savedTheme = htmlEl.getAttribute('data-theme') || localStorage.getItem('jadeclean-theme') || 'dark';
   applyThemeState(savedTheme);
 
-  // Bascule au clic sur le bouton flottant mobile
   fabBtn.addEventListener('click', () => {
     const currentIsLight = htmlEl.getAttribute('data-theme') === 'light' || bodyEl.classList.contains('light-mode');
     applyThemeState(currentIsLight ? 'dark' : 'light');
   });
 
-  // Synchronisation automatique si le bouton desktop (.theme-toggle) modifie data-theme
   const themeObserver = new MutationObserver(() => {
     const currentTheme = htmlEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     syncVisualState(currentTheme);
   });
   themeObserver.observe(htmlEl, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // Masquer le toggle quand #menu-mobile est ouvert (comme .hidden-menu sur W3C)
   const mobileMenu = document.getElementById('menu-mobile');
   if (mobileMenu) {
     const menuObserver = new MutationObserver(() => {
