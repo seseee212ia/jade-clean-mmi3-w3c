@@ -1,11 +1,32 @@
 document.addEventListener('DOMContentLoaded', function() {
-    
+    document.documentElement.classList.add('js');
+
     // Forcer la lecture des états animations
     document.addEventListener("touchstart", function() {}, {passive: true});
 
     const header = document.querySelector('.site-header');
     const mobileThemeBtn = document.getElementById('mobileThemeBtn');
     const themeToggleLabel = document.getElementById('themeToggle');
+
+    // Barre de progression de lecture
+    let barreLecture = document.querySelector('.barre-lecture');
+    if (!barreLecture) {
+        barreLecture = document.createElement('div');
+        barreLecture.className = 'barre-lecture';
+        barreLecture.setAttribute('aria-hidden', 'true');
+        document.body.prepend(barreLecture);
+    }
+
+    function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        barreLecture.style.width = pct + '%';
+    }
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
 
     // Garantit l'affichage des icônes icons-lune et icons-soleil dans les toggles
     if (themeToggleLabel) {
@@ -41,34 +62,78 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Gestion du menu burger mobile
+    // Gestion du menu burger mobile (ouverture & fermeture sur croix / liens / Échap)
     const burgerMenu = document.querySelector('.burger-menu');
     const mainNav = document.querySelector('.main-nav');
+    const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
     const navLinks = document.querySelectorAll('.main-nav a');
+
+    function closeMobileMenu() {
+        if (burgerMenu) burgerMenu.classList.remove('active');
+        if (mainNav) mainNav.classList.remove('active');
+        document.body.style.overflow = '';
+        if (mobileThemeBtn) {
+            mobileThemeBtn.classList.remove('hidden-menu');
+        }
+    }
 
     if (burgerMenu && mainNav) {
         burgerMenu.addEventListener('click', function() {
             burgerMenu.classList.toggle('active');
             mainNav.classList.toggle('active');
             const isMenuOpen = mainNav.classList.contains('active');
-            // Empêcher le scroll du fond quand le menu est ouvert
             document.body.style.overflow = isMenuOpen ? 'hidden' : '';
             if (mobileThemeBtn) {
                 mobileThemeBtn.classList.toggle('hidden-menu', isMenuOpen);
             }
         });
 
-        // Fermer le menu si on clique sur un lien
+        if (closeMobileMenuBtn) {
+            closeMobileMenuBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                closeMobileMenu();
+            });
+        }
+
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                burgerMenu.classList.remove('active');
-                mainNav.classList.remove('active');
-                document.body.style.overflow = '';
-                if (mobileThemeBtn) {
-                    mobileThemeBtn.classList.remove('hidden-menu');
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+                closeMobileMenu();
+            }
+        });
+    }
+
+    // Animations d'apparition au défilement (.reveal)
+    const revealTargets = document.querySelectorAll(
+        '.intro-left, .intro-right, .feature-container, .clients-section .section-header, .client-item, .values-section .section-header, .value-card'
+    );
+
+    revealTargets.forEach((el, idx) => {
+        el.classList.add('reveal');
+        if (el.classList.contains('value-card') || el.classList.contains('client-item')) {
+            const delay = idx % 3;
+            if (delay === 1) el.classList.add('reveal-d1');
+            if (delay === 2) el.classList.add('reveal-d2');
+        }
+    });
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
                 }
             });
-        });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     }
 
     // Ombre dynamique du header au défilement (scroll)
@@ -101,11 +166,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Animation des clients au clic (Mobile / Tablette)
     const clientItems = document.querySelectorAll('.clients-list .client-item');
     clientItems.forEach(item => {
-        item.addEventListener('click', function(e) {
-            // On bascule une classe 'mobile-open' pour ouvrir l'image au toucher
+        item.addEventListener('click', function() {
             this.classList.toggle('mobile-open');
-            
-            // Ferme les autres pour garder un affichage propre
             clientItems.forEach(otherItem => {
                 if (otherItem !== this) {
                     otherItem.classList.remove('mobile-open');
@@ -127,25 +189,20 @@ document.addEventListener('DOMContentLoaded', function() {
             body.classList.remove('light-mode');
         }
 
-        // Synchronise le switch du header (tablette/desktop)
         if (themeCheckbox) {
             themeCheckbox.checked = isLight;
         }
 
-        // Synchronise l'état accessible du toggle flottant mobile
         if (mobileThemeBtn) {
             mobileThemeBtn.setAttribute('aria-checked', isLight ? 'true' : 'false');
         }
 
-        // Met à jour l'ombre du header si la page est déjà scrollée
         handleScroll();
     }
 
-    // Charger l'état enregistré au démarrage et lors du retour arrière navigateur
     applySavedTheme();
     window.addEventListener('pageshow', applySavedTheme);
 
-    // Écouter le changement sur la checkbox (Tablette & Desktop)
     if (themeCheckbox) {
         themeCheckbox.addEventListener('change', function() {
             localStorage.setItem('theme', this.checked ? 'light' : 'dark');
@@ -153,7 +210,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Écouter le clic sur le toggle flottant (Mobile)
     if (mobileThemeBtn) {
         mobileThemeBtn.addEventListener('click', function() {
             const nextTheme = body.classList.contains('light-mode') ? 'dark' : 'light';
