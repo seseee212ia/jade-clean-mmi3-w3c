@@ -7640,3 +7640,62 @@ body.page-accueil .btn-cta-phone .phone-icon {
         display: none !important;
     }
 }
+
+/* ==========================================================================
+   CORRECTION BOUTON « SE CONNECTER » & ORDRE DES LIENS MOBILE (VERSION W3C)
+   ========================================================================== */
+
+/* Bouton « Se connecter » : sur une seule ligne, sans majuscules forcées */
+.site-header .btn-login,
+body.page-accueil .site-header .btn-login,
+.w3c-mobile-menu-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-transform: none;
+    letter-spacing: 0.04em;
+}
+
+/* Ordre mobile des liens aligné sur Bootstrap (sans impact sur ordinateur >= 992px) */
+@media (max-width: 991.98px) {
+    .site-header .main-nav li,
+    .site-header .main-nav > a {
+        order: 6;
+    }
+
+    /* Accueil */
+    .site-header .main-nav li:has(> a[href$="index.html"]),
+    .site-header .main-nav li:has(> a[href="./"]),
+    .site-header .main-nav li:has(> a[href="/"]),
+    .site-header .main-nav > a[href$="index.html"],
+    .site-header .main-nav > a[href="./"],
+    .site-header .main-nav > a[href="/"] {
+        order: 1 !important;
+    }
+
+    /* Présentation */
+    .site-header .main-nav li:has(> a[href*="presentation"]),
+    .site-header .main-nav > a[href*="presentation"] {
+        order: 2 !important;
+    }
+
+    /* Prestations */
+    .site-header .main-nav li:has(> a[href*="prestations"]),
+    .site-header .main-nav > a[href*="prestations"] {
+        order: 3 !important;
+    }
+
+    /* Contact */
+    .site-header .main-nav li:has(> a[href*="contact"]),
+    .site-header .main-nav > a[href*="contact"] {
+        order: 4 !important;
+    }
+
+    /* Avis */
+    .site-header .main-nav li:has(> a[href*="avis"]),
+    .site-header .main-nav > a[href*="avis"] {
+        order: 5 !important;
+    }
+}
