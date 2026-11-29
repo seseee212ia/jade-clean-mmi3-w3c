@@ -1,10 +1,28 @@
+/* ==========================================================================
+   PAGE D'ACCUEIL — Alignée à l'identique sur la version W3C (Web & Mobile)
+   ========================================================================== */
+
+/* Conteneurs calibrés sur 1140px comme la version W3C */
+#home .contenu,
+.chiffres-cles .container,
+#manifeste .container,
+#services .container,
+section .container,
+#forfaits .container,
+.banniere-contact-accueil .container {
+  max-width: 1140px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ---------- 1. Hero Section (#home) ---------- */
 .header {
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   overflow: hidden;
   background: var(--jade-ink);
 }
@@ -31,20 +49,23 @@
 .header .contenu {
   position: relative;
   z-index: 2;
-  flex: 1;
-  display: flex;
-  align-items: center;
+  width: 100%;
   padding-top: 96px;
-  padding-bottom: 1.5rem;
+  padding-bottom: 4.5rem;
 }
 
 .header h1 {
-  margin-top: 0;
+  margin-top: 1rem;
+  margin-bottom: 0;
   font-family: var(--font-heading);
   font-size: clamp(2.7rem, 4.6vw, 4.35rem);
   line-height: 0.98;
   color: var(--jade-cream);
   font-weight: 500;
+}
+
+.header h1 span {
+  display: inline;
 }
 
 .header h1 em,
@@ -55,6 +76,7 @@
 
 .header .description {
   margin-top: 2rem;
+  margin-bottom: 0;
   max-width: 28rem;
   font-size: 15px;
   line-height: 1.7;
@@ -77,10 +99,11 @@
   padding: 0 1.65rem;
   border-radius: 15px;
   background: var(--jade-wine);
-  color: var(--jade-cream);
+  color: #f5efe6;
   border: none;
   font-family: var(--font-body);
   font-size: .65rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: .2em;
   text-decoration: none;
@@ -91,7 +114,7 @@
 
 .bouton-primaire:hover {
   background: var(--jade-action);
-  color: var(--jade-cream);
+  color: #f5efe6;
   box-shadow: none;
   transform: none;
 }
@@ -109,6 +132,7 @@
   color: var(--jade-cream);
   font-family: var(--font-body);
   font-size: .65rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: .2em;
   text-decoration: none;
@@ -124,13 +148,19 @@
 
 .visuel-arche {
   position: absolute;
-  right: 4%;
+  right: 1.5rem;
   top: 52%;
   transform: translateY(-50%);
-  width: 34%;
+  width: 39%;
   max-width: 450px;
   display: none;
   z-index: 1;
+}
+
+@media (min-width: 992px) {
+  .visuel-arche {
+    display: block;
+  }
 }
 
 .cadre-arche {
@@ -141,24 +171,66 @@
   height: 100%;
   border-radius: 999px 999px 0 0;
   border: 1px solid hsla(350, 40%, 60%, 0.4);
+  pointer-events: none;
 }
 
 .image-arche {
   position: relative;
   width: 100%;
-  aspect-ratio: 3/4;
+  aspect-ratio: 3 / 4;
   max-height: 68vh;
   object-fit: cover;
   border-radius: 999px 999px 0 0;
+  display: block;
 }
 
+/* Indicateur de scroll (identique à W3C) */
+.scroll-indicator {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 54px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 239, 230, 0.45);
+  color: var(--jade-cream);
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.scroll-indicator i {
+  font-size: 1rem;
+  animation: scrollBounce 1.8s infinite ease-in-out;
+}
+
+.scroll-indicator:hover {
+  border-color: var(--jade-rose);
+  color: var(--jade-rose);
+  transform: translateX(-50%) translateY(2px);
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- 2. Barre des chiffres clés (< 2h | 7j/7 | 100 %) ---------- */
 .chiffres-cles {
   position: relative;
   z-index: 2;
   width: 100%;
   border-bottom: 1px solid hsla(312, 20%, 24%, 0.65);
   background: var(--jade-ink);
-  padding: 0.75rem 0;
+  padding: 1.75rem 0;
 }
 
 .grille-chiffres {
@@ -167,18 +239,14 @@
 }
 
 .chiffre {
-  padding: 1.5rem 1rem;
+  padding: 1.25rem 1rem;
   text-align: center;
-}
-
-.chiffre+.chiffre {
-  border-left: none;
-  padding-left: 1rem;
 }
 
 .chiffre .valeur {
   font-family: var(--font-heading);
   font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 400;
   color: var(--jade-cream);
   line-height: 1;
 }
@@ -192,98 +260,27 @@
   line-height: 1.3;
 }
 
-.bandeau-defilant {
-  overflow: hidden;
-  border-top: 1px solid hsla(312, 20%, 24%, 0.6);
-  border-bottom: 1px solid hsla(312, 20%, 24%, 0.6);
-  background: var(--jade-wine);
-  padding: 1.35rem 0;
-}
-
-.defilement {
-  display: flex;
-  width: max-content;
-  animation: defilement 45s linear infinite;
-}
-
-.bandeau-defilant span {
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  padding: 0 2rem;
-  font-family: var(--font-heading);
-  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
-  font-style: italic;
-  color: var(--jade-cream);
-}
-
-.bandeau-defilant i {
-  color: hsla(30, 18%, 96%, 0.4);
-  font-size: .65rem;
-  flex-shrink: 0;
-}
-
-@keyframes defilement {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.sur-titre {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  font-size: .6rem;
-  text-transform: uppercase;
-  letter-spacing: .34em;
-  color: var(--jade-rose);
-  font-weight: 500;
-}
-
-.trait {
-  height: 1px;
-  width: 32px;
-  background: hsla(350, 40%, 60%, 0.6);
-}
-
-.titre-section {
-  margin-top: 1rem;
-  font-family: var(--font-heading);
-  font-size: clamp(2.3rem, 5vw, 3.8rem);
-  line-height: 1.05;
-  color: var(--jade-cream);
-}
-
-.titre-section em {
-  font-style: italic;
-  color: var(--jade-rose);
-}
-
-.texte-section {
-  margin-top: 1.25rem;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--jade-grey);
-  max-width: 34rem;
-}
-
+/* ---------- 3. Section Présentation / La Maison (#manifeste) ---------- */
 .visuels-manifeste {
   position: relative;
-  max-width: 460px;
+  width: 100%;
+  max-width: 450px;
   margin: 0 auto;
-  padding-bottom: 4.25rem;
-  padding-right: 2.25rem;
+  padding: 0 1.85rem 3.1rem 0;
+}
+
+@media (min-width: 992px) {
+  .visuels-manifeste {
+    margin: 0;
+  }
 }
 
 .image-principale {
   width: 100%;
-  aspect-ratio: 4/4.6;
+  aspect-ratio: 4 / 4.75;
   object-fit: cover;
   border-radius: 1.5rem;
+  display: block;
 }
 
 .image-secondaire {
@@ -291,16 +288,20 @@
   bottom: 0;
   right: 0;
   width: 44%;
-  border-radius: 1.25rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 1.35rem;
   border: 5px solid var(--jade-ink);
+  background-color: var(--jade-ink);
   overflow: hidden;
 }
 
 .image-secondaire img {
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 1.1rem;
+  border-radius: calc(1.35rem - 5px);
+  display: block;
 }
 
 .badge-manifeste {
@@ -319,6 +320,21 @@
   border: 1px solid hsla(312, 20%, 24%, 0.6);
 }
 
+#manifeste .titre-section {
+  font-size: clamp(2.15rem, 3.4vw, 3rem);
+  line-height: 1.12;
+  max-width: 540px;
+}
+
+.texte-section {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--jade-grey);
+  max-width: 34rem;
+}
+
 .lien-decouverte {
   display: inline-flex;
   align-items: center;
@@ -326,8 +342,13 @@
   margin-top: 2.5rem;
   text-decoration: none;
   font-size: .62rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: .26em;
+  color: var(--jade-cream);
+}
+
+.lien-decouverte:hover {
   color: var(--jade-cream);
 }
 
@@ -339,14 +360,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all .3s;
+  color: var(--jade-cream);
+  transition: all .3s ease;
 }
 
 .lien-decouverte:hover .rond {
   border-color: var(--jade-wine);
   background: var(--jade-wine);
+  color: #f5efe6;
 }
 
+/* ---------- 4. Section Savoir-faire (#services) ---------- */
 .grille-services {
   display: grid;
   gap: 1.25rem;
@@ -356,8 +380,8 @@
 .carte-service {
   position: relative;
   display: block;
-  min-height: 430px;
-  border-radius: 1.75rem;
+  min-height: 330px;
+  border-radius: 1.25rem;
   overflow: hidden;
   text-decoration: none;
 }
@@ -368,6 +392,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -379,21 +404,11 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, var(--jade-ink) 0%, hsla(310, 22%, 9%, 0.4) 50%, transparent 100%);
-  transition: opacity .4s;
+  transition: opacity .4s ease;
 }
 
 .carte-service:hover .voile {
   opacity: .92;
-}
-
-.carte-service .numero {
-  position: absolute;
-  left: 1.5rem;
-  top: 1.5rem;
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-style: italic;
-  color: hsla(30, 18%, 96%, 0.85);
 }
 
 .carte-service .fleche {
@@ -409,12 +424,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--jade-cream);
-  transition: background-color .3s;
+  color: #f5efe6;
+  transition: background-color .3s ease;
 }
 
 .carte-service:hover .fleche {
   background: var(--jade-wine);
+  color: #f5efe6;
 }
 
 .carte-service .texte {
@@ -428,7 +444,8 @@
 .carte-service h3 {
   font-family: var(--font-heading);
   font-size: clamp(2rem, 3.2vw, 2.6rem);
-  color: var(--jade-cream);
+  font-weight: 500;
+  color: #f5efe6;
   margin: 0;
   line-height: 1;
 }
@@ -446,6 +463,7 @@
   border-top: 1px solid hsla(350, 40%, 60%, 0.4);
   padding-top: .75rem;
   font-size: .58rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: .24em;
   color: var(--jade-rose);
@@ -465,6 +483,7 @@
   }
 }
 
+/* ---------- 5. Section Nos engagements ---------- */
 .grille-promesses {
   margin-top: 3.5rem;
   display: grid;
@@ -477,26 +496,28 @@
   }
 }
 
-
 .promesse {
   background: var(--jade-surface);
   border: 1px solid var(--jade-line);
   border-radius: 1.5rem;
   padding: 2.25rem 2.5rem;
-  transition: background-color .4s, transform .3s, border-color .3s;
+  transition: background-color .4s ease, transform .3s ease, border-color .3s ease;
   cursor: default;
 }
 
 .promesse:hover {
   background: var(--jade-surface);
+  border-color: var(--jade-rose);
+  transform: translateY(-4px);
 }
 
 .promesse .numero {
   font-family: var(--font-heading);
   font-size: clamp(3.5rem, 5.5vw, 4.8rem);
   font-style: italic;
+  font-weight: 400;
   color: var(--jade-wine);
-  transition: color .4s;
+  transition: color .4s ease;
   line-height: 1;
 }
 
@@ -506,13 +527,16 @@
 
 .promesse h3 {
   margin-top: 1.75rem;
+  margin-bottom: 0;
   font-family: var(--font-heading);
   font-size: 2rem;
+  font-weight: 500;
   color: var(--jade-cream);
 }
 
 .promesse p {
   margin-top: .75rem;
+  margin-bottom: 0;
   font-size: .9rem;
   line-height: 1.6;
   color: var(--jade-grey);
@@ -523,29 +547,33 @@
   height: 1px;
   width: 40px;
   background: hsla(350, 40%, 60%, 0.5);
-  transition: width .4s;
+  transition: width .4s ease;
 }
 
 .promesse:hover .trait {
   width: 75px;
 }
 
+/* ---------- 6. Section Abonnements annuels (#forfaits) ---------- */
 .carte-forfait {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   border-radius: 1.75rem;
   border: 1px solid hsla(312, 20%, 24%, 0.6);
   background: var(--jade-surface);
   padding: 2rem 2.25rem;
-  transition: transform .4s ease, border-color .3s ease;
+  transition: transform .35s ease, border-color .3s ease, box-shadow .35s ease, background-color .3s ease;
   text-decoration: none;
+  cursor: pointer;
   height: 100%;
 }
 
 .carte-forfait:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   color: var(--jade-cream);
-  border-color: var(--jade-wine);
+  border-color: var(--jade-rose);
+  box-shadow: 0 16px 36px rgba(107, 36, 51, 0.28);
 }
 
 .carte-forfait.vedette {
@@ -553,8 +581,14 @@
   background: var(--jade-wine);
 }
 
+.carte-forfait.vedette:hover {
+  background: var(--jade-action);
+  border-color: var(--jade-rose);
+}
+
 .sur-titre-carte {
   font-size: .58rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .28em;
   color: var(--jade-rose);
@@ -566,8 +600,10 @@
 
 .carte-forfait h3 {
   margin-top: .75rem;
+  margin-bottom: 0;
   font-family: var(--font-heading);
   font-size: 3.2rem;
+  font-weight: 500;
   color: var(--jade-cream);
   line-height: 1;
 }
@@ -594,6 +630,7 @@
   border-top: 1px solid hsla(30, 18%, 96%, 0.15);
   padding-top: 1.25rem;
   font-size: .58rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: .24em;
   color: hsla(30, 18%, 96%, 0.85);
@@ -601,11 +638,27 @@
 }
 
 .carte-forfait .lien-carte i {
-  transition: transform .3s;
+  transition: transform .3s ease;
 }
 
 .carte-forfait:hover .lien-carte i {
   transform: translateX(4px);
+}
+
+.forfaits-footer-link {
+  margin-top: 2.5rem;
+}
+
+.forfaits-footer-link a {
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  color: var(--jade-grey);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forfaits-footer-link a:hover {
+  color: var(--jade-cream);
 }
 
 @media (max-width: 991.98px) {
@@ -635,6 +688,7 @@
   display: none !important;
 }
 
+/* ---------- 7. Bannière Contact ---------- */
 .banniere-contact-accueil {
   padding: 2rem 0 5rem 0;
   background: var(--jade-ink);
@@ -714,6 +768,7 @@
 .bouton-blanc {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
   background: #ffffff;
   color: #1a0814;
@@ -737,6 +792,7 @@
 .bouton-contour {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
   background: transparent;
   color: #ffffff;
@@ -758,87 +814,54 @@
   color: #ffffff;
 }
 
-@media (min-width: 992px) {
-  .visuel-arche {
-    display: block;
+/* ---------- 8. Mobile Accueil (< 992px — identique à W3C) ---------- */
+@media (max-width: 991.98px) {
+  .header {
+    padding-top: 80px;
+    text-align: center;
   }
-}
 
-@media (max-width: 767px) {
+  .header .contenu {
+    padding-top: 2.5rem;
+    padding-bottom: 5rem;
+    text-align: center;
+  }
+
+  .header .sur-titre {
+    justify-content: center;
+  }
+
   .header h1 {
-    font-size: 2.8rem;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .header .description {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
   }
 
   .header .boutons {
     flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .bouton-primaire,
-  .bouton-secondaire {
+  .header .bouton-primaire,
+  .header .bouton-secondaire {
     width: 100%;
   }
 }
 
-.promesse:hover {
-  border-color: var(--jade-rose);
-  transform: translateY(-4px);
-}
-
-/* Indicateur de scroll (pilule souris + flèche vers le bas) */
-.scroll-indicator {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 54px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(245, 239, 230, 0.45);
-  color: var(--jade-cream);
-  text-decoration: none;
-  margin-top: 1.25rem;
-  transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
-}
-
-.scroll-indicator i {
-  font-size: 1rem;
-  animation: scrollBounce 1.8s infinite ease-in-out;
-}
-
-.scroll-indicator:hover {
-  border-color: var(--jade-rose);
-  color: var(--jade-rose);
-  transform: translateY(2px);
-}
-
-@keyframes scrollBounce {
-  0%, 100% {
-    transform: translateY(-4px);
-  }
-  50% {
-    transform: translateY(5px);
-  }
-}
-
-/* Cartes abonnements annuels entièrement cliquables & interactives au survol */
-.carte-forfait {
-  cursor: pointer;
-  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease, background-color 0.3s ease;
-}
-
-.carte-forfait:hover {
-  transform: translateY(-6px);
-  border-color: var(--jade-rose);
-  box-shadow: 0 16px 36px rgba(107, 36, 51, 0.28);
-}
-
-.carte-forfait.vedette:hover {
-  background: var(--jade-action);
-  border-color: var(--jade-rose);
-}
-
-/* Adaptations mode clair sur l'accueil */
+/* ---------- 9. Adaptations Mode Clair ---------- */
 :root[data-theme="light"] .chiffres-cles {
-  background: var(--jade-ink);
+  background: #ffffff;
   border-bottom-color: rgba(28, 18, 25, 0.14);
 }
 
@@ -857,6 +880,29 @@
 
 :root[data-theme="light"] .carte-service .voile {
   background: linear-gradient(to top, rgba(28, 18, 25, 0.92) 0%, rgba(28, 18, 25, 0.45) 55%, transparent 100%);
+}
+
+:root[data-theme="light"] .carte-forfait:not(.vedette) {
+  background: #ffffff;
+  border-color: rgba(28, 18, 25, 0.16);
+}
+
+:root[data-theme="light"] .carte-forfait:not(.vedette) h3,
+:root[data-theme="light"] .carte-forfait:not(.vedette) .prix {
+  color: #1c1219;
+}
+
+:root[data-theme="light"] .carte-forfait:not(.vedette) .periode {
+  color: #5a4f57;
+}
+
+:root[data-theme="light"] .carte-forfait:not(.vedette) .lien-carte {
+  color: #1c1219;
+  border-top-color: rgba(28, 18, 25, 0.14);
+}
+
+:root[data-theme="light"] .carte-forfait:not(.vedette):hover .lien-carte {
+  color: var(--jade-wine);
 }
 
 :root[data-theme="light"] .carte-forfait.vedette,
@@ -892,33 +938,4 @@
 :root[data-theme="light"] .scroll-indicator:hover {
   border-color: var(--jade-rose);
   color: var(--jade-rose);
-}
-
-/* ---------- Correction lisibilité cartes Abonnements / Engagement en mode clair ---------- */
-:root[data-theme="light"] .carte-forfait:not(.vedette) {
-  background: #ffffff;
-  border-color: rgba(28, 18, 25, 0.16);
-}
-
-:root[data-theme="light"] .carte-forfait:not(.vedette) h3,
-:root[data-theme="light"] .carte-forfait:not(.vedette) .prix {
-  color: #1c1219;
-}
-
-:root[data-theme="light"] .carte-forfait:not(.vedette) .periode {
-  color: #5a4f57;
-}
-
-:root[data-theme="light"] .carte-forfait:not(.vedette) .lien-carte {
-  color: #1c1219;
-  border-top-color: rgba(28, 18, 25, 0.14);
-}
-
-:root[data-theme="light"] .carte-forfait:not(.vedette):hover .lien-carte {
-  color: var(--jade-wine);
-}
-
-:root[data-theme="light"] .chiffres-cles {
-  background: #ffffff;
-  border-color: rgba(28, 18, 25, 0.14);
 }
