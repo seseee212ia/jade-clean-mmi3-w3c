@@ -511,7 +511,7 @@ function initMobileThemeFab() {
   const htmlEl = document.documentElement;
   const bodyEl = document.body;
 
-  // 1. Créer le bouton flottant mobile s'il n'est pas déjà dans le HTML
+  // Créer le bouton flottant mobile s'il n'est pas déjà dans le HTML
   let fabBtn = document.getElementById('mobileThemeBtn');
   if (!fabBtn) {
     fabBtn = document.createElement('button');
@@ -520,20 +520,21 @@ function initMobileThemeFab() {
     fabBtn.className = 'mobile-theme-fab visible';
     fabBtn.setAttribute('role', 'switch');
     fabBtn.setAttribute('aria-label', 'Changer de thème');
-    fabBtn.innerHTML = '<span class="fab-thumb" aria-hidden="true">&#9790;</span>';
     bodyEl.appendChild(fabBtn);
   }
 
-  const thumb = fabBtn.querySelector('.fab-thumb');
+  // Générer la piste complète avec les deux icônes lune et soleil (alignée sur W3C et global.css)
+  fabBtn.innerHTML =
+    '<span class="theme-toggle-icon fab-icon moon" aria-hidden="true">&#9790;</span>' +
+    '<span class="theme-toggle-icon fab-icon sun" aria-hidden="true">&#9728;</span>';
 
-  // 2. Synchronisation de l'état clair/sombre (compatible avec le thème existant Bootstrap)
+  // Synchronisation de l'état clair/sombre (compatible avec le thème existant Bootstrap)
   const syncVisualState = (theme) => {
     const isLight = theme === 'light';
     bodyEl.classList.toggle('light-mode', isLight);
     fabBtn.setAttribute('aria-checked', String(isLight));
-    if (thumb) {
-      thumb.innerHTML = isLight ? '&#9728;' : '&#9790;';
-    }
+    fabBtn.setAttribute('title', isLight ? 'Passer en mode sombre' : 'Passer en mode clair');
+
     document.querySelectorAll('.theme-toggle').forEach(btn => {
       btn.setAttribute('aria-pressed', String(isLight));
       btn.setAttribute('title', isLight ? 'Passer en mode sombre' : 'Passer en mode clair');
@@ -566,7 +567,7 @@ function initMobileThemeFab() {
   });
   themeObserver.observe(htmlEl, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // 3. Masquer le toggle quand #menu-mobile est ouvert (comme .hidden-menu sur W3C)
+  // Masquer le toggle quand #menu-mobile est ouvert (comme .hidden-menu sur W3C)
   const mobileMenu = document.getElementById('menu-mobile');
   if (mobileMenu) {
     const menuObserver = new MutationObserver(() => {
