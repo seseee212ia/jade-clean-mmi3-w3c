@@ -1290,3 +1290,227 @@ footer .description {
 :root[data-theme="light"] .lien-decouverte:hover .rond {
   color: #f5efe6 !important;
 }
+
+/* ==========================================================================
+   CORRECTIF FINAL DES 4 ÉCARTS VISUELS (W3C & BOOTSTRAP — WEB & MOBILE)
+   ========================================================================== */
+
+/* SECTION "SAVOIR-FAIRE" : image linge-soyeux cadrée + zoom au survol */
+.carte-service,
+.service-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 1.15rem !important;
+}
+
+/* Harmonise le cadrage des 4 images (dont linge-soyeux) en W3C et Bootstrap */
+.carte-service img,
+.service-card img,
+.carte-service .fond,
+.service-card .fond,
+.carte-service .card-img,
+.service-card .card-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  background-size: cover !important;
+  background-position: center !important;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+
+/* Animation de zoom fluide au survol des 4 cartes */
+.carte-service:hover img,
+.service-card:hover img,
+.carte-service:hover .fond,
+.service-card:hover .fond,
+.carte-service:hover .card-img,
+.service-card:hover .card-img {
+  transform: scale(1.06) !important;
+}
+
+/* SECTION "LA MAISON" : miniature linge-soyeux identique en W3C et Bootstrap */
+.photo-secondaire,
+.photo-encadree,
+.inset-photo,
+.maison-photo-detail,
+.maison-visuel .petite-photo,
+.about-images .inset-img {
+  width: 195px !important;
+  height: 195px !important;
+  aspect-ratio: 1 / 1 !important;
+  border: 6px solid var(--jade-ink, #1c1219) !important;
+  border-radius: 1.1rem !important;
+  overflow: hidden !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35) !important;
+  padding: 0 !important;
+}
+
+.photo-secondaire img,
+.photo-encadree img,
+.inset-photo img,
+.maison-photo-detail img,
+.maison-visuel .petite-photo img,
+.about-images .inset-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+
+/* MENU MOBILE (W3C & BOOTSTRAP) : en-tête logo + "Se connecter" + croix × */
+@media (max-width: 991.98px) {
+  #menu-mobile {
+    padding: 0 1.5rem 2rem !important;
+  }
+
+  /* Cible l'en-tête du menu mobile quelle que soit sa classe (W3C ou Bootstrap) */
+  #menu-mobile .bs-mobile-menu-header,
+  #menu-mobile .mobile-menu-header,
+  #menu-mobile > div:first-child,
+  #menu-mobile > header:first-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 74px !important;
+    margin-bottom: 1.5rem !important;
+    padding: 0 !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Logo dans le menu mobile */
+  #menu-mobile .bs-menu-logo img,
+  #menu-mobile .mobile-menu-header img,
+  #menu-mobile > div:first-child img,
+  #menu-mobile > header:first-child img {
+    height: 36px !important;
+    width: auto !important;
+    max-width: 130px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  /* Conteneur actions droite (bouton Se connecter + croix) */
+  #menu-mobile .bs-mobile-menu-actions,
+  #menu-mobile .mobile-menu-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Bouton pilule "Se connecter" calibré à l'identique */
+  #menu-mobile .bs-mobile-menu-login,
+  #menu-mobile .mobile-menu-login,
+  #menu-mobile > div:first-child a[href*="connexion"],
+  #menu-mobile > header:first-child a[href*="connexion"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 32px !important;
+    padding: 0 1rem !important;
+    border-radius: 999px !important;
+    background: var(--jade-wine, #6b2433) !important;
+    border: 1px solid rgba(200, 113, 126, 0.35) !important;
+    color: #f5efe6 !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.68rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    margin-left: auto !important;
+    margin-right: 0.65rem !important;
+  }
+
+  #menu-mobile .bs-mobile-menu-actions .bs-mobile-menu-login {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Croix de fermeture × alignée et de même taille */
+  #menu-mobile .bs-mobile-menu-close,
+  #menu-mobile .mobile-menu-close,
+  #menu-mobile > div:first-child button,
+  #menu-mobile > header:first-child button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--jade-cream, #f5efe6) !important;
+    font-size: 1.65rem !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* PAGE CONNEXION (BOOTSTRAP) : uniquement le toggle pilule en haut à droite */
+.page-connexion .mobile-theme-fab,
+body:has(.page-connexion) .mobile-theme-fab {
+  display: none !important;
+}
+
+.page-connexion .theme-toggle,
+body:has(.page-connexion) .theme-toggle,
+.page-connexion .btn-theme,
+body:has(.page-connexion) .btn-theme,
+.page-connexion #themeToggle,
+body:has(.page-connexion) #themeToggle,
+.page-connexion #theme-toggle,
+body:has(.page-connexion) #theme-toggle {
+  position: fixed !important;
+  top: 1.15rem !important;
+  right: 1.15rem !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 1070 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  width: auto !important;
+  min-width: 66px !important;
+  height: 36px !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(28, 18, 25, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+  cursor: pointer !important;
+}
+
+.page-connexion .theme-toggle .theme-toggle-icon,
+body:has(.page-connexion) .theme-toggle .theme-toggle-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+}
+
+.page-connexion .theme-toggle img.theme-icon-img,
+body:has(.page-connexion) .theme-toggle img.theme-icon-img {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  object-fit: contain !important;
+}
+
+:root[data-theme="light"] .page-connexion .theme-toggle,
+:root[data-theme="light"] body:has(.page-connexion) .theme-toggle {
+  background: rgba(247, 244, 240, 0.95) !important;
+  border-color: rgba(28, 18, 25, 0.18) !important;
+  box-shadow: 0 6px 20px rgba(28, 18, 25, 0.12) !important;
+}
