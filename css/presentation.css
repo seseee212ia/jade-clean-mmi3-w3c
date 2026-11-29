@@ -1105,3 +1105,188 @@ body.page-presentation.light-mode .value-card:active h3 {
 body.page-presentation.light-mode .value-card p {
     color: #5a4f57;
 }
+
+/* ==========================================================================
+   ALIGNEMENT BOOTSTRAP SUR W3C (TYPO, FOOTER, HERO MOBILE, REVEAL & BARRE)
+   ========================================================================== */
+
+/* Typographie identique au W3C */
+body.page-presentation {
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: var(--font-body);
+}
+
+body.page-presentation h1,
+body.page-presentation h2,
+body.page-presentation .hero-title,
+body.page-presentation .section-title,
+body.page-presentation .intro-left h2,
+body.page-presentation .feature-card h3,
+body.page-presentation .client-name,
+body.page-presentation .value-num,
+body.page-presentation .value-card h3,
+body.page-presentation .footer-quote {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+}
+
+/* Barre de progression de lecture */
+.barre-lecture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1060;
+    height: 2px;
+    width: 0;
+    background: #9f3849;
+}
+
+/* Animations d'apparition au défilement (.reveal) */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.js .reveal-d1 { transition-delay: 0.15s; }
+.js .reveal-d2 { transition-delay: 0.3s; }
+.js .reveal-d3 { transition-delay: 0.45s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Hero mobile raccourci (moins long sur téléphone) */
+@media (max-width: 767.98px) {
+    body.page-presentation .hero-presentation {
+        min-height: 68svh !important;
+        padding: 120px 20px 56px 20px !important;
+    }
+}
+
+/* Footer Bootstrap 100 % identique à celui de la version W3C */
+body.page-presentation footer,
+body.page-presentation .site-footer {
+    background-color: #1c1219 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    padding: 4.5rem max(1.5rem, calc((100vw - 1140px) / 2)) 3rem !important;
+}
+
+body.page-presentation.light-mode footer,
+body.page-presentation.light-mode .site-footer {
+    background-color: #f7f4f0 !important;
+    border-top-color: rgba(28, 18, 25, 0.1) !important;
+}
+
+body.page-presentation footer .container,
+body.page-presentation .site-footer .container {
+    max-width: 1140px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+body.page-presentation .footer-quote,
+body.page-presentation footer h2 {
+    max-width: 1140px !important;
+    margin: 0 auto 3.5rem !important;
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    font-size: clamp(2.2rem, 4.4vw, 3.9rem) !important;
+    line-height: 1.1 !important;
+    color: #f5efe6 !important;
+    text-align: left !important;
+}
+
+body.page-presentation.light-mode .footer-quote,
+body.page-presentation.light-mode footer h2 {
+    color: #1c1219 !important;
+}
+
+body.page-presentation .footer-quote span,
+body.page-presentation footer h2 span {
+    color: #c8717e !important;
+}
+
+/* Supprime la ligne de séparation sous la citation pour correspondre au W3C */
+body.page-presentation footer hr,
+body.page-presentation .footer-divider-top,
+body.page-presentation .footer-top-line {
+    display: none !important;
+}
+
+body.page-presentation footer img[alt*="Jade Clean"],
+body.page-presentation .footer-logo-img {
+    height: 70px !important;
+    width: auto !important;
+    margin-bottom: 1rem !important;
+}
+
+body.page-presentation footer p {
+    color: #b1a9b1 !important;
+    font-size: 14px !important;
+    max-width: 400px !important;
+}
+
+body.page-presentation footer h3,
+body.page-presentation footer h4,
+body.page-presentation footer .footer-heading {
+    margin-bottom: 1rem !important;
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-size: 0.6rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.26em !important;
+    text-transform: uppercase !important;
+    color: #c8717e !important;
+}
+
+body.page-presentation footer ul {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.35rem !important;
+    padding-left: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+body.page-presentation footer ul li {
+    margin-bottom: 0 !important;
+}
+
+body.page-presentation footer ul a,
+body.page-presentation footer a[href^="tel:"],
+body.page-presentation footer a[href^="mailto:"] {
+    font-size: 0.85rem !important;
+    color: #b1a9b1 !important;
+    text-decoration: none !important;
+    transition: color 0.25s ease !important;
+}
+
+body.page-presentation footer ul a:hover,
+body.page-presentation footer a[href^="tel:"]:hover,
+body.page-presentation footer a[href^="mailto:"]:hover {
+    color: #f5efe6 !important;
+}
+
+body.page-presentation .footer-bottom {
+    max-width: 1140px !important;
+    margin-top: 3rem !important;
+    padding-top: 1.5rem !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    font-size: 0.6rem !important;
+    letter-spacing: 0.24em !important;
+    color: rgba(245, 239, 230, 0.4) !important;
+}
+
+body.page-presentation.light-mode .footer-bottom {
+    border-top-color: rgba(28, 18, 25, 0.1) !important;
+    color: rgba(28, 18, 25, 0.55) !important;
+}
