@@ -1,3 +1,7 @@
+/* ==========================================================================
+   PAGE PRÉSENTATION — ALIGNEMENT W3C AVEC NAVBAR BOOTSTRAP & GLOBAL.CSS
+   ========================================================================== */
+
 body.page-presentation {
   --bg-dark: #1C121A;
   --card-bg: rgba(39, 27, 37, 0.75);
@@ -25,298 +29,14 @@ body.page-presentation .barre-lecture {
   display: none !important;
 }
 
-/* ---------- 1. Header & Navigation (Mobile First) ---------- */
-body.page-presentation .site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 20px;
-  border-bottom: 1px solid var(--border-color);
-  background-color: var(--bg-dark);
-  position: relative;
-  z-index: 1010;
-  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-body.page-presentation .logo-container {
-  display: flex;
-  align-items: center;
-}
-
-body.page-presentation .site-header .brand-logo {
-  max-height: 40px;
-  height: auto;
-  width: auto;
-  display: block;
-}
-
-body.page-presentation .header-right-actions {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-body.page-presentation .btn-login {
-  display: inline-block;
-  background-color: var(--primary-bordeaux);
-  color: var(--text-white);
-  padding: 8px 12px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: background-color 0.3s ease;
-}
-
-body.page-presentation .btn-login:hover {
-  background-color: #4E1922;
-  color: #F7F5F3;
-}
-
-/* Menu Burger Mobile */
-body.page-presentation .burger-menu {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 28px;
-  height: 20px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  z-index: 1020;
-  position: relative;
-}
-
-body.page-presentation .burger-bar {
-  width: 100%;
-  height: 2px;
-  background-color: var(--text-white);
-  border-radius: 2px;
-  transition: all 0.3s ease;
-}
-
-body.page-presentation .burger-menu.active .burger-bar:nth-child(1) {
-  transform: translateY(9px) rotate(45deg);
-}
-
-body.page-presentation .burger-menu.active .burger-bar:nth-child(2) {
-  opacity: 0;
-}
-
-body.page-presentation .burger-menu.active .burger-bar:nth-child(3) {
-  transform: translateY(-9px) rotate(-45deg);
-}
-
-/* Navigation Mobile Plein Écran */
-body.page-presentation .main-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(28, 18, 26, 0.98);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  padding: 120px 40px 40px 40px;
-  gap: 0;
-  transform: translateY(-100%);
-  transition: transform 0.4s ease-in-out, background-color 0.3s ease;
-  z-index: 1005;
-  overflow-y: auto;
-}
-
-body.page-presentation .main-nav.active {
-  transform: translateY(0);
-}
-
-body.page-presentation .main-nav a {
-  font-size: 2.2rem;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: 2px;
-  width: 100%;
-  display: block;
-  padding: 20px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.3s ease;
-  position: relative;
-}
-
-body.page-presentation .main-nav a:hover,
-body.page-presentation .main-nav a.active {
-  color: var(--text-white);
-}
-
-body.page-presentation .main-nav a::after {
-  display: none;
-}
-
-/* Switch Thème Desktop / Tablette */
-body.page-presentation .theme-switch {
-  display: none;
-  cursor: pointer;
-  width: 74px;
-  height: 36px;
-  position: relative;
-  flex-shrink: 0;
-}
-
-body.page-presentation .theme-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-  position: absolute;
-}
-
-body.page-presentation .switch-track {
-  position: absolute;
-  inset: 0;
-  background-color: var(--input-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 9px;
-  pointer-events: none;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-body.page-presentation .icon-sun,
-body.page-presentation .icon-moon {
-  width: 18px;
-  height: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  user-select: none;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-body.page-presentation .theme-icon-img {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  display: block;
-  transition: filter 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
-}
-
-body.page-presentation .icon-moon .theme-icon-img,
-body.page-presentation .mini-icon-moon .theme-icon-img {
-  filter: brightness(0);
-  transform: scale(1.08);
-  opacity: 1;
-}
-
-body.page-presentation .icon-sun .theme-icon-img,
-body.page-presentation .mini-icon-sun .theme-icon-img {
-  filter: brightness(0) invert(1);
-  opacity: 0.65;
-}
-
-body.page-presentation .switch-thumb {
-  position: absolute;
-  left: 3px;
-  top: 3px;
-  width: 28px;
-  height: 28px;
-  background-color: #F7F5F3;
-  border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
-  z-index: 1;
-}
-
-/* Bouton flottant mobile (en bas à droite) */
-body.page-presentation .mobile-theme-fab {
-  position: fixed !important;
-  bottom: 22px !important;
-  right: 18px !important;
-  width: 68px !important;
-  height: 34px !important;
-  padding: 0 !important;
-  border-radius: 34px !important;
-  background-color: #271B25 !important;
-  border: 1.5px solid #C2707E !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-  cursor: pointer;
-  z-index: 999 !important;
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
-  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), visibility 0.3s ease, background-color 0.3s ease, border-color 0.3s ease !important;
-}
-
-body.page-presentation .mobile-theme-fab.hidden-menu {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-body.page-presentation .mobile-theme-fab:active {
-  transform: scale(0.93);
-}
-
-body.page-presentation .mini-toggle-track {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 8px;
-  width: 100%;
-  height: 100%;
-  border-radius: 34px;
-  pointer-events: none;
-}
-
-body.page-presentation .mini-icon-moon,
-body.page-presentation .mini-icon-sun {
-  width: 16px;
-  height: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-}
-
-body.page-presentation .mini-icon-moon .theme-icon-img,
-body.page-presentation .mini-icon-sun .theme-icon-img {
-  width: 15px;
-  height: 15px;
-}
-
-body.page-presentation .mini-toggle-thumb {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  background-color: #F7F5F3;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
-  z-index: 1;
-}
-
-/* ---------- 2. Hero Présentation ---------- */
+/* ---------- 1. Hero Présentation ---------- */
 body.page-presentation .hero-presentation {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 120px 20px 85px 20px;
-  min-height: calc(100vh - 71px);
+  padding: 150px 20px 85px 20px;
+  min-height: 100vh;
   position: relative;
   background: linear-gradient(90deg, rgba(28, 18, 26, 0.95) 0%, rgba(28, 18, 26, 0.65) 50%, rgba(28, 18, 26, 0.1) 100%), url('../img/lobby.png');
   background-color: var(--bg-dark);
@@ -424,7 +144,7 @@ body.page-presentation .scroll-arrow {
   }
 }
 
-/* ---------- 3. Section Intro Texte ---------- */
+/* ---------- 2. Section Intro Texte ---------- */
 body.page-presentation .intro-section {
   padding: 45px 20px 25px 20px;
 }
@@ -458,7 +178,7 @@ body.page-presentation .intro-right p {
   margin-bottom: 0;
 }
 
-/* ---------- 4. Section Image Feature & Carte Citation ---------- */
+/* ---------- 3. Section Image Feature & Carte Citation ---------- */
 body.page-presentation .feature-image-section {
   padding: 15px 14px 60px 14px;
 }
@@ -511,7 +231,7 @@ body.page-presentation .feature-card p {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* ---------- 5. Section Clients / Confiance ("Pour qui") ---------- */
+/* ---------- 4. Section Clients / Confiance ("Pour qui") ---------- */
 body.page-presentation .section-tag {
   display: block;
   font-size: 0.75rem;
@@ -660,7 +380,7 @@ body.page-presentation .client-item.mobile-open .client-desc {
   color: var(--text-white);
 }
 
-/* ---------- 6. Section Valeurs ---------- */
+/* ---------- 5. Section Valeurs ---------- */
 body.page-presentation .values-section {
   padding: 60px 20px;
 }
@@ -762,7 +482,7 @@ body.page-presentation .value-line {
   margin-top: auto;
 }
 
-/* ---------- 7. Footer ---------- */
+/* ---------- 6. Footer ---------- */
 body.page-presentation .site-footer {
   background-color: #271B25;
   padding: 60px 20px 35px 20px;
@@ -908,83 +628,11 @@ body.page-presentation .footer-right-tag {
   text-transform: uppercase;
 }
 
-/* ---------- 8. Adaptation Tablette (>= 768px) ---------- */
+/* ---------- 7. Adaptation Tablette (>= 768px) ---------- */
 @media (min-width: 768px) {
-  body.page-presentation .site-header {
-    padding: 20px 40px;
-  }
-
-  body.page-presentation .header-right-actions {
-    gap: 20px;
-  }
-
-  body.page-presentation .btn-login {
-    padding: 10px 20px;
-    font-size: 0.75rem;
-  }
-
-  body.page-presentation .theme-switch {
-    display: inline-block;
-  }
-
-  body.page-presentation .mobile-theme-fab {
-    display: none !important;
-  }
-
-  body.page-presentation .burger-menu {
-    display: none;
-  }
-
-  body.page-presentation .main-nav {
-    position: static;
-    height: auto;
-    width: auto;
-    background-color: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    flex-direction: row;
-    padding: 0;
-    gap: 30px;
-    transform: translateY(0);
-    z-index: auto;
-    overflow-y: visible;
-    align-items: center;
-  }
-
-  body.page-presentation .main-nav a {
-    font-size: 0.8rem;
-    font-family: var(--font-sans);
-    font-weight: 500;
-    letter-spacing: 1px;
-    width: auto;
-    display: inline-block;
-    padding: 0 0 6px 0;
-    border-bottom: none;
-    white-space: nowrap;
-  }
-
-  body.page-presentation .main-nav a::after {
-    display: block;
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: #C2707E;
-    border-radius: 2px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  body.page-presentation .main-nav a.active::after,
-  body.page-presentation .main-nav a:hover::after {
-    opacity: 1;
-  }
-
   body.page-presentation .hero-presentation {
-    padding: 120px 40px 85px 40px;
-    min-height: calc(100vh - 81px);
+    padding: 160px 40px 85px 40px;
+    min-height: 100vh;
   }
 
   body.page-presentation .hero-presentation .hero-title {
@@ -1114,27 +762,12 @@ body.page-presentation .footer-right-tag {
   }
 }
 
-/* ---------- 9. Adaptation Desktop (>= 1025px) ---------- */
+/* ---------- 8. Adaptation Desktop (>= 1025px) ---------- */
 @media (min-width: 1025px) {
-  body.page-presentation .logo-container {
-    flex: 0.8;
-  }
-
-  body.page-presentation .main-nav {
-    flex: 0 0 auto;
-    justify-content: center;
-    margin: 0;
-  }
-
-  body.page-presentation .header-right-actions {
-    flex: 1;
-    justify-content: flex-end;
-  }
-
   body.page-presentation .hero-presentation {
     justify-content: flex-end;
-    padding: 120px 40px 80px 40px;
-    min-height: calc(100vh - 81px);
+    padding: 160px 40px 80px 40px;
+    min-height: 100vh;
   }
 
   body.page-presentation .hero-presentation .hero-title {
@@ -1237,7 +870,7 @@ body.page-presentation .footer-right-tag {
   }
 }
 
-/* ---------- 10. Mode Clair (data-theme="light" & body.light-mode) ---------- */
+/* ---------- 9. Mode Clair (data-theme="light" & body.light-mode) ---------- */
 :root[data-theme="light"] body.page-presentation,
 body.page-presentation.light-mode {
   --bg-dark: #F7F5F3;
@@ -1253,70 +886,7 @@ body.page-presentation.light-mode {
   color: #1C121A;
 }
 
-:root[data-theme="light"] body.page-presentation .site-header,
-body.page-presentation.light-mode .site-header {
-  background-color: #F7F5F3;
-  border-bottom-color: #DECED6;
-}
-
-@media (max-width: 767px) {
-  :root[data-theme="light"] body.page-presentation .main-nav,
-  body.page-presentation.light-mode .main-nav {
-    background-color: rgba(247, 245, 243, 0.98);
-  }
-
-  :root[data-theme="light"] body.page-presentation .main-nav a,
-  body.page-presentation.light-mode .main-nav a {
-    border-bottom-color: rgba(28, 18, 26, 0.1);
-  }
-}
-
-:root[data-theme="light"] body.page-presentation .switch-thumb,
-body.page-presentation.light-mode .switch-thumb {
-  transform: translateX(38px);
-  background-color: #6A2531;
-}
-
-:root[data-theme="light"] body.page-presentation .switch-track,
-body.page-presentation.light-mode .switch-track {
-  background-color: #E2D7DD;
-  border-color: #C2707E;
-}
-
-:root[data-theme="light"] body.page-presentation .mobile-theme-fab,
-body.page-presentation.light-mode .mobile-theme-fab {
-  background-color: #E2D7DD !important;
-  border-color: #6A2531 !important;
-  box-shadow: 0 8px 24px rgba(28, 18, 26, 0.18) !important;
-}
-
-:root[data-theme="light"] body.page-presentation .mini-toggle-thumb,
-body.page-presentation.light-mode .mini-toggle-thumb {
-  transform: translateX(34px);
-  background-color: #6A2531;
-}
-
-:root[data-theme="light"] body.page-presentation .icon-sun .theme-icon-img,
-:root[data-theme="light"] body.page-presentation .mini-icon-sun .theme-icon-img,
-body.page-presentation.light-mode .icon-sun .theme-icon-img,
-body.page-presentation.light-mode .mini-icon-sun .theme-icon-img {
-  filter: brightness(0) invert(1);
-  transform: scale(1.08);
-  opacity: 1;
-}
-
-:root[data-theme="light"] body.page-presentation .icon-moon .theme-icon-img,
-:root[data-theme="light"] body.page-presentation .mini-icon-moon .theme-icon-img,
-body.page-presentation.light-mode .icon-moon .theme-icon-img,
-body.page-presentation.light-mode .mini-icon-moon .theme-icon-img {
-  filter: brightness(0);
-  transform: scale(1);
-  opacity: 0.65;
-}
-
-:root[data-theme="light"] body.page-presentation .site-header .brand-logo,
 :root[data-theme="light"] body.page-presentation .footer-logo-img,
-body.page-presentation.light-mode .site-header .brand-logo,
 body.page-presentation.light-mode .footer-logo-img {
   filter: invert(1) hue-rotate(180deg) brightness(0.45);
 }
