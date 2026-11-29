@@ -965,3 +965,143 @@ body.page-presentation.light-mode .footer-bottom {
   background-color: rgba(28, 18, 26, 0.12);
   border-top-color: rgba(28, 18, 26, 0.12);
 }
+
+/* ==========================================================================
+   SECTION "NOS VALEURS" IDENTIQUE À "NOS ENGAGEMENTS" DE L'ACCUEIL (BOOTSTRAP)
+   ========================================================================== */
+body.page-presentation .values-section {
+    background-color: var(--jade-ink, #1c1219);
+    padding: 5.5rem max(1.5rem, calc((100vw - 1140px) / 2));
+    text-align: left;
+    border-bottom: none;
+}
+
+body.page-presentation.light-mode .values-section {
+    background-color: var(--jade-ink, #f7f4f0);
+}
+
+body.page-presentation .values-section .section-header {
+    max-width: 1140px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+body.page-presentation .values-container {
+    margin: 3.5rem auto 0;
+    max-width: 1140px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    body.page-presentation .values-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+body.page-presentation .value-card {
+    background: var(--jade-surface, #261b24);
+    border: 1px solid var(--jade-line, hsla(312, 20%, 24%, 0.6));
+    border-radius: 1.5rem;
+    padding: 2.25rem 2.5rem;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: background-color 0.4s ease, transform 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+    box-shadow: none;
+}
+
+body.page-presentation .value-card:hover,
+body.page-presentation .value-card:active {
+    background: var(--jade-surface, #261b24) !important;
+    border-color: var(--jade-rose, #c8717e) !important;
+    transform: translateY(-4px) !important;
+    box-shadow: none !important;
+}
+
+body.page-presentation .value-num {
+    font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(3.5rem, 5.5vw, 4.8rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--jade-wine, #6b2433);
+    transition: color 0.4s ease;
+    line-height: 1;
+    margin-bottom: 0;
+}
+
+body.page-presentation .value-card:hover .value-num,
+body.page-presentation .value-card:active .value-num {
+    color: var(--jade-rose, #c8717e);
+    transform: none;
+}
+
+body.page-presentation .value-card h3 {
+    margin-top: 1.75rem;
+    margin-bottom: 0;
+    font-family: var(--font-heading, 'Cormorant Garamond', Georgia, serif);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--jade-cream, #f5efe6);
+}
+
+body.page-presentation .value-card:hover h3,
+body.page-presentation .value-card:active h3 {
+    color: var(--jade-cream, #f5efe6);
+}
+
+body.page-presentation .value-card p {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--jade-grey, #b1a9b1);
+}
+
+body.page-presentation .value-line {
+    margin-top: 2rem;
+    height: 1px;
+    width: 40px;
+    background: hsla(350, 40%, 60%, 0.5);
+    transition: width 0.4s ease;
+    box-shadow: none;
+}
+
+body.page-presentation .value-card:hover .value-line,
+body.page-presentation .value-card:active .value-line {
+    width: 75px;
+    height: 1px;
+    background: hsla(350, 40%, 60%, 0.5);
+    box-shadow: none;
+}
+
+/* Mode clair Bootstrap */
+body.page-presentation.light-mode .value-card {
+    background: #ffffff;
+    border-color: rgba(28, 18, 25, 0.16);
+}
+
+body.page-presentation.light-mode .value-card:hover,
+body.page-presentation.light-mode .value-card:active {
+    background: #ffffff !important;
+    border-color: #9e3346 !important;
+}
+
+body.page-presentation.light-mode .value-card:hover .value-num,
+body.page-presentation.light-mode .value-card:active .value-num {
+    color: #9e3346;
+}
+
+body.page-presentation.light-mode .value-card h3,
+body.page-presentation.light-mode .value-card:hover h3,
+body.page-presentation.light-mode .value-card:active h3 {
+    color: #1c1219;
+}
+
+body.page-presentation.light-mode .value-card p {
+    color: #5a4f57;
+}
