@@ -35,45 +35,52 @@
     })();
   </script>
 
-  <!-- Header / Navigation -->
-  <header class="site-header navbar navbar-expand-md" id="mainNavbar">
-    <div class="logo-container">
-      <a href="index.html" aria-label="Jade Clean — Accueil">
-        <img src="img/jadeclean-logo.webp" alt="Jade Clean Logo" class="brand-logo">
+  <!-- Navbar Bootstrap identique aux autres pages (compatible global.js + avatar profil) -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar" aria-label="Navigation principale">
+    <div class="container-fluid px-3 px-md-5">
+      <a class="navbar-brand" href="index.html" aria-label="Jade Clean — accueil">
+        <img src="img/jadeclean-logo.webp" alt="Jade Clean">
       </a>
-    </div>
 
-    <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
-      <a href="index.html">Accueil</a>
-      <a href="presentation.html" class="active" aria-current="page">Présentation</a>
-      <a href="competences.html">Prestations</a>
-      <a href="contact.html">Contact</a>
-      <a href="avis-clients.html">Avis</a>
-    </nav>
+      <ul class="navbar-nav nav-center-links mx-auto d-none d-lg-flex">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="presentation.html">Présentation</a></li>
+        <li class="nav-item"><a class="nav-link" href="competences.html">Prestations</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="avis-clients.html">Avis</a></li>
+      </ul>
 
-    <div class="header-right-actions nav-right-actions">
-      <label class="theme-switch" id="themeToggle">
-        <input type="checkbox" id="themeCheckbox" aria-label="Changer de thème">
-        <span class="switch-track">
-          <span class="icon-moon">
+      <div class="nav-right-actions d-flex align-items-center gap-2 gap-md-3">
+        <button type="button" class="theme-toggle d-none d-md-inline-flex" aria-label="Changer de thème">
+          <span class="theme-toggle-icon moon">
             <img src="img/icons-lune.png" alt="Mode sombre" class="theme-icon-img">
           </span>
-          <span class="icon-sun">
+          <span class="theme-toggle-icon sun">
             <img src="img/icons-soleil.png" alt="Mode clair" class="theme-icon-img">
           </span>
-          <span class="switch-thumb"></span>
-        </span>
-      </label>
+        </button>
 
-      <a href="connexion.html" class="btn-login" id="navAuthBtn">SE CONNECTER</a>
+        <a href="connexion.html" class="nav-cta" id="navAuthBtn">Se connecter</a>
 
-      <button type="button" class="burger-menu" id="burgerMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
-        <span class="burger-bar"></span>
-        <span class="burger-bar"></span>
-        <span class="burger-bar"></span>
-      </button>
+        <button type="button" id="menu-btn" class="d-lg-none" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
-  </header>
+  </nav>
+
+  <!-- Menu Mobile -->
+  <div id="menu-mobile" aria-label="Menu mobile">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li class="actif"><a href="presentation.html" class="active" aria-current="page">Présentation</a></li>
+      <li><a href="competences.html">Prestations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="avis-clients.html">Avis</a></li>
+    </ul>
+  </div>
 
   <main>
     <!-- Hero Section Présentation -->
