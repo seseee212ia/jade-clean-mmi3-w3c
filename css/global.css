@@ -1400,3 +1400,252 @@ footer .description {
         display: none !important;
     }
 }
+
+/* ==========================================================================
+   CORRECTIFS MOBILE BOOTSTRAP : HERO PLEINE LARGEUR, CENTRAGE CTA/FOOTER & TOGGLE 2 ICÔNES
+   ========================================================================== */
+@media (max-width: 991.98px) {
+
+    /* HERO : Hauteur adaptée mobile & boutons pleine largeur */
+    #home,
+    header.header#home,
+    .hero,
+    .hero-section {
+        min-height: 100svh !important;
+        height: auto !important;
+        padding-top: 6.5rem !important;
+        padding-bottom: 3.5rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    #home .container,
+    #home .row,
+    #home [class*="col-"],
+    #home .hero-content,
+    .hero .container,
+    .hero .hero-content {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    #home .sur-titre,
+    #home .hero-badge,
+    #home .section-tag,
+    .hero .sur-titre {
+        justify-content: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #home .hero-buttons,
+    #home .hero-actions,
+    #home .d-flex,
+    .hero .hero-buttons,
+    .hero .hero-actions {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: center !important;
+        gap: 0.75rem !important;
+    }
+
+    #home .hero-buttons .btn,
+    #home .hero-buttons a,
+    #home .hero-actions .btn,
+    #home .hero-actions a,
+    #home .d-flex .btn,
+    #home .d-flex a,
+    .hero .hero-buttons a,
+    .hero .hero-actions a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        text-align: center !important;
+    }
+
+    /* SECTION « PARLONS DE VOTRE ÉTABLISSEMENT » : Centrage complet */
+    .cta-section,
+    section[class*="cta"],
+    .cta-section .container,
+    .cta-section .row,
+    .cta-section [class*="col-"],
+    section[class*="cta"] .container,
+    section[class*="cta"] .row,
+    section[class*="cta"] [class*="col-"] {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    .cta-section .sur-titre,
+    .cta-section .section-tag,
+    section[class*="cta"] .sur-titre,
+    section[class*="cta"] .section-tag {
+        justify-content: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .cta-section h2,
+    .cta-section p,
+    section[class*="cta"] h2,
+    section[class*="cta"] p {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .cta-section .cta-buttons,
+    .cta-section .d-flex,
+    section[class*="cta"] .cta-buttons,
+    section[class*="cta"] .d-flex {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.75rem !important;
+    }
+
+    .cta-section .cta-buttons a,
+    .cta-section .cta-buttons .btn,
+    .cta-section .d-flex a,
+    .cta-section .d-flex .btn,
+    section[class*="cta"] .d-flex a,
+    section[class*="cta"] .d-flex .btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 280px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        text-align: center !important;
+    }
+
+    /* FOOTER : Centrage complet (colonnes, liens, contact et barre légale) */
+    footer,
+    .site-footer,
+    footer .container,
+    footer .row,
+    footer [class*="col-"],
+    footer .footer-bottom,
+    footer .footer-bottom .row,
+    footer .footer-bottom [class*="col-"],
+    footer .footer-bottom .d-flex {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        gap: 0.75rem;
+    }
+
+    footer .footer-tagline,
+    footer .footer-heading,
+    footer .description,
+    footer p,
+    footer ul,
+    footer li,
+    footer .footer-link,
+    footer .footer-bottom a,
+    footer .footer-bottom span,
+    footer .footer-bottom p {
+        text-align: center !important;
+        justify-content: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Toggle flottante clair / sombre */
+    .mobile-theme-fab,
+    .navbar-principale .nav-right-actions .theme-toggle {
+        position: fixed !important;
+        right: 16px !important;
+        bottom: 18px !important;
+        z-index: 1065 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.35rem !important;
+        width: auto !important;
+        min-width: 68px !important;
+        height: 36px !important;
+        padding: 4px !important;
+        border-radius: 999px !important;
+        background: rgba(28, 18, 25, 0.92) !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+    }
+
+    .mobile-theme-fab .theme-toggle-icon,
+    .mobile-theme-fab .fab-icon,
+    .mobile-theme-fab > span,
+    .mobile-theme-fab > i {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 50% !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 0.85rem !important;
+        color: var(--jade-grey, #b1a9b1) !important;
+        transform: none !important;
+        transition: background-color 0.25s ease, color 0.25s ease !important;
+    }
+
+    /* État actif en mode sombre : lune mise en avant */
+    :root:not([data-theme="light"]) .mobile-theme-fab .moon,
+    :root:not([data-theme="light"]) .mobile-theme-fab .fab-icon:first-child,
+    :root:not([data-theme="light"]) .mobile-theme-fab > span:first-child {
+        background-color: var(--jade-cream, #f5efe6) !important;
+        color: var(--jade-ink, #1c1219) !important;
+    }
+
+    /* État actif en mode clair : soleil mis en avant */
+    html[data-theme="light"] .mobile-theme-fab,
+    body.light-mode .mobile-theme-fab,
+    :root[data-theme="light"] .navbar-principale .nav-right-actions .theme-toggle {
+        background: rgba(255, 255, 255, 0.94) !important;
+        border-color: rgba(28, 18, 25, 0.18) !important;
+        box-shadow: 0 8px 24px rgba(28, 18, 25, 0.14) !important;
+    }
+
+    html[data-theme="light"] .mobile-theme-fab .sun,
+    body.light-mode .mobile-theme-fab .sun,
+    html[data-theme="light"] .mobile-theme-fab .fab-icon:last-child,
+    body.light-mode .mobile-theme-fab .fab-icon:last-child,
+    html[data-theme="light"] .mobile-theme-fab > span:last-child,
+    body.light-mode .mobile-theme-fab > span:last-child {
+        background-color: var(--jade-wine, #6b2433) !important;
+        color: #ffffff !important;
+    }
+
+    /* Masquer la pilule flottante lorsque le menu mobile est ouvert */
+    #menu-mobile.ouvert ~ .mobile-theme-fab,
+    .mobile-theme-fab.hidden-menu {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .mobile-theme-fab {
+        display: none !important;
+    }
+}
