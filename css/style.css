@@ -1,6 +1,8 @@
 /* style.css – Feuille de style commune unifiée (Jade Clean)
    Pages : Accueil, Présentation, Prestations, Connexion, Contact, Avis, Espace client & interne et cgv */
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
 /* Variables globales & reset */
 :root {
     --bg-dark: #1C121A;
@@ -8325,6 +8327,282 @@ body.page-presentation .value-card:active .value-line {
         font-size: 0.85rem !important;
         line-height: 1.55 !important;
         color: rgba(245, 239, 230, 0.85) !important;
+        margin: 0 !important;
+    }
+}
+
+/* ==========================================================================
+   CORRECTIFS FINAUX PAGE PRÉSENTATION W3C (HEADER FIXE, TYPO, MOBILE)
+   ========================================================================== */
+
+/* Typographie strictement identique à Bootstrap (Cormorant Garamond + Inter) */
+body.page-presentation {
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+}
+
+body.page-presentation h1,
+body.page-presentation h2,
+body.page-presentation h3,
+body.page-presentation .hero-title,
+body.page-presentation .section-title,
+body.page-presentation .intro-left h2,
+body.page-presentation .feature-card h3,
+body.page-presentation .client-name,
+body.page-presentation .value-num,
+body.page-presentation .value-card h3,
+body.page-presentation .footer-quote {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+}
+
+/* Header 100 % fixe et immobile lors du scroll */
+html,
+body.page-presentation {
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+}
+
+body.page-presentation .site-header,
+body.page-presentation .site-header.nav-hidden,
+body.page-presentation .site-header.scrolled {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease !important;
+    z-index: 1030 !important;
+}
+
+/* Hero Présentation Desktop / Tablette */
+body.page-presentation .hero-presentation {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 150px 20px 85px 20px;
+    background: linear-gradient(90deg, rgba(28, 18, 26, 0.95) 0%, rgba(28, 18, 26, 0.65) 50%, rgba(28, 18, 26, 0.1) 100%),
+                url('../images/Lobby_h%C3%B4tel_prestige.png');
+    background-color: var(--jade-ink);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.page-presentation.light-mode .hero-presentation {
+    background: linear-gradient(90deg, rgba(247, 245, 243, 0.95) 0%, rgba(247, 245, 243, 0.78) 50%, rgba(247, 245, 243, 0.35) 100%),
+                url('../images/Lobby_h%C3%B4tel_prestige.png');
+    background-color: var(--jade-ink);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.page-presentation .hero-presentation .hero-content {
+    max-width: 1140px;
+}
+
+/* Section "Nos valeurs" identique à "Nos engagements" de l'accueil */
+body.page-presentation .values-section {
+    background-color: var(--jade-ink);
+    padding: 5.5rem max(1.5rem, calc((100vw - 1140px) / 2));
+    text-align: left;
+    border-bottom: none;
+}
+
+body.page-presentation .values-section .section-header {
+    max-width: 1140px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+body.page-presentation .values-section .section-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.34em;
+    color: var(--jade-rose);
+    font-weight: 500;
+}
+
+body.page-presentation .values-section .section-title {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    font-size: clamp(2.3rem, 5vw, 3.8rem);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--jade-cream);
+}
+
+body.page-presentation .values-section .section-title span {
+    font-style: italic;
+    color: var(--jade-rose);
+}
+
+body.page-presentation .values-container {
+    margin: 3.5rem auto 0;
+    max-width: 1140px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    body.page-presentation .values-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+body.page-presentation .value-card {
+    background: var(--jade-surface);
+    border: 1px solid var(--jade-line);
+    border-radius: 1.5rem;
+    padding: 2.25rem 2.5rem;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: background-color 0.4s ease, transform 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+    box-shadow: none;
+}
+
+body.page-presentation .value-card:hover,
+body.page-presentation .value-card:active {
+    background: var(--jade-surface) !important;
+    border-color: var(--jade-rose) !important;
+    transform: translateY(-4px) !important;
+    box-shadow: none !important;
+}
+
+body.page-presentation .value-num {
+    font-size: clamp(3.5rem, 5.5vw, 4.8rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--jade-wine);
+    transition: color 0.4s ease;
+    line-height: 1;
+    margin-bottom: 0;
+}
+
+body.page-presentation .value-card:hover .value-num,
+body.page-presentation .value-card:active .value-num {
+    color: var(--jade-rose);
+    transform: none;
+}
+
+body.page-presentation .value-card h3 {
+    margin-top: 1.75rem;
+    margin-bottom: 0;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--jade-cream);
+}
+
+body.page-presentation .value-card:hover h3,
+body.page-presentation .value-card:active h3 {
+    color: var(--jade-cream);
+}
+
+body.page-presentation .value-card p {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--jade-grey);
+}
+
+body.page-presentation .value-line {
+    margin-top: 2rem;
+    height: 1px;
+    width: 40px;
+    background: hsla(350, 40%, 60%, 0.5);
+    transition: width 0.4s ease;
+    box-shadow: none;
+}
+
+body.page-presentation .value-card:hover .value-line,
+body.page-presentation .value-card:active .value-line {
+    width: 75px;
+    height: 1px;
+    background: hsla(350, 40%, 60%, 0.5);
+    box-shadow: none;
+}
+
+/* Mobile (< 768px) : flèche de scroll SOUS le texte + photo & encadré bordeaux identiques à Bootstrap */
+@media (max-width: 767.98px) {
+    body.page-presentation .hero-presentation {
+        min-height: 72svh !important;
+        padding: 120px 20px 28px 20px !important;
+        justify-content: flex-end !important;
+    }
+
+    /* Place la flèche animée en flux normal SOUS le texte (zéro chevauchement) */
+    body.page-presentation .hero-presentation .scroll-indicator {
+        position: relative !important;
+        left: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        margin: 1.75rem auto 0 auto !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    /* Photo + encadré bordeaux identiques à Bootstrap */
+    body.page-presentation .feature-image-section {
+        padding: 0 20px 56px 20px !important;
+    }
+
+    body.page-presentation .feature-container {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.85rem !important;
+    }
+
+    body.page-presentation .feature-img {
+        width: 100% !important;
+        height: 410px !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        border-radius: 16px !important;
+        margin: 0 !important;
+    }
+
+    body.page-presentation .feature-card {
+        position: static !important;
+        inset: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 28px 22px !important;
+        border-radius: 16px !important;
+        background: linear-gradient(145deg, #561d29 0%, #3d141d 100%) !important;
+        border: 1px solid rgba(200, 113, 126, 0.28) !important;
+        text-align: center !important;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    body.page-presentation .feature-card h3 {
+        font-family: 'Cormorant Garamond', Georgia, serif !important;
+        font-style: italic !important;
+        font-weight: 500 !important;
+        font-size: 1.32rem !important;
+        line-height: 1.3 !important;
+        color: #f5efe6 !important;
+        margin-bottom: 0.65rem !important;
+    }
+
+    body.page-presentation .feature-card p {
+        font-family: 'Inter', system-ui, sans-serif !important;
+        font-size: 0.84rem !important;
+        line-height: 1.55 !important;
+        color: rgba(245, 239, 230, 0.82) !important;
         margin: 0 !important;
     }
 }
