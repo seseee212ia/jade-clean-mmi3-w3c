@@ -136,15 +136,15 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     }
 
-    // Ombre dynamique du header au défilement (scroll)
+  // Ombre dynamique du header au défilement (scroll) sans déplacement
     function handleScroll() {
         if (header) {
+            header.classList.remove('nav-hidden');
             if (window.scrollY > 30) {
                 const isLight = document.body.classList.contains('light-mode');
                 header.style.boxShadow = isLight 
                     ? '0 4px 20px rgba(28, 18, 26, 0.12)' 
                     : '0 4px 20px rgba(0, 0, 0, 0.5)';
-                header.style.transition = 'box-shadow 0.3s ease';
             } else {
                 header.style.boxShadow = 'none';
             }
