@@ -141,24 +141,42 @@ function initMenuMobile() {
 
 /* ---------- Barre de progression de lecture ---------- */
 function initBarreLecture() {
-  if (!document.getElementById('mainNavbar')) return;
+  if (!document.getElementById('mainNavbar') && !document.querySelector('.site-header')) return;
+  if (document.querySelector('.barre-lecture')) return;
 
   const barre = document.createElement('div');
   barre.className = 'barre-lecture';
+  barre.setAttribute('aria-hidden', 'true');
   document.body.prepend(barre);
 
   const mettreAJour = () => {
     const hauteur = document.documentElement.scrollHeight - window.innerHeight;
-    barre.style.width = hauteur > 0 ? `${(window.scrollY / hauteur) * 100}%` : '0';
+    barre.style.width = hauteur > 0 ? `${Math.min(100, Math.max(0, (window.scrollY / hauteur) * 100))}%` : '0';
   };
 
   window.addEventListener('scroll', mettreAJour, { passive: true });
-  window.addEventListener('resize', mettreAJour);
+  window.addEventListener('resize', mettreAJour, { passive: true });
   mettreAJour();
 }
 
 /* ---------- Apparition des blocs au défilement ---------- */
 function initReveal() {
+  // Ajout automatique de .reveal sur les éléments de la page Présentation
+  if (document.body.classList.contains('page-presentation')) {
+    const revealTargets = document.querySelectorAll(
+      '.intro-left, .intro-right, .feature-container, .clients-section .section-header, .client-item, .values-section .section-header, .value-card'
+    );
+
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      if (el.classList.contains('value-card') || el.classList.contains('client-item')) {
+        const delay = idx % 3;
+        if (delay === 1) el.classList.add('reveal-d1');
+        if (delay === 2) el.classList.add('reveal-d2');
+      }
+    });
+  }
+
   const elements = document.querySelectorAll('.reveal');
   if (!elements.length) return;
 
@@ -175,7 +193,7 @@ function initReveal() {
         observateur.unobserve(entree.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
   elements.forEach(el => observateur.observe(el));
 }
