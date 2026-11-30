@@ -1290,3 +1290,22 @@ body.page-presentation.light-mode .footer-bottom {
     border-top-color: rgba(28, 18, 25, 0.1) !important;
     color: rgba(28, 18, 25, 0.55) !important;
 }
+
+/* Mobile (< 768px) : flèche de scroll placée SOUS le texte (sans chevauchement) */
+@media (max-width: 767.98px) {
+    body.page-presentation .hero-presentation {
+        min-height: 72svh !important;
+        padding: 120px 20px 28px 20px !important;
+        justify-content: flex-end !important;
+    }
+
+    body.page-presentation .hero-presentation .scroll-indicator {
+        position: relative !important;
+        left: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        margin: 1.75rem auto 0 auto !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+}
