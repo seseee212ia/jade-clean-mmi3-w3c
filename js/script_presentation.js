@@ -136,10 +136,12 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     }
 
-  // Ombre dynamique du header au défilement (scroll) sans déplacement
+  // Verrouille le header fixe et immobile lors du scroll
     function handleScroll() {
         if (header) {
             header.classList.remove('nav-hidden');
+            header.style.transform = '';
+            header.style.top = '';
             if (window.scrollY > 30) {
                 const isLight = document.body.classList.contains('light-mode');
                 header.style.boxShadow = isLight 
