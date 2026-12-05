@@ -8256,3 +8256,84 @@ body.page-presentation .value-card:active .value-line {
         text-align: center !important;
     }
 }
+
+/* ==========================================================================
+   SECTION « POUR QUI » (W3C) — SUPPRESSION SÉLECTION PAR DÉFAUT & ANIMATION SURVOL
+   ========================================================================== */
+body.page-presentation [data-pour-qui-item] {
+    background-color: transparent !important;
+    border-radius: 14px !important;
+    cursor: pointer;
+    transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+body.page-presentation [data-pour-qui-item] [data-pour-qui-title] {
+    transform: translateX(0) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease !important;
+}
+
+body.page-presentation [data-pour-qui-item] [data-pour-qui-desc] {
+    transition: color 0.35s ease !important;
+}
+
+/* État neutre Mode Sombre */
+body.page-presentation:not(.light-mode) [data-pour-qui-item] [data-pour-qui-title] {
+    color: #F7F5F3 !important;
+}
+
+body.page-presentation:not(.light-mode) [data-pour-qui-item] [data-pour-qui-desc] {
+    color: #b1a9b1 !important;
+}
+
+/* État neutre Mode Clair */
+body.page-presentation.light-mode [data-pour-qui-item] [data-pour-qui-title] {
+    color: #1c1219 !important;
+}
+
+body.page-presentation.light-mode [data-pour-qui-item] [data-pour-qui-desc] {
+    color: #5a4f57 !important;
+}
+
+/* Animation uniquement lors du survol (Mode Sombre) */
+body.page-presentation:not(.light-mode) [data-pour-qui-item]:hover,
+body.page-presentation:not(.light-mode) [data-pour-qui-item]:focus-visible {
+    background-color: rgba(107, 36, 51, 0.28) !important;
+    border-bottom-color: transparent !important;
+}
+
+body.page-presentation:not(.light-mode) [data-pour-qui-item]:hover [data-pour-qui-title],
+body.page-presentation:not(.light-mode) [data-pour-qui-item]:focus-visible [data-pour-qui-title] {
+    color: #b85d6f !important;
+    transform: translateX(12px) !important;
+}
+
+body.page-presentation:not(.light-mode) [data-pour-qui-item]:hover [data-pour-qui-desc],
+body.page-presentation:not(.light-mode) [data-pour-qui-item]:focus-visible [data-pour-qui-desc] {
+    color: #F7F5F3 !important;
+}
+
+/* Animation uniquement lors du survol (Mode Clair) */
+body.page-presentation.light-mode [data-pour-qui-item]:hover,
+body.page-presentation.light-mode [data-pour-qui-item]:focus-visible {
+    background-color: rgba(107, 36, 51, 0.08) !important;
+    border-color: rgba(107, 36, 51, 0.28) !important;
+}
+
+body.page-presentation.light-mode [data-pour-qui-item]:hover [data-pour-qui-title],
+body.page-presentation.light-mode [data-pour-qui-item]:focus-visible [data-pour-qui-title] {
+    color: #6b2433 !important;
+    transform: translateX(12px) !important;
+}
+
+body.page-presentation.light-mode [data-pour-qui-item]:hover [data-pour-qui-desc],
+body.page-presentation.light-mode [data-pour-qui-item]:focus-visible [data-pour-qui-desc] {
+    color: #1c1219 !important;
+}
+
+/* Ajustement translation sur Mobile (< 768px) */
+@media (max-width: 767.98px) {
+    body.page-presentation [data-pour-qui-item]:hover [data-pour-qui-title],
+    body.page-presentation [data-pour-qui-item]:focus-visible [data-pour-qui-title] {
+        transform: translateX(6px) !important;
+    }
+}
