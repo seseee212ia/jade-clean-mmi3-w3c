@@ -1231,9 +1231,12 @@ body.page-presentation .footer-logo-img {
     margin-bottom: 1rem !important;
 }
 
-body.page-presentation footer p {
+body.page-presentation footer .footer-brand-desc {
     color: #b1a9b1 !important;
-    font-size: 14px !important;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
     max-width: 400px !important;
 }
 
@@ -1291,6 +1294,7 @@ body.page-presentation.light-mode .footer-bottom {
     color: rgba(28, 18, 25, 0.55) !important;
 }
 
+
 /* Mobile (< 768px) : flèche de scroll placée SOUS le texte (sans chevauchement) */
 @media (max-width: 767.98px) {
     body.page-presentation .hero-presentation {
@@ -1307,5 +1311,70 @@ body.page-presentation.light-mode .footer-bottom {
         margin: 1.75rem auto 0 auto !important;
         display: flex !important;
         justify-content: center !important;
+    }
+}
+
+/* Typographie unifiée du footer en version mobile (Bootstrap) */
+@media (max-width: 991.98px) {
+    body.page-presentation footer,
+    body.page-presentation .site-footer {
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+        text-align: center !important;
+    }
+
+    body.page-presentation .footer-quote,
+    body.page-presentation footer h2 {
+        font-family: 'Cormorant Garamond', Georgia, serif !important;
+        font-style: italic !important;
+        font-weight: 400 !important;
+        font-size: clamp(2.2rem, 4.4vw, 3.9rem) !important;
+        line-height: 1.1 !important;
+        text-align: center !important;
+    }
+
+    body.page-presentation footer .footer-brand-desc {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    body.page-presentation footer h3,
+    body.page-presentation footer h4,
+    body.page-presentation footer .footer-heading {
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+        font-size: 0.6rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.26em !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+
+    body.page-presentation footer ul a,
+    body.page-presentation footer .footer-contact-link,
+    body.page-presentation footer .footer-contact-link span,
+    body.page-presentation footer a[href^="tel:"],
+    body.page-presentation footer a[href^="mailto:"] {
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+        font-size: 0.85rem !important;
+        font-weight: 400 !important;
+        line-height: 1.5 !important;
+    }
+
+    body.page-presentation .footer-bottom,
+    body.page-presentation .footer-bottom p,
+    body.page-presentation .footer-right-tag {
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+        font-size: 0.6rem !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.24em !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+        color: rgba(245, 239, 230, 0.4) !important;
+    }
+
+    body.page-presentation.light-mode .footer-bottom,
+    body.page-presentation.light-mode .footer-bottom p,
+    body.page-presentation.light-mode .footer-right-tag {
+        color: rgba(28, 18, 25, 0.55) !important;
     }
 }
