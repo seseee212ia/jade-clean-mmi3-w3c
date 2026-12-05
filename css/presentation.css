@@ -21,8 +21,17 @@ html:has(body.page-presentation) {
   scroll-behavior: smooth;
 }
 
+/* Barre de progression de lecture (identique à la version W3C) */
 body.page-presentation .barre-lecture {
-  display: none !important;
+  display: block !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1060;
+  height: 2px;
+  width: 0;
+  background: #9f3849;
+  pointer-events: none;
 }
 
 /* ---------- 1. Hero Présentation ---------- */
@@ -272,12 +281,15 @@ body.page-presentation .clients-list {
   --bs-list-group-border-color: var(--border-color);
 }
 
-body.page-presentation .client-item {
+body.page-presentation .client-item,
+body.page-presentation .client-item.active,
+body.page-presentation .client-item.selected,
+body.page-presentation .client-item.mobile-open {
   position: relative;
   display: flex;
   flex-direction: column;
   padding: 24px 14px;
-  background-color: transparent;
+  background-color: transparent !important;
   border: none;
   border-bottom: 1px solid var(--border-color);
   border-radius: 14px !important;
@@ -308,6 +320,7 @@ body.page-presentation .client-item::before {
 body.page-presentation .client-item-content {
   display: flex;
   flex-direction: column;
+  transform: none;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -341,14 +354,10 @@ body.page-presentation .client-hover-wrapper {
   display: none;
 }
 
-/* Animation au toucher sur mobile */
-body.page-presentation .client-item:active {
-  transform: scale(0.988);
-}
-
+/* Animation uniquement lors du survol */
 body.page-presentation .client-item:hover,
-body.page-presentation .client-item.mobile-open {
-  background-color: rgba(58, 28, 39, 0.72);
+body.page-presentation .client-item:focus-visible {
+  background-color: rgba(58, 28, 39, 0.72) !important;
   border-radius: 14px !important;
   padding-left: 22px;
   padding-right: 16px;
@@ -356,23 +365,23 @@ body.page-presentation .client-item.mobile-open {
 }
 
 body.page-presentation .client-item:hover::before,
-body.page-presentation .client-item.mobile-open::before {
+body.page-presentation .client-item:focus-visible::before {
   opacity: 1;
   transform: scaleY(1);
 }
 
 body.page-presentation .client-item:hover .client-item-content,
-body.page-presentation .client-item.mobile-open .client-item-content {
+body.page-presentation .client-item:focus-visible .client-item-content {
   transform: translateX(4px);
 }
 
 body.page-presentation .client-item:hover .client-name,
-body.page-presentation .client-item.mobile-open .client-name {
+body.page-presentation .client-item:focus-visible .client-name {
   color: #C2707E;
 }
 
 body.page-presentation .client-item:hover .client-desc,
-body.page-presentation .client-item.mobile-open .client-desc {
+body.page-presentation .client-item:focus-visible .client-desc {
   color: var(--text-white);
 }
 
@@ -663,10 +672,14 @@ body.page-presentation .footer-right-tag {
     border-top: none;
   }
 
-  body.page-presentation .client-item {
+  body.page-presentation .client-item,
+  body.page-presentation .client-item.active,
+  body.page-presentation .client-item.selected,
+  body.page-presentation .client-item.mobile-open {
     flex-direction: column;
     align-items: stretch;
     padding: 30px 20px;
+    background-color: transparent !important;
     border-top: 1px solid var(--border-color);
     border-bottom: none;
     border-radius: 0 !important;
@@ -698,8 +711,8 @@ body.page-presentation .footer-right-tag {
   }
 
   body.page-presentation .client-item:hover,
-  body.page-presentation .client-item.mobile-open {
-    background-color: #3A1C27;
+  body.page-presentation .client-item:focus-visible {
+    background-color: #3A1C27 !important;
     border-radius: 12px !important;
     border-color: transparent;
     padding-left: 30px;
@@ -707,11 +720,12 @@ body.page-presentation .footer-right-tag {
   }
 
   body.page-presentation .client-item:hover .client-item-content,
-  body.page-presentation .client-item.mobile-open .client-item-content {
+  body.page-presentation .client-item:focus-visible .client-item-content {
     transform: none;
   }
 
-  body.page-presentation .client-item:hover .client-name {
+  body.page-presentation .client-item:hover .client-name,
+  body.page-presentation .client-item:focus-visible .client-name {
     color: #C2707E;
   }
 
@@ -744,7 +758,8 @@ body.page-presentation .footer-right-tag {
     object-position: center 15%;
   }
 
-  body.page-presentation .client-item:hover .client-hover-wrapper {
+  body.page-presentation .client-item:hover .client-hover-wrapper,
+  body.page-presentation .client-item:focus-visible .client-hover-wrapper {
     max-height: 400px;
     opacity: 1;
   }
@@ -917,16 +932,16 @@ body.page-presentation.light-mode .clients-section {
 }
 
 :root[data-theme="light"] body.page-presentation .client-item:hover,
-:root[data-theme="light"] body.page-presentation .client-item.mobile-open,
+:root[data-theme="light"] body.page-presentation .client-item:focus-visible,
 body.page-presentation.light-mode .client-item:hover,
-body.page-presentation.light-mode .client-item.mobile-open {
-  background-color: #F6EAEE;
+body.page-presentation.light-mode .client-item:focus-visible {
+  background-color: #F6EAEE !important;
 }
 
 :root[data-theme="light"] body.page-presentation .client-item:hover .client-name,
-:root[data-theme="light"] body.page-presentation .client-item.mobile-open .client-name,
+:root[data-theme="light"] body.page-presentation .client-item:focus-visible .client-name,
 body.page-presentation.light-mode .client-item:hover .client-name,
-body.page-presentation.light-mode .client-item.mobile-open .client-name {
+body.page-presentation.light-mode .client-item:focus-visible .client-name {
   color: #6A2531;
 }
 
@@ -1130,17 +1145,6 @@ body.page-presentation .footer-quote {
     font-family: 'Cormorant Garamond', Georgia, serif !important;
 }
 
-/* Barre de progression de lecture */
-.barre-lecture {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1060;
-    height: 2px;
-    width: 0;
-    background: #9f3849;
-}
-
 /* Animations d'apparition au défilement (.reveal) */
 .js .reveal {
     opacity: 0;
@@ -1293,7 +1297,6 @@ body.page-presentation.light-mode .footer-bottom {
     border-top-color: rgba(28, 18, 25, 0.1) !important;
     color: rgba(28, 18, 25, 0.55) !important;
 }
-
 
 /* Mobile (< 768px) : flèche de scroll placée SOUS le texte (sans chevauchement) */
 @media (max-width: 767.98px) {
