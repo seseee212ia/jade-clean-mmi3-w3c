@@ -136,21 +136,31 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     }
 
-  // Verrouille le header fixe et immobile lors du scroll
+ // Header fixe avec animation d'affichage / masquage au scroll (identique à Bootstrap)
+    let lastScroll = window.scrollY || 0;
+    const scrollThreshold = 10;
+
     function handleScroll() {
-        if (header) {
+        if (!header) return;
+        if (mainNav && mainNav.classList.contains('active')) return;
+
+        const currentScroll = window.scrollY || document.documentElement.scrollTop;
+
+        if (currentScroll <= 20) {
             header.classList.remove('nav-hidden');
-            header.style.transform = '';
-            header.style.top = '';
-            if (window.scrollY > 30) {
-                const isLight = document.body.classList.contains('light-mode');
-                header.style.boxShadow = isLight 
-                    ? '0 4px 20px rgba(28, 18, 26, 0.12)' 
-                    : '0 4px 20px rgba(0, 0, 0, 0.5)';
-            } else {
-                header.style.boxShadow = 'none';
-            }
+            lastScroll = 0;
+            return;
         }
+
+        if (Math.abs(currentScroll - lastScroll) <= scrollThreshold) return;
+
+        if (currentScroll > lastScroll) {
+            header.classList.add('nav-hidden');
+        } else {
+            header.classList.remove('nav-hidden');
+        }
+
+        lastScroll = currentScroll;
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
