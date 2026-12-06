@@ -91,6 +91,93 @@
         el.className = 'form-status ' + (ok ? 'ok' : 'ko');
         el.focus();
     }
+
+/* ---------- En-tête du menu mobile (aligné sur Bootstrap) ---------- */
+    if (nav && !nav.querySelector('.w3c-mobile-menu-header')) {
+        var headerLogo = document.querySelector('.site-header .brand-logo');
+        var headerLogin = document.querySelector('.site-header .btn-login');
+
+        var topBar = document.createElement('div');
+        topBar.className = 'w3c-mobile-menu-header';
+
+        var logoLink = document.createElement('a');
+        logoLink.className = 'w3c-menu-logo';
+        logoLink.href = 'index.html';
+        logoLink.setAttribute('aria-label', 'Jade Clean — accueil');
+        if (headerLogo) {
+            logoLink.appendChild(headerLogo.cloneNode(true));
+        } else {
+            logoLink.textContent = 'JADE clean';
+        }
+
+        var actionsWrap = document.createElement('div');
+        actionsWrap.className = 'w3c-mobile-menu-actions';
+
+        if (headerLogin) {
+            var mobileLogin = headerLogin.cloneNode(true);
+            mobileLogin.className = 'w3c-mobile-menu-login';
+            actionsWrap.appendChild(mobileLogin);
+        }
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'w3c-mobile-menu-close';
+        closeBtn.setAttribute('aria-label', 'Fermer le menu');
+        closeBtn.textContent = '×';
+        closeBtn.addEventListener('click', function () { setMenu(false); });
+        actionsWrap.appendChild(closeBtn);
+
+        topBar.appendChild(logoLink);
+        topBar.appendChild(actionsWrap);
+
+        var navLabel = document.createElement('p');
+        navLabel.className = 'w3c-mobile-menu-label';
+        navLabel.textContent = 'NAVIGATION';
+
+        nav.insertBefore(navLabel, nav.firstChild);
+        nav.insertBefore(topBar, nav.firstChild);
+    }
+
+    /* ---------- Navbar au scroll + Barre de lecture ---------- */
+    var siteHeader = document.querySelector('.site-header');
+    var barreLecture = document.getElementById('barre-lecture');
+    var lastScrollY = window.scrollY;
+
+    window.addEventListener('scroll', function () {
+        var currentY = window.scrollY;
+
+        if (siteHeader && (!nav || !nav.classList.contains('active'))) {
+            if (currentY > 110 && currentY > lastScrollY) {
+                siteHeader.classList.add('nav-hidden');
+            } else {
+                siteHeader.classList.remove('nav-hidden');
+            }
+        }
+        lastScrollY = currentY;
+
+        if (barreLecture) {
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var pct = docHeight > 0 ? Math.min(100, Math.max(0, (currentY / docHeight) * 100)) : 0;
+            barreLecture.style.width = pct + '%';
+        }
+    }, { passive: true });
+
+    /* ---------- Animations d'apparition (.reveal) ---------- */
+    document.documentElement.classList.add('js');
+    var reveals = document.querySelectorAll('.reveal');
+    if (reveals.length && 'IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { observer.observe(el); });
+    } else {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+    }
     window.JC = { validate: validate, status: status, clearErrors: clearErrors };
 })();
 
