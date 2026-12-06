@@ -1172,7 +1172,7 @@ body.page-presentation .footer-quote {
 /* Hero mobile raccourci (moins long sur téléphone) */
 @media (max-width: 767.98px) {
     body.page-presentation .hero-presentation {
-        min-height: 68svh !important;
+        min-height: 72svh !important;
         padding: 120px 20px 56px 20px !important;
     }
 }
