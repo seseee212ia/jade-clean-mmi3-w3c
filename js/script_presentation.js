@@ -1,6 +1,7 @@
-document.addEventListener('DOMContentLoaded', function() {
-    document.documentElement.classList.add('js');
+// Signale au CSS que le JavaScript fonctionne (active les animations .reveal sans flash)
+document.documentElement.classList.add('js');
 
+document.addEventListener('DOMContentLoaded', function() {
     // Forcer la lecture des états animations
     document.addEventListener("touchstart", function() {}, {passive: true});
 
@@ -62,14 +63,17 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Gestion du menu burger mobile (ouverture & fermeture sur croix / liens / Échap)
+    // Gestion du menu burger mobile (ouverture & fermeture sur croix / liens / Échap / redimensionnement)
     const burgerMenu = document.querySelector('.burger-menu');
     const mainNav = document.querySelector('.main-nav');
     const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
     const navLinks = document.querySelectorAll('.main-nav a');
 
     function closeMobileMenu() {
-        if (burgerMenu) burgerMenu.classList.remove('active');
+        if (burgerMenu) {
+            burgerMenu.classList.remove('active');
+            burgerMenu.setAttribute('aria-expanded', 'false');
+        }
         if (mainNav) mainNav.classList.remove('active');
         document.body.style.overflow = '';
         if (mobileThemeBtn) {
@@ -79,9 +83,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (burgerMenu && mainNav) {
         burgerMenu.addEventListener('click', function() {
-            burgerMenu.classList.toggle('active');
-            mainNav.classList.toggle('active');
-            const isMenuOpen = mainNav.classList.contains('active');
+            const isMenuOpen = mainNav.classList.toggle('active');
+            burgerMenu.classList.toggle('active', isMenuOpen);
+            burgerMenu.setAttribute('aria-expanded', String(isMenuOpen));
             document.body.style.overflow = isMenuOpen ? 'hidden' : '';
             if (mobileThemeBtn) {
                 mobileThemeBtn.classList.toggle('hidden-menu', isMenuOpen);
@@ -105,16 +109,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 closeMobileMenu();
             }
         });
+
+        window.matchMedia('(min-width: 992px)').addEventListener('change', function(e) {
+            if (e.matches && mainNav.classList.contains('active')) {
+                closeMobileMenu();
+            }
+        });
     }
 
     // Animations d'apparition au défilement (.reveal)
     const revealTargets = document.querySelectorAll(
-        '.intro-left, .intro-right, .feature-container, .clients-section .section-header, .client-item, .values-section .section-header, .value-card'
+        '.intro-left, .intro-right, .feature-container, .clients-section .section-header, .client-item, [data-pour-qui-item], .values-section .section-header, .value-card'
     );
 
     revealTargets.forEach((el, idx) => {
         el.classList.add('reveal');
-        if (el.classList.contains('value-card') || el.classList.contains('client-item')) {
+        if (el.classList.contains('value-card') || el.classList.contains('client-item') || el.hasAttribute('data-pour-qui-item')) {
             const delay = idx % 3;
             if (delay === 1) el.classList.add('reveal-d1');
             if (delay === 2) el.classList.add('reveal-d2');
@@ -136,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     }
 
- // Header fixe avec animation d'affichage / masquage au scroll (identique à Bootstrap)
+    // Header fixe avec animation d'affichage / masquage au scroll (identique à Bootstrap)
     let lastScroll = window.scrollY || 0;
     const scrollThreshold = 10;
 
@@ -174,17 +184,27 @@ document.addEventListener('DOMContentLoaded', function() {
             console.log(`Valeur consultée : ${title}`);
         });
     });
-    
-    // Animation des clients au clic (Mobile / Tablette)
-    const clientItems = document.querySelectorAll('.clients-list .client-item');
-    clientItems.forEach(item => {
+
+    // Section « Pour qui » : suppression de toute sélection par défaut & animation uniquement au survol / focus clavier
+    const pourQuiItems = document.querySelectorAll('[data-pour-qui-item], .clients-list .client-item');
+    pourQuiItems.forEach(item => {
+        // Retire toute sélection active par défaut
+        item.classList.remove('mobile-open', 'active');
+
+        // Évite qu'un clic/tap ne verrouille une sélection persistante ou :focus-visible
         item.addEventListener('click', function() {
-            this.classList.toggle('mobile-open');
-            clientItems.forEach(otherItem => {
-                if (otherItem !== this) {
-                    otherItem.classList.remove('mobile-open');
-                }
-            });
+            this.classList.remove('mobile-open', 'active');
+            if (document.activeElement === this) {
+                this.blur();
+            }
+        });
+
+        // Accessibilité clavier (Entrée / Espace) alignée sur global.js (Bootstrap)
+        item.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.focus();
+            }
         });
     });
 
