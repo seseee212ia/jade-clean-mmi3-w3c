@@ -11061,3 +11061,363 @@ body.page-admin.light-mode .footer-bottom {
         text-align: center !important;
     }
 }
+
+/* ==========================================================================
+   PAGE CONTACT W3C — ALIGNEMENT HEADER & FOOTER SUR BOOTSTRAP
+   (Strictement isolé sur body.page-contact)
+   ========================================================================== */
+
+body.page-contact {
+    --jade-ink: #1c1219;
+    --jade-surface: #261b24;
+    --jade-plum: #3d2b39;
+    --jade-wine: #6b2433;
+    --jade-action: #7d2b3c;
+    --jade-rose: #c8717e;
+    --jade-cream: #f5efe6;
+    --jade-grey: #b1a9b1;
+    --jade-line: hsla(312, 20%, 24%, 0.6);
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body.page-contact.light-mode {
+    --jade-ink: #f7f4f0;
+    --jade-surface: #ffffff;
+    --jade-plum: #dcd3cd;
+    --jade-wine: #6b2433;
+    --jade-action: #7d2b3c;
+    --jade-rose: #9e3346;
+    --jade-cream: #1c1219;
+    --jade-grey: #5a4f57;
+    --jade-line: rgba(107, 36, 51, 0.16);
+}
+
+/* ---------- Header fixe & navigation ---------- */
+body.page-contact .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: 80px;
+    padding: 0 1.5rem;
+    background-color: #1c1219;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-body);
+    z-index: 1030 !important;
+    transform: translateY(0);
+    transition: transform 0.35s ease-in-out, background-color 0.3s ease !important;
+    box-shadow: none !important;
+}
+
+body.page-contact .site-header.nav-hidden {
+    transform: translateY(-100%) !important;
+}
+
+body.page-contact .site-header:has(.main-nav.active) {
+    transform: translateY(0) !important;
+}
+
+body.page-contact.light-mode .site-header {
+    background-color: #f7f4f0;
+    border-bottom: 1px solid rgba(28, 18, 25, 0.08);
+}
+
+body.page-contact .site-header .brand-logo {
+    height: 64px;
+    max-height: none;
+    width: auto;
+    object-fit: contain;
+}
+
+body.page-contact.light-mode .site-header .brand-logo,
+body.page-contact.light-mode .footer-logo-img,
+body.page-contact.light-mode .w3c-menu-logo img {
+    filter: invert(1) hue-rotate(180deg) contrast(1.1);
+}
+
+@media (min-width: 992px) {
+    body.page-contact .site-header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+
+    body.page-contact .logo-container {
+        justify-self: start;
+    }
+
+    body.page-contact .main-nav {
+        justify-self: center;
+        gap: 1.5rem;
+    }
+
+    body.page-contact .header-right-actions {
+        justify-self: end;
+        gap: 1rem;
+    }
+}
+
+body.page-contact .main-nav a {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(245, 239, 230, 0.62);
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+body.page-contact .main-nav a:hover,
+body.page-contact .main-nav a.active {
+    color: var(--jade-cream);
+}
+
+body.page-contact .main-nav a::after {
+    height: 1px;
+    bottom: -4px;
+    background-color: var(--jade-rose);
+}
+
+body.page-contact.light-mode .main-nav a {
+    color: rgba(28, 18, 25, 0.72);
+}
+
+body.page-contact.light-mode .main-nav a:hover,
+body.page-contact.light-mode .main-nav a.active {
+    color: #1c1219;
+}
+
+body.page-contact .site-header .btn-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 1.1rem;
+    border-radius: 15px;
+    background-color: var(--jade-wine);
+    color: #f5efe6;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease;
+}
+
+body.page-contact .site-header .btn-login:hover {
+    background-color: var(--jade-action);
+    color: #f5efe6;
+}
+
+/* ---------- Switch thème header ---------- */
+body.page-contact .theme-switch {
+    width: auto;
+    height: auto;
+}
+
+body.page-contact .switch-track {
+    position: static;
+    inset: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+body.page-contact.light-mode .switch-track {
+    background: rgba(28, 18, 25, 0.06);
+    border-color: rgba(28, 18, 25, 0.16);
+}
+
+body.page-contact .switch-thumb,
+body.page-contact .mini-toggle-thumb {
+    display: none;
+}
+
+body.page-contact .icon-moon,
+body.page-contact .icon-sun,
+body.page-contact .mini-icon-moon,
+body.page-contact .mini-icon-sun {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+body.page-contact .theme-icon-img {
+    width: 15px;
+    height: 15px;
+    transform: none;
+    opacity: 1;
+}
+
+body.page-contact:not(.light-mode) .icon-moon,
+body.page-contact:not(.light-mode) .mini-icon-moon {
+    background: var(--jade-cream);
+}
+
+body.page-contact:not(.light-mode) .icon-moon .theme-icon-img,
+body.page-contact:not(.light-mode) .mini-icon-moon .theme-icon-img {
+    filter: brightness(0) saturate(100%) invert(8%) sepia(18%) saturate(1350%) hue-rotate(275deg) brightness(95%) contrast(96%);
+    transform: none;
+}
+
+body.page-contact:not(.light-mode) .icon-sun .theme-icon-img,
+body.page-contact:not(.light-mode) .mini-icon-sun .theme-icon-img {
+    filter: brightness(0) invert(0.75);
+    opacity: 1;
+}
+
+body.page-contact.light-mode .icon-sun,
+body.page-contact.light-mode .mini-icon-sun {
+    background: var(--jade-wine);
+}
+
+body.page-contact.light-mode .icon-sun .theme-icon-img,
+body.page-contact.light-mode .mini-icon-sun .theme-icon-img {
+    filter: brightness(0) invert(1);
+    transform: none;
+}
+
+body.page-contact.light-mode .icon-moon .theme-icon-img,
+body.page-contact.light-mode .mini-icon-moon .theme-icon-img {
+    filter: brightness(0) saturate(100%) invert(32%) sepia(10%) saturate(600%) hue-rotate(275deg) brightness(92%) contrast(90%);
+    transform: none;
+    opacity: 1;
+}
+
+/* ---------- Footer ---------- */
+body.page-contact .site-footer {
+    background-color: var(--jade-ink);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 4.5rem max(1.5rem, calc((100vw - 1140px) / 2)) 3rem;
+    font-family: var(--font-body);
+}
+
+body.page-contact.light-mode .site-footer {
+    background-color: var(--jade-ink);
+    border-top-color: rgba(28, 18, 25, 0.1);
+}
+
+body.page-contact .footer-quote {
+    max-width: 1140px;
+    margin: 0 auto 3.5rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+    line-height: 1.1;
+    color: var(--jade-cream);
+    text-align: left;
+}
+
+body.page-contact .footer-quote span {
+    color: var(--jade-rose);
+}
+
+body.page-contact .footer-divider-top {
+    display: none;
+}
+
+body.page-contact .footer-container {
+    max-width: 1140px;
+}
+
+@media (min-width: 1025px) {
+    body.page-contact .footer-brand-col {
+        padding-left: 0;
+    }
+}
+
+body.page-contact .footer-logo-img {
+    height: 70px;
+    margin-bottom: 1rem;
+}
+
+body.page-contact .footer-brand-desc {
+    color: var(--jade-grey);
+    font-size: 14px;
+    max-width: 400px;
+}
+
+body.page-contact .footer-heading {
+    margin-bottom: 1rem;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    color: var(--jade-rose);
+}
+
+body.page-contact .footer-links {
+    gap: 0.35rem;
+}
+
+body.page-contact .footer-links a,
+body.page-contact .footer-contact-link {
+    font-size: 0.85rem;
+    color: var(--jade-grey);
+}
+
+body.page-contact .footer-icon {
+    color: var(--jade-rose);
+}
+
+body.page-contact .footer-links a:hover,
+body.page-contact .footer-contact-link:hover {
+    color: var(--jade-cream);
+}
+
+body.page-contact .footer-bottom {
+    max-width: 1140px;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    color: rgba(245, 239, 230, 0.4);
+}
+
+body.page-contact.light-mode .footer-bottom {
+    border-top-color: rgba(28, 18, 25, 0.1);
+    color: rgba(28, 18, 25, 0.55);
+}
+
+/* ---------- Adaptations Mobile (< 992px) ---------- */
+@media (max-width: 991.98px) {
+    body.page-contact .site-header {
+        min-height: 68px !important;
+        padding: 0 1.25rem !important;
+    }
+
+    body.page-contact .site-header .brand-logo {
+        height: 44px !important;
+        max-height: 44px !important;
+        width: auto !important;
+    }
+
+    body.page-contact .header-right-actions {
+        gap: 0.85rem !important;
+    }
+
+    body.page-contact .site-header .btn-login {
+        height: 34px;
+        padding: 0 0.9rem;
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+    }
+
+    body.page-contact .site-footer,
+    body.page-contact .site-footer .footer-quote,
+    body.page-contact .site-footer .footer-brand-desc,
+    body.page-contact .site-footer .footer-heading,
+    body.page-contact .site-footer .footer-bottom {
+        text-align: center !important;
+    }
+}
