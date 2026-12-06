@@ -11,15 +11,16 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
-<body>
+    
+<body class="page-contact">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
         <div class="logo-container">
-            <a href="index.html" aria-label="Jade Clean – retour à l’accueil"><img src="images/JADECLEAN_logo_transparent.svg" alt="" class="brand-logo" height="40"></a>
+            <a href="index.html" aria-label="Jade Clean – retour à l’accueil"><img src="images/JADECLEAN_logo_transparent.svg" alt="" class="brand-logo" height="64"></a>
         </div>
         <nav class="main-nav" id="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="presentation.html">Présentation</a><a href="prestations.html">Prestations</a><a href="contact.html" class="active" aria-current="page">Contact</a><a href="avis.html">Avis</a></nav>
         <div class="header-right-actions">
-             <label class="theme-switch">
+            <label class="theme-switch">
                 <input type="checkbox" id="theme-toggle" aria-label="Activer le mode clair">
                 <span class="switch-track">
                     <span class="icon-moon" aria-hidden="true">
@@ -31,12 +32,13 @@
                     <span class="switch-thumb"></span>
                 </span>
             </label>
-            <a href="connexion.html" class="btn-login">SE CONNECTER</a>
+            <a href="connexion.html" class="btn-login">Se connecter</a>
             <button type="button" id="menu-btn" class="burger-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
                 <span class="burger-bar"></span><span class="burger-bar"></span><span class="burger-bar"></span>
             </button>
         </div>
     </header>
+    
 <main id="contenu" class="contact-main">
         <section class="hero_header" aria-labelledby="titre-contact">
             <img src="images/fond_header.jpg" alt="" class="img_header">
@@ -218,27 +220,36 @@
         </section>
     </main>
 
-    <footer class="site-footer">
+   <footer class="site-footer">
         <p class="footer-quote">L’excellence, <span>dans les moindres détails.</span></p>
         <div class="footer-divider-top"></div>
         <div class="footer-container">
             <div class="footer-col footer-brand-col">
                 <a href="index.html" class="footer-logo-link" aria-label="Jade Clean – accueil"><img src="images/JADECLEAN_logo_transparent.svg" alt="" class="footer-logo-img"></a>
-                <p class="footer-brand-desc">Prestations de ménage et d'entretien pour hôtels.</p>
+                <p class="footer-brand-desc">Prestations de ménage et d’entretien pour hôtels.</p>
             </div>
             <div class="footer-col">
                 <span class="footer-heading">Navigation</span>
                 <ul class="footer-links">
-                    <li><a href="index.html">Accueil</a></li><li><a href="presentation.html">Présentation</a></li>
-                    <li><a href="prestations.html">Prestations</a></li><li><a href="contact.html">Contact</a></li><li><a href="avis.html">Avis</a></li>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="presentation.html">Présentation</a></li>
+                    <li><a href="prestations.html">Prestations</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="avis.html">Avis</a></li>
                     <li><a href="cgv.html">Conditions Générales de Vente</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <span class="footer-heading">Contact</span>
                 <div class="footer-contact-items">
-                    <a href="tel:+33 6 89 96 78 21" class="footer-contact-link">+33 6 89 96 78 21</a>
-                    <a href="mailto:info@jadeclean.net" class="footer-contact-link">info@jadeclean.net</a>
+                    <a href="tel:+33689967821" class="footer-contact-link">
+                        <svg class="footer-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>+33 6 89 96 78 21</span>
+                    </a>
+                    <a href="mailto:info@jadeclean.net" class="footer-contact-link">
+                        <svg class="footer-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <span>info@jadeclean.net</span>
+                    </a>
                 </div>
             </div>
         </div>
