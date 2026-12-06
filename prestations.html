@@ -4,13 +4,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nos Prestations – Jade Clean</title>
+    <title>Compétences &amp; tarifs – Jade Clean</title>
     <meta name="description"
-        content="Découvrez nos grilles de prestations à la carte et nos abonnements annuels pour palaces, hôtels 5 étoiles et maisons de caractère.">
+        content="Grilles de prestations, forfaits et abonnements annuels Jade Clean pour l’hôtellerie de prestige.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital@0;1&amp;display=swap">
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
     <script src="js/prestations.js" defer></script>
@@ -19,10 +19,12 @@
 
 <body class="page-prestations">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <header class="site-header">
+
+    <header class="site-header" id="mainNavbar">
         <div class="logo-container">
-            <a href="index.html" aria-label="Jade Clean – retour à l’accueil"><img
-                    src="images/JADECLEAN_logo_transparent.svg" alt="" class="brand-logo" height="40"></a>
+            <a href="index.html" aria-label="Jade Clean – retour à l’accueil">
+                <img src="images/JADECLEAN_logo_transparent.svg" alt="Jade Clean" class="brand-logo" height="64">
+            </a>
         </div>
         <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
             <a href="index.html">Accueil</a>
@@ -33,7 +35,7 @@
         </nav>
         <div class="header-right-actions">
             <label class="theme-switch">
-                <input type="checkbox" id="theme-toggle" aria-label="Activer le mode clair">
+                <input type="checkbox" id="theme-toggle" aria-label="Changer de thème">
                 <span class="switch-track">
                     <span class="icon-moon" aria-hidden="true">
                         <img src="images/icons-lune.png" alt="" class="theme-icon-img">
@@ -44,84 +46,87 @@
                     <span class="switch-thumb"></span>
                 </span>
             </label>
-            <a href="connexion.html" class="btn-login">SE CONNECTER</a>
+            <a href="connexion.html" class="btn-login">Se connecter</a>
             <button type="button" id="menu-btn" class="burger-menu" aria-label="Ouvrir le menu" aria-expanded="false"
                 aria-controls="main-nav">
-                <span class="burger-bar"></span><span class="burger-bar"></span><span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
             </button>
         </div>
     </header>
 
-    <main id="contenu">
-        <section class="hero-prestations" aria-labelledby="hero-prestations-title">
-            <div class="hero-prestations-inner">
-                <div class="subtitle_wrapper">
-                    <span class="number">02</span>
+    <section class="hero-prestations" aria-labelledby="hero-prestations-title">
+        <div class="hero-prestations-bg" aria-hidden="true"></div>
+
+        <div class="hero-prestations-inner">
+            <div class="reveal">
+                <p class="subtitle_wrapper">
+                    <span>02</span>
                     <span class="line"></span>
-                    <span class="text">PRESTATIONS</span>
-                </div>
+                    <span>Compétences &amp; tarifs</span>
+                </p>
                 <h1 id="hero-prestations-title" class="hero-title">Nos <span>prestations</span>.</h1>
                 <p class="hero-subtitle">
                     Des grilles claires, des protocoles précis, des abonnements pensés pour l’hôtellerie de prestige.
                 </p>
             </div>
+        </div>
 
-            <!-- Icône de scroll animée -->
-            <div class="scroll-indicator">
-                <div class="scroll-pill">
-                    <span class="scroll-arrow">↓</span>
-                </div>
-            </div>
-            
-        </section>
+        <a href="#grille-prestations" class="scroll-indicator" aria-label="Faire défiler vers la suite">
+            <span class="scroll-pill">
+                <span class="scroll-arrow" aria-hidden="true">&darr;</span>
+            </span>
+        </a>
+    </section>
 
-        <section class="prestations-carte-section" aria-labelledby="carte-title">
+    <main id="contenu">
+        <section class="prestations-carte-section" id="grille-prestations" aria-labelledby="carte-title">
             <div class="container-narrow">
-                <span class="section-tag center">— GRILLE DE PRESTATIONS</span>
-                <h2 id="carte-title" class="section-title center">À la carte, <span>sur mesure</span>.</h2>
-
-                <div class="prestations-filters" role="group" aria-label="Filtrer les prestations par fréquence">
-                    <button type="button" class="prestation-filter-btn active" data-freq-filter="all">Toutes
-                        (7)</button>
-                    <button type="button" class="prestation-filter-btn" data-freq-filter="quotidien">Quotidien /
-                        7j/7</button>
-                    <button type="button" class="prestation-filter-btn" data-freq-filter="ponctuel">Ponctuel / Sur
-                        mesure</button>
-                    <button type="button" class="prestation-filter-btn" data-freq-filter="periodique">Hebdo /
-                        Mensuel</button>
+                <div class="reveal">
+                    <p class="section-tag"><span class="trait"></span>Grilles de prestations</p>
+                    <h2 id="carte-title" class="section-title">À la carte, <span>sur mesure</span>.</h2>
                 </div>
 
-                <div class="table-responsive">
+                <div class="prestations-filters reveal reveal-d1" role="group"
+                    aria-label="Filtrer les prestations par fréquence">
+                    <button type="button" class="prestation-filter-btn active" data-freq-filter="all">Toutes (7)</button>
+                    <button type="button" class="prestation-filter-btn" data-freq-filter="quotidien">Quotidien / 7j/7</button>
+                    <button type="button" class="prestation-filter-btn" data-freq-filter="ponctuel">Ponctuel / Sur mesure</button>
+                    <button type="button" class="prestation-filter-btn" data-freq-filter="periodique">Hebdo / Mensuel</button>
+                </div>
+
+                <div class="table-responsive reveal reveal-d1">
                     <table class="prestations-table">
+                        <caption class="visually-hidden">Tarifs indicatifs des prestations à la carte</caption>
                         <thead>
                             <tr>
                                 <th scope="col" class="col-select">Choisir</th>
                                 <th scope="col">Prestation</th>
-                                <th scope="col">Fréquence</th>
-                                <th scope="col">Durée</th>
-                                <th scope="col" class="col-right">Tarif indicatif (HT)</th>
+                                <th scope="col" class="col-desktop">Fréquence</th>
+                                <th scope="col" class="col-desktop">Durée</th>
+                                <th scope="col" class="col-right">Tarif indicatif</th>
                             </tr>
                         </thead>
                         <tbody id="prestationsTableBody">
                             <tr id="nettoyage-quotidien" class="prestation-main-row" data-freq="quotidien" tabindex="0"
                                 aria-expanded="false" aria-controls="detail-nettoyage-quotidien">
-                                <td data-label="Sélection" class="col-select">
+                                <td class="col-select">
                                     <input type="checkbox" class="prestation-checkbox"
-                                        data-service="Nettoyage quotidien (à partir de 35 €/h)"
+                                        data-service="Nettoyage quotidien (à partir de 32 €/h)"
                                         aria-label="Sélectionner Nettoyage quotidien">
                                 </td>
-                                <td data-label="Prestation">
-                                    <strong class="prestation-name">Nettoyage quotidien <span class="prestation-chevron"
-                                            aria-hidden="true">&#9662;</span></strong>
+                                <td>
+                                    <span class="prestation-name">Nettoyage quotidien <span class="prestation-chevron"
+                                            aria-hidden="true">&#9662;</span></span>
                                     <span class="prestation-sub">Chambres, couloirs, parties communes</span>
+                                    <span class="prestation-mobile-meta">7j/7 · 2h - 4h</span>
                                 </td>
-                                <td data-label="Fréquence">7j/7</td>
-                                <td data-label="Durée">2h - 4h</td>
-                                <td data-label="Tarif indicatif" class="prestation-price col-right">à partir de 35 €/h
-                                </td>
+                                <td class="col-desktop">7j/7</td>
+                                <td class="col-desktop">2h - 4h</td>
+                                <td class="prestation-price col-right">à partir de 32 €/h</td>
                             </tr>
-                            <tr id="detail-nettoyage-quotidien" class="prestation-detail-row" data-freq="quotidien"
-                                hidden>
+                            <tr id="detail-nettoyage-quotidien" class="prestation-detail-row" data-freq="quotidien" hidden>
                                 <td colspan="5">
                                     <div class="prestation-detail-panel">
                                         <p class="prestation-detail-intro">Intervention discrète aux horaires de faible
@@ -140,20 +145,20 @@
 
                             <tr id="remise-a-blanc" class="prestation-main-row" data-freq="ponctuel" tabindex="0"
                                 aria-expanded="false" aria-controls="detail-remise-a-blanc">
-                                <td data-label="Sélection" class="col-select">
+                                <td class="col-select">
                                     <input type="checkbox" class="prestation-checkbox"
-                                        data-service="Remise à blanc (à partir de 45 €)"
+                                        data-service="Remise à blanc (à partir de 38 €)"
                                         aria-label="Sélectionner Remise à blanc">
                                 </td>
-                                <td data-label="Prestation">
-                                    <strong class="prestation-name">Remise à blanc <span class="prestation-chevron"
-                                            aria-hidden="true">&#9662;</span></strong>
+                                <td>
+                                    <span class="prestation-name">Remise à blanc <span class="prestation-chevron"
+                                            aria-hidden="true">&#9662;</span></span>
                                     <span class="prestation-sub">Chambre complète après départ</span>
+                                    <span class="prestation-mobile-meta">À la demande · 45 min / chambre</span>
                                 </td>
-                                <td data-label="Fréquence">À la demande</td>
-                                <td data-label="Durée">45 min / chambre</td>
-                                <td data-label="Tarif indicatif" class="prestation-price col-right">à partir de 45 €
-                                </td>
+                                <td class="col-desktop">À la demande</td>
+                                <td class="col-desktop">45 min / chambre</td>
+                                <td class="prestation-price col-right">à partir de 38 €</td>
                             </tr>
                             <tr id="detail-remise-a-blanc" class="prestation-detail-row" data-freq="ponctuel" hidden>
                                 <td colspan="5">
@@ -174,19 +179,20 @@
 
                             <tr id="traitement-des-textiles" class="prestation-main-row" data-freq="ponctuel"
                                 tabindex="0" aria-expanded="false" aria-controls="detail-traitement-des-textiles">
-                                <td data-label="Sélection" class="col-select">
+                                <td class="col-select">
                                     <input type="checkbox" class="prestation-checkbox"
                                         data-service="Traitement des textiles (sur devis)"
                                         aria-label="Sélectionner Traitement des textiles">
                                 </td>
-                                <td data-label="Prestation">
-                                    <strong class="prestation-name">Traitement des textiles <span
-                                            class="prestation-chevron" aria-hidden="true">&#9662;</span></strong>
+                                <td>
+                                    <span class="prestation-name">Traitement des textiles <span
+                                            class="prestation-chevron" aria-hidden="true">&#9662;</span></span>
                                     <span class="prestation-sub">Linge de lit, serviettes, rideaux</span>
+                                    <span class="prestation-mobile-meta">2 à 3 fois / semaine · Sur mesure</span>
                                 </td>
-                                <td data-label="Fréquence">2 à 3 fois / semaine</td>
-                                <td data-label="Durée">Sur mesure</td>
-                                <td data-label="Tarif indicatif" class="prestation-price col-right">sur devis</td>
+                                <td class="col-desktop">2 à 3 fois / semaine</td>
+                                <td class="col-desktop">Sur mesure</td>
+                                <td class="prestation-price col-right">sur devis</td>
                             </tr>
                             <tr id="detail-traitement-des-textiles" class="prestation-detail-row" data-freq="ponctuel"
                                 hidden>
@@ -208,20 +214,20 @@
 
                             <tr id="nettoyage-des-vitres" class="prestation-main-row" data-freq="periodique"
                                 tabindex="0" aria-expanded="false" aria-controls="detail-nettoyage-des-vitres">
-                                <td data-label="Sélection" class="col-select">
+                                <td class="col-select">
                                     <input type="checkbox" class="prestation-checkbox"
-                                        data-service="Nettoyage des vitres (à partir de 40 €/h)"
+                                        data-service="Nettoyage des vitres (à partir de 42 €/h)"
                                         aria-label="Sélectionner Nettoyage des vitres">
                                 </td>
-                                <td data-label="Prestation">
-                                    <strong class="prestation-name">Nettoyage des vitres <span
-                                            class="prestation-chevron" aria-hidden="true">&#9662;</span></strong>
+                                <td>
+                                    <span class="prestation-name">Nettoyage des vitres <span
+                                            class="prestation-chevron" aria-hidden="true">&#9662;</span></span>
                                     <span class="prestation-sub">Baies, miroirs, surfaces vitrées</span>
+                                    <span class="prestation-mobile-meta">Mensuel · 1h - 3h</span>
                                 </td>
-                                <td data-label="Fréquence">Mensuel</td>
-                                <td data-label="Durée">1h - 3h</td>
-                                <td data-label="Tarif indicatif" class="prestation-price col-right">à partir de 40 €/h
-                                </td>
+                                <td class="col-desktop">Mensuel</td>
+                                <td class="col-desktop">1h - 3h</td>
+                                <td class="prestation-price col-right">à partir de 42 €/h</td>
                             </tr>
                             <tr id="detail-nettoyage-des-vitres" class="prestation-detail-row" data-freq="periodique"
                                 hidden>
@@ -243,20 +249,20 @@
 
                             <tr id="entretien-sanitaire" class="prestation-main-row" data-freq="quotidien" tabindex="0"
                                 aria-expanded="false" aria-controls="detail-entretien-sanitaire">
-                                <td data-label="Sélection" class="col-select">
+                                <td class="col-select">
                                     <input type="checkbox" class="prestation-checkbox"
-                                        data-service="Entretien sanitaire (à partir de 32 €/h)"
+                                        data-service="Entretien sanitaire (à partir de 34 €/h)"
                                         aria-label="Sélectionner Entretien sanitaire">
                                 </td>
-                                <td data-label="Prestation">
-                                    <strong class="prestation-name">Entretien sanitaire <span class="prestation-chevron"
-                                            aria-hidden="true">&#9662;</span></strong>
+                                <td>
+                                    <span class="prestation-name">Entretien sanitaire <span class="prestation-chevron"
+                                            aria-hidden="true">&#9662;</span></span>
                                     <span class="prestation-sub">Sanitaires communs et privatifs</span>
+                                    <span class="prestation-mobile-meta">Quotidien · 1h - 2h</span>
                                 </td>
-                                <td data-label="Fréquence">Quotidien</td>
-                                <td data-label="Durée">1h - 2h</td>
-                                <td data-label="Tarif indicatif" class="prestation-price col-right">à partir de 32 €/h
-                                </td>
+                                <td class="col-desktop">Quotidien</td>
+                                <td class="col-desktop">1h - 2h</td>
+                                <td class="prestation-price col-right">à partir de 34 €/h</td>
                             </tr>
                             <tr id="detail-entretien-sanitaire" class="prestation-detail-row" data-freq="quotidien"
                                 hidden>
@@ -278,20 +284,20 @@
 
                             <tr id="salles-de-bain" class="prestation-main-row" data-freq="quotidien" tabindex="0"
                                 aria-expanded="false" aria-controls="detail-salles-de-bain">
-                                <td data-label="Sélection" class="col-select">
+                                <td class="col-select">
                                     <input type="checkbox" class="prestation-checkbox"
-                                        data-service="Salles de bain (à partir de 26 €)"
+                                        data-service="Salles de bain (à partir de 36 €)"
                                         aria-label="Sélectionner Salles de bain">
                                 </td>
-                                <td data-label="Prestation">
-                                    <strong class="prestation-name">Salles de bain <span class="prestation-chevron"
-                                            aria-hidden="true">&#9662;</span></strong>
+                                <td>
+                                    <span class="prestation-name">Salles de bain <span class="prestation-chevron"
+                                            aria-hidden="true">&#9662;</span></span>
                                     <span class="prestation-sub">Marbre, robinetterie, paroi de douche</span>
+                                    <span class="prestation-mobile-meta">Quotidien · 30 min / SDB</span>
                                 </td>
-                                <td data-label="Fréquence">Quotidien</td>
-                                <td data-label="Durée">20 min / SDB</td>
-                                <td data-label="Tarif indicatif" class="prestation-price col-right">à partir de 26 €
-                                </td>
+                                <td class="col-desktop">Quotidien</td>
+                                <td class="col-desktop">30 min / SDB</td>
+                                <td class="prestation-price col-right">à partir de 36 €</td>
                             </tr>
                             <tr id="detail-salles-de-bain" class="prestation-detail-row" data-freq="quotidien" hidden>
                                 <td colspan="5">
@@ -312,20 +318,20 @@
 
                             <tr id="rangements" class="prestation-main-row" data-freq="periodique" tabindex="0"
                                 aria-expanded="false" aria-controls="detail-rangements">
-                                <td data-label="Sélection" class="col-select">
+                                <td class="col-select">
                                     <input type="checkbox" class="prestation-checkbox"
                                         data-service="Rangements (à partir de 30 €/h)"
                                         aria-label="Sélectionner Rangements">
                                 </td>
-                                <td data-label="Prestation">
-                                    <strong class="prestation-name">Rangements <span class="prestation-chevron"
-                                            aria-hidden="true">&#9662;</span></strong>
+                                <td>
+                                    <span class="prestation-name">Rangements <span class="prestation-chevron"
+                                            aria-hidden="true">&#9662;</span></span>
                                     <span class="prestation-sub">Dressings, placards, linge</span>
+                                    <span class="prestation-mobile-meta">Hebdomadaire · 1h - 2h</span>
                                 </td>
-                                <td data-label="Fréquence">Hebdomadaire</td>
-                                <td data-label="Durée">1h - 2h</td>
-                                <td data-label="Tarif indicatif" class="prestation-price col-right">à partir de 30 €/h
-                                </td>
+                                <td class="col-desktop">Hebdomadaire</td>
+                                <td class="col-desktop">1h - 2h</td>
+                                <td class="prestation-price col-right">à partir de 30 €/h</td>
                             </tr>
                             <tr id="detail-rangements" class="prestation-detail-row" data-freq="periodique" hidden>
                                 <td colspan="5">
@@ -347,76 +353,72 @@
                     </table>
                 </div>
 
-                <div class="selection-devis-bar" id="selectionDevisBar">
+                <div class="selection-devis-bar reveal reveal-d2" id="selectionDevisBar">
                     <div class="selection-devis-info">
                         <strong id="selectionCountText">0 prestation sélectionnée</strong>
                         <span id="selectionPreviewList">Cochez une ou plusieurs lignes ci-dessus pour demander un devis
                             groupé.</span>
                     </div>
-                    <button type="button" class="btn-primary btn-selection-devis" id="btnDevisSelection" disabled>
-                        DEMANDER LE DEVIS &rarr;
+                    <button type="button" class="btn-selection-devis" id="btnDevisSelection" disabled>
+                        Demander le devis &rarr;
                     </button>
                 </div>
             </div>
         </section>
 
-        <section class="forfaits-section" aria-labelledby="forfaits-title">
+        <section class="forfaits-section" id="forfaits" aria-labelledby="forfaits-title">
             <div class="container-narrow">
-                <span class="section-tag center">FORFAITS &amp; ABONNEMENTS ANNUELS</span>
-                <h2 id="forfaits-title" class="section-title center">Choisissez votre <span>niveau d’exigence</span>.
-                </h2>
-                <p class="section-desc center">Trois niveaux d’engagement, sans frais de dossier.</p>
+                <div class="forfaits-header reveal">
+                    <p class="section-tag center"><span class="trait"></span>Forfaits &amp; abonnements annuels</p>
+                    <h2 id="forfaits-title" class="section-title center">Choisissez votre <span>niveau d’exigence</span>.
+                    </h2>
+                    <p class="section-desc center">Trois niveaux d’engagement, sans frais de dossier.</p>
+                </div>
 
                 <div class="forfaits-grid">
-                    <article class="forfait-card">
-                        <div class="forfait-top">
-                            <span class="forfait-tag">ENTRETIEN QUOTIDIEN</span>
-                            <h3>Essentiel</h3>
-                            <p class="forfait-amount">1 890 € <span>/ mois</span></p>
-                        </div>
+                    <article class="forfait-card reveal">
+                        <span class="forfait-tag">Entretien quotidien</span>
+                        <h3>Essentiel</h3>
+                        <p class="forfait-amount">1 890 € <span>/ mois</span></p>
                         <ul class="forfait-features">
-                            <li>Nettoyage quotidien des chambres</li>
-                            <li>Parties communes et couloirs</li>
-                            <li>Entretien des sanitaires</li>
-                            <li>Équipe dédiée 5j/7</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Nettoyage quotidien des chambres</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Parties communes et couloirs</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Entretien des sanitaires</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Équipe dédiée 6j/7</li>
                         </ul>
-                        <a href="contact.html?besoin=Forfait%20Essentiel" class="btn-forfait"
-                            data-formule="Forfait Essentiel">DEMANDER UN DEVIS &rarr;</a>
+                        <a href="contact.html?forfait=Essentiel&amp;besoin=Abonnement" class="btn-forfait"
+                            data-formule="Forfait Essentiel">Demander un devis &rarr;</a>
                     </article>
 
-                    <article class="forfait-card featured">
+                    <article class="forfait-card featured reveal">
                         <span class="forfait-pill">Le plus choisi</span>
-                        <div class="forfait-top">
-                            <span class="forfait-tag">LE PLUS CHOISI</span>
-                            <h3>Signature</h3>
-                            <p class="forfait-amount">3 450 € <span>/ mois</span></p>
-                        </div>
+                        <span class="forfait-tag">Excellence hôtelière</span>
+                        <h3>Signature</h3>
+                        <p class="forfait-amount">3 450 € <span>/ mois</span></p>
                         <ul class="forfait-features">
-                            <li>Tout le forfait Essentiel</li>
-                            <li>Remise à blanc après chaque départ</li>
-                            <li>Traitement des textiles délicats</li>
-                            <li>Rangements et dressings</li>
-                            <li>Interlocuteur unique dédié</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Tout le forfait Essentiel</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Remise à blanc après chaque départ</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Traitement des textiles délicats</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Rangements et dressings</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Interlocuteur unique dédié</li>
                         </ul>
-                        <a href="contact.html?besoin=Forfait%20Signature" class="btn-forfait btn-forfait-light"
-                            data-formule="Forfait Signature">DEMANDER UN DEVIS &rarr;</a>
+                        <a href="contact.html?forfait=Signature&amp;besoin=Abonnement" class="btn-forfait btn-forfait-light"
+                            data-formule="Forfait Signature">Demander un devis &rarr;</a>
                     </article>
 
-                    <article class="forfait-card">
-                        <div class="forfait-top">
-                            <span class="forfait-tag">PALACES &amp; BOUTIQUES</span>
-                            <h3>Prestige</h3>
-                            <p class="forfait-amount">Sur mesure</p>
-                        </div>
+                    <article class="forfait-card reveal">
+                        <span class="forfait-tag">Exigence 5 étoiles</span>
+                        <h3>Prestige</h3>
+                        <p class="forfait-amount">Sur mesure</p>
                         <ul class="forfait-features">
-                            <li>Tout le forfait Signature</li>
-                            <li>Vitres et surfaces vitrées</li>
-                            <li>Astreinte urgence 24h/24</li>
-                            <li>Contrôle qualité mensuel</li>
-                            <li>Reporting et plan de progression</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Tout le forfait Signature</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Vitres et surfaces vitrées</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Astreinte urgence 24h/24</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Contrôle qualité mensuel</li>
+                            <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Reporting et plan de progression</li>
                         </ul>
-                        <a href="contact.html?besoin=Forfait%20Prestige" class="btn-forfait"
-                            data-formule="Forfait Prestige">DEMANDER UN DEVIS &rarr;</a>
+                        <a href="contact.html?forfait=Prestige&amp;besoin=Abonnement" class="btn-forfait"
+                            data-formule="Forfait Prestige">Demander un devis &rarr;</a>
                     </article>
                 </div>
             </div>
@@ -424,8 +426,8 @@
 
         <section class="equipes-section" aria-labelledby="equipes-title">
             <div class="equipes-container">
-                <div class="equipes-text">
-                    <span class="section-tag equipes-tag">NOS ÉQUIPES</span>
+                <div class="equipes-text reveal">
+                    <p class="section-tag"><span class="trait"></span>Nos équipes</p>
                     <h2 id="equipes-title" class="section-title">Formées <span>en interne</span>,<br>choisies avec soin.</h2>
                     <p>
                         Chaque gouvernante est formée aux protocoles de remise à blanc, au traitement des textiles délicats et au respect des matières nobles.
@@ -470,7 +472,7 @@
                     </ul>
                 </div>
 
-                <div class="equipes-media">
+                <div class="equipes-media reveal reveal-d1">
                     <img src="images/linge-soyeux.png" alt="Linge de lit plié avec soin" class="equipes-img">
                 </div>
             </div>
@@ -478,13 +480,14 @@
     </main>
 
     <footer class="site-footer">
-        <p class="footer-quote">L’excellence, <span>dans les moindres détails.</span></p>
+        <p class="footer-quote">et votre Espace <span>devient Beauté</span></p>
         <div class="footer-divider-top"></div>
         <div class="footer-container">
             <div class="footer-col footer-brand-col">
-                <a href="index.html" class="footer-logo-link" aria-label="Jade Clean – accueil"><img
-                        src="images/JADECLEAN_logo_transparent.svg" alt="" class="footer-logo-img"></a>
-                <p class="footer-brand-desc">Prestations de ménage et d’entretien pour hôtels.</p>
+                <a href="index.html" class="footer-logo-link" aria-label="Jade Clean – accueil">
+                    <img src="images/JADECLEAN_logo_transparent.svg" alt="Jade Clean" class="footer-logo-img">
+                </a>
+                <p class="footer-brand-desc">Prestation de ménage et d’entretien pour hôtels.</p>
             </div>
             <div class="footer-col">
                 <span class="footer-heading">Navigation</span>
@@ -494,24 +497,35 @@
                     <li><a href="prestations.html">Prestations</a></li>
                     <li><a href="contact.html">Contact</a></li>
                     <li><a href="avis.html">Avis</a></li>
-                    <li><a href="cgv.html">Conditions Générales de Vente</a></li>
+                    <li><a href="cgv.html">Conditions Générales de Ventes</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <span class="footer-heading">Contact</span>
                 <div class="footer-contact-items">
-                    <a href="tel:+33689967821" class="footer-contact-link">+33 6 89 96 78 21</a>
-                    <a href="mailto:info@jadeclean.net" class="footer-contact-link">info@jadeclean.net</a>
+                    <a href="tel:+33689967821" class="footer-contact-link">
+                        <svg class="footer-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>+33 6 89 96 78 21</span>
+                    </a>
+                    <a href="mailto:info@jadeclean.net" class="footer-contact-link">
+                        <svg class="footer-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                        <span>info@jadeclean.net</span>
+                    </a>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 JADE CLEAN</span>
-            <span class="footer-right-tag">Ménage professionnel · Hôtellerie de prestige</span>
+            <span>© 2026 Jade Clean</span>
+            <span class="footer-right-tag">Prestations hôtelières haut de gamme</span>
         </div>
     </footer>
 
-    <button type="button" class="mobile-theme-fab" id="theme-fab" aria-label="Passer en mode clair">
+    <button type="button" class="mobile-theme-fab" id="theme-fab" aria-label="Changer de thème">
         <span class="mini-toggle-track">
             <span class="mini-icon-moon" aria-hidden="true">
                 <img src="images/icons-lune.png" alt="" class="theme-icon-img">
@@ -523,5 +537,4 @@
         </span>
     </button>
 </body>
-
 </html>
