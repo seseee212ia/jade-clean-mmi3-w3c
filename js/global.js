@@ -164,12 +164,12 @@ function initReveal() {
   // Ajout automatique de .reveal sur les éléments de la page Présentation
   if (document.body.classList.contains('page-presentation')) {
     const revealTargets = document.querySelectorAll(
-      '.intro-left, .intro-right, .feature-container, .clients-section .section-header, .client-item, .values-section .section-header, .value-card'
+      '.intro-left, .intro-right, .feature-container, .clients-section .section-header, .client-item, [data-pour-qui-item], .values-section .section-header, .value-card'
     );
 
     revealTargets.forEach((el, idx) => {
       el.classList.add('reveal');
-      if (el.classList.contains('value-card') || el.classList.contains('client-item')) {
+      if (el.classList.contains('value-card') || el.classList.contains('client-item') || el.hasAttribute('data-pour-qui-item')) {
         const delay = idx % 3;
         if (delay === 1) el.classList.add('reveal-d1');
         if (delay === 2) el.classList.add('reveal-d2');
@@ -431,7 +431,7 @@ function monterMenuProfilNavbar(role, pageCourante, estSurEspacePrive) {
   const nomUtilisateur = lireDonneeSession('jadeUserName') || 'rvmioraniaina';
   const sousTitreRole = role === 'interne' ? 'Jade Clean · Administration' : 'Hôtel Le Prestige · Directeur';
 
-  // 1. Ajouter le lien "Espace client" (ou "Espace interne") dans les liens centraux de la navbar
+  // Ajouter le lien "Espace client" (ou "Espace interne") dans les liens centraux de la navbar
   if (navCenterLinks && !navCenterLinks.querySelector('.nav-item-espace')) {
     const liEspace = document.createElement('li');
     liEspace.className = 'nav-item nav-item-espace';
@@ -440,7 +440,7 @@ function monterMenuProfilNavbar(role, pageCourante, estSurEspacePrive) {
     navCenterLinks.appendChild(liEspace);
   }
 
-  // 2. Remplacer le bouton "Se connecter" / "Déconnexion" par le bouton avatar circulaire + popup dropdown
+  // Remplacer le bouton "Se connecter" / "Déconnexion" par le bouton avatar circulaire + popup dropdown
   const anciensBoutonsAuth = navActions.querySelectorAll('#navAuthBtn, .btn-logout, #navQuickLogout');
   anciensBoutonsAuth.forEach(el => el.remove());
 
@@ -517,7 +517,7 @@ function monterMenuProfilNavbar(role, pageCourante, estSurEspacePrive) {
     });
   }
 
-  // 3. Synchroniser également le menu mobile
+  // Synchroniser également le menu mobile
   if (menuMobileList) {
     if (!menuMobileList.querySelector('.mobile-espace-link') && !estSurEspacePrive) {
       const liEspace = document.createElement('li');
@@ -658,23 +658,28 @@ function initMobileThemeFab() {
 function initPresentationPage() {
   if (!document.body.classList.contains('page-presentation')) return;
 
-  // Animation des cartes adresses ("Pour qui") au clic / toucher sur mobile et tablette
-  const clientItems = document.querySelectorAll('.clients-list .client-item');
-  clientItems.forEach((item) => {
-    const toggleItem = () => {
-      item.classList.toggle('mobile-open');
-      clientItems.forEach((otherItem) => {
-        if (otherItem !== item) {
-          otherItem.classList.remove('mobile-open');
-        }
-      });
-    };
+  // Section « Pour qui » : suppression de toute sélection par défaut & animation uniquement au survol / focus clavier
+  const pourQuiItems = document.querySelectorAll('[data-pour-qui-item], .clients-list .client-item');
+  pourQuiItems.forEach((item) => {
+    if (item.dataset.pourQuiInit === 'true') return;
+    item.dataset.pourQuiInit = 'true';
 
-    item.addEventListener('click', toggleItem);
+    // Retire toute sélection active par défaut
+    item.classList.remove('mobile-open', 'active');
+
+    // Évite qu'un clic/tap ne verrouille une sélection persistante ou :focus-visible
+    item.addEventListener('click', () => {
+      item.classList.remove('mobile-open', 'active');
+      if (document.activeElement === item) {
+        item.blur();
+      }
+    });
+
+    // Accessibilité clavier (Entrée / Espace)
     item.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleItem();
+        item.focus();
       }
     });
   });
