@@ -3553,7 +3553,7 @@ dialog .hint {
 }
 
 /* Adaptation Tablette (MIN-WIDTH: 768px) */
-@media (min-width: 768px) {
+@media (min-width: 992px) {
     /* Header commun */
     .site-header { padding: 20px 40px; }
     .header-right-actions { gap: 20px; }
@@ -5892,7 +5892,8 @@ body.page-presentation .site-header .brand-logo {
 body.page-accueil.light-mode .site-header .brand-logo,
 body.page-accueil.light-mode .footer-logo-img,
 body.page-presentation.light-mode .site-header .brand-logo,
-body.page-presentation.light-mode .footer-logo-img {
+body.page-presentation.light-mode .footer-logo-img, 
+body.page-presentation.light-mode .w3c-menu-logo img {
     filter: invert(1) hue-rotate(180deg) contrast(1.1);
 }
 
