@@ -407,6 +407,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         (d) => d.id === e.target.dataset.assignDemande,
                     );
                     if (!demande) return;
+
+                    const previousAgent = getAgent(demande.assignedAgentId);
+                    if (previousAgent && previousAgent.assignedTo === demande.hotel) {
+                        previousAgent.assignedTo = '';
+                        previousAgent.available = true;
+                    }
+
                     demande.assignedAgentId = e.target.value;
                     const agent = getAgent(e.target.value);
                     if (agent) {
@@ -416,6 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         );
                     }
                     saveState();
+                    populateSelects();
                     renderAll();
                 });
             });
@@ -728,7 +736,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     (i) => i.id === e.target.dataset.intStatus,
                 );
                 if (!item) return;
+                const wasUnconfirmed = item.status === 'a-confirmer';
                 item.status = e.target.value;
+                if (wasUnconfirmed && item.status === 'confirmee') {
+                    syncToClientPortal(item.clientId, 'prestation', item);
+                }
                 addActivity(`Intervention ${item.service} (${item.status})`);
                 saveState();
                 renderAll();
@@ -1092,12 +1104,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const agentSel = document.getElementById('intAgentSelect');
         if (agentSel) {
-            agentSel.innerHTML = state.agents
-                .map(
-                    (ag) =>
-                        `<option value="${escapeHtml(ag.id)}">${escapeHtml(ag.name)} — ${ag.available ? 'Disponible' : 'Affecté'}</option>`,
-                )
-                .join('');
+            const availableAgents = state.agents.filter((ag) => ag.available);
+            agentSel.innerHTML = availableAgents.length
+                ? availableAgents
+                      .map(
+                          (ag) =>
+                              `<option value="${escapeHtml(ag.id)}">${escapeHtml(ag.name)}</option>`,
+                      )
+                      .join('')
+                : '<option value="">Aucun agent disponible</option>';
         }
     };
 
