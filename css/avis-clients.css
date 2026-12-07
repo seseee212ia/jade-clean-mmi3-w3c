@@ -413,40 +413,68 @@ form select {
   }
 }
 
-.navbar,
-.site-header {
-    transition: transform 0.35s ease-in-out, background-color 0.3s ease;
+/* --- Indicateur de défilement & adaptation mobile de la bannière --- */
+.banniere-avis .scroll-indicator {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 54px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 239, 230, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jade-cream);
+  text-decoration: none;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
-.navbar.nav-hidden,
-.site-header.nav-hidden {
-    transform: translateY(-100%);
+:root[data-theme="light"] .banniere-avis .scroll-indicator {
+  border-color: rgba(28, 18, 25, 0.35);
+}
+
+.banniere-avis .scroll-indicator:hover {
+  border-color: var(--jade-rose);
+  color: var(--jade-rose);
+  transform: translateX(-50%) translateY(2px);
+}
+
+.banniere-avis .scroll-indicator i {
+  animation: avisScrollBounce 1.8s infinite ease-in-out;
+}
+
+@keyframes avisScrollBounce {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(4px); }
 }
 
 @media (max-width: 767.98px) {
-    .hero-avis,
-    .hero_header {
-        min-height: 520px;
-        padding: 8rem 1.5rem 1.75rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-    }
+  .banniere-avis {
+    min-height: 520px;
+    padding: 8rem 0 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
 
-    .hero-avis .scroll-indicator,
-    .hero_header .scroll-indicator {
-        position: relative;
-        left: auto;
-        bottom: auto;
-        transform: none;
-        margin: 2rem auto 0;
-        display: flex;
-        justify-content: center;
-    }
+  .banniere-avis .contenu {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
 
-    footer .footer-bottom {
-        font-size: 0.6rem;
-        letter-spacing: 0.24em;
-        text-align: center;
-    }
+  .banniere-avis .scroll-indicator {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    margin: 2rem auto 0;
+  }
+
+  .banniere-avis .scroll-indicator:hover {
+    transform: translateY(2px);
+  }
 }
