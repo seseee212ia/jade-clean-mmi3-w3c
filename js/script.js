@@ -43,10 +43,11 @@
     }
     syncTheme();
 
-    /* ---------- Menu burger ---------- */
+  /* ---------- Menu burger ---------- */
     var btn = document.getElementById('menu-btn');
     var nav = document.getElementById('main-nav');
     function setMenu(open) {
+        if (!btn || !nav) return;
         btn.classList.toggle('active', open);
         nav.classList.toggle('active', open);
         btn.setAttribute('aria-expanded', String(open));
@@ -58,7 +59,7 @@
         btn.addEventListener('click', function () { setMenu(!nav.classList.contains('active')); });
         nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-        window.addEventListener('resize', function () { if (window.innerWidth >= 768) setMenu(false); });
+        window.addEventListener('resize', function () { if (window.innerWidth >= 992) setMenu(false); });
     }
 
     /* ---------- Validation de formulaire (messages en français) ---------- */
@@ -92,7 +93,7 @@
         el.focus();
     }
 
-/* ---------- En-tête du menu mobile (aligné sur Bootstrap) ---------- */
+    /* ---------- En-tête du menu mobile (aligné sur Bootstrap) ---------- */
     if (nav && !nav.querySelector('.w3c-mobile-menu-header')) {
         var headerLogo = document.querySelector('.site-header .brand-logo');
         var headerLogin = document.querySelector('.site-header .btn-login');
@@ -116,6 +117,7 @@
         if (headerLogin) {
             var mobileLogin = headerLogin.cloneNode(true);
             mobileLogin.className = 'w3c-mobile-menu-login';
+            mobileLogin.textContent = 'Se connecter';
             actionsWrap.appendChild(mobileLogin);
         }
 
@@ -123,7 +125,7 @@
         closeBtn.type = 'button';
         closeBtn.className = 'w3c-mobile-menu-close';
         closeBtn.setAttribute('aria-label', 'Fermer le menu');
-        closeBtn.textContent = '×';
+        closeBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
         closeBtn.addEventListener('click', function () { setMenu(false); });
         actionsWrap.appendChild(closeBtn);
 
@@ -137,7 +139,7 @@
         nav.insertBefore(navLabel, nav.firstChild);
         nav.insertBefore(topBar, nav.firstChild);
     }
-
+   
     /* ---------- Navbar au scroll + Barre de lecture ---------- */
     var siteHeader = document.querySelector('.site-header');
     var barreLecture = document.getElementById('barre-lecture');
@@ -378,6 +380,12 @@ const JCAuth = (() => {
       <button type="button" id="logout-btn" class="danger">Se déconnecter</button>
     </div>`;
   login.replaceWith(wrap);
+
+const mobileLoginLink = document.querySelector('.w3c-mobile-menu-login');
+  if (mobileLoginLink) {
+    mobileLoginLink.href = 'espace_client.html';
+    mobileLoginLink.textContent = 'Mon espace';
+  }
 
   /* Lien « Espace client » dans la navigation principale */
   const nav = document.querySelector('.main-nav');
