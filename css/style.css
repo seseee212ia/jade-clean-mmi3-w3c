@@ -11531,3 +11531,647 @@ body.page-contact.light-mode .footer-bottom {
         padding-bottom: 4.75rem !important;
     }
 }
+
+/* ==========================================================================
+   PAGE AVIS W3C & HARMONISATION MOBILE — ALIGNEMENT COMPLET SUR BOOTSTRAP
+   ========================================================================== */
+
+html,
+body.page-avis {
+    overflow-x: clip !important;
+}
+
+body.page-avis {
+    --jade-ink: #1c1219;
+    --jade-surface: #261b24;
+    --jade-plum: #3d2b39;
+    --jade-wine: #6b2433;
+    --jade-action: #7d2b3c;
+    --jade-deep: #8a1c2c;
+    --jade-rose: #c8717e;
+    --jade-cream: #f5efe6;
+    --jade-grey: #b1a9b1;
+    --jade-line: hsla(312, 20%, 24%, 0.6);
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    background-color: var(--jade-ink);
+    color: var(--jade-cream);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+body.page-avis.light-mode {
+    --jade-ink: #f7f4f0;
+    --jade-surface: #ffffff;
+    --jade-plum: #dcd3cd;
+    --jade-wine: #6b2433;
+    --jade-action: #7d2b3c;
+    --jade-deep: #8a1c2c;
+    --jade-rose: #9e3346;
+    --jade-cream: #1c1219;
+    --jade-grey: #5a4f57;
+    --jade-line: rgba(107, 36, 51, 0.16);
+
+    background-color: var(--jade-ink);
+    color: var(--jade-cream);
+}
+
+/* ---------- Animations d'apparition au défilement (.reveal) ---------- */
+.js .page-avis .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .page-avis .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.js .page-avis .reveal-d1 {
+    transition-delay: 0.15s;
+}
+
+.js .page-avis .reveal-d2 {
+    transition-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js .page-avis .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ---------- Header fixe & animation au scroll ---------- */
+body.page-avis .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: 80px;
+    padding: 0 1.5rem;
+    background-color: #1c1219;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 1030 !important;
+    transform: translateY(0);
+    transition: transform 0.35s ease-in-out, background-color 0.3s ease !important;
+    box-shadow: none !important;
+}
+
+body.page-avis .site-header.nav-hidden {
+    transform: translateY(-100%) !important;
+}
+
+body.page-avis .site-header:has(.main-nav.active) {
+    transform: translateY(0) !important;
+}
+
+body.page-avis.light-mode .site-header {
+    background-color: #f7f4f0;
+    border-bottom: 1px solid rgba(28, 18, 25, 0.08);
+}
+
+body.page-avis .site-header .brand-logo {
+    height: 64px;
+    max-height: none;
+    width: auto;
+    object-fit: contain;
+}
+
+body.page-avis.light-mode .site-header .brand-logo,
+body.page-avis.light-mode .footer-logo-img,
+body.page-avis.light-mode .w3c-menu-logo img {
+    filter: invert(1) hue-rotate(180deg) contrast(1.1);
+}
+
+@media (min-width: 992px) {
+    body.page-avis .site-header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+
+    body.page-avis .logo-container {
+        justify-self: start;
+    }
+
+    body.page-avis .main-nav {
+        justify-self: center;
+        gap: 1.5rem;
+    }
+
+    body.page-avis .header-right-actions {
+        justify-self: end;
+        gap: 1rem;
+    }
+}
+
+body.page-avis .main-nav a {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(245, 239, 230, 0.62);
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+body.page-avis .main-nav a:hover,
+body.page-avis .main-nav a.active {
+    color: var(--jade-cream);
+}
+
+body.page-avis .main-nav a::after {
+    height: 1px;
+    bottom: -4px;
+    background-color: var(--jade-rose);
+}
+
+body.page-avis.light-mode .main-nav a {
+    color: rgba(28, 18, 25, 0.72);
+}
+
+body.page-avis.light-mode .main-nav a:hover,
+body.page-avis.light-mode .main-nav a.active {
+    color: #1c1219;
+}
+
+body.page-avis .site-header .btn-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 1.1rem;
+    border-radius: 15px;
+    background-color: var(--jade-wine);
+    color: #f5efe6;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease;
+}
+
+body.page-avis .site-header .btn-login:hover {
+    background-color: var(--jade-action);
+    color: #f5efe6;
+}
+
+/* Switch thème header (desktop/tablette) */
+body.page-avis .theme-switch {
+    width: auto;
+    height: auto;
+}
+
+body.page-avis .switch-track {
+    position: static;
+    inset: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+body.page-avis.light-mode .switch-track {
+    background: rgba(28, 18, 25, 0.06);
+    border-color: rgba(28, 18, 25, 0.16);
+}
+
+body.page-avis .switch-thumb,
+body.page-avis .mini-toggle-thumb {
+    display: none;
+}
+
+body.page-avis .icon-moon,
+body.page-avis .icon-sun,
+body.page-avis .mini-icon-moon,
+body.page-avis .mini-icon-sun {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+body.page-avis .theme-icon-img {
+    width: 15px;
+    height: 15px;
+    transform: none;
+    opacity: 1;
+}
+
+body.page-avis:not(.light-mode) .icon-moon,
+body.page-avis:not(.light-mode) .mini-icon-moon {
+    background: var(--jade-cream);
+}
+
+body.page-avis:not(.light-mode) .icon-moon .theme-icon-img,
+body.page-avis:not(.light-mode) .mini-icon-moon .theme-icon-img {
+    filter: brightness(0) saturate(100%) invert(8%) sepia(18%) saturate(1350%) hue-rotate(275deg) brightness(95%) contrast(96%);
+    transform: none;
+}
+
+body.page-avis:not(.light-mode) .icon-sun .theme-icon-img,
+body.page-avis:not(.light-mode) .mini-icon-sun .theme-icon-img {
+    filter: brightness(0) invert(0.75);
+    opacity: 1;
+}
+
+body.page-avis.light-mode .icon-sun,
+body.page-avis.light-mode .mini-icon-sun {
+    background: var(--jade-wine);
+}
+
+body.page-avis.light-mode .icon-sun .theme-icon-img,
+body.page-avis.light-mode .mini-icon-sun .theme-icon-img {
+    filter: brightness(0) invert(1);
+    transform: none;
+}
+
+body.page-avis.light-mode .icon-moon .theme-icon-img,
+body.page-avis.light-mode .mini-icon-moon .theme-icon-img {
+    filter: brightness(0) saturate(100%) invert(32%) sepia(10%) saturate(600%) hue-rotate(275deg) brightness(92%) contrast(90%);
+    transform: none;
+    opacity: 1;
+}
+
+/* ---------- Hero Header & Flèche de scroll (sans chevauchement) ---------- */
+body.page-avis .hero_header {
+    position: relative;
+    width: 100%;
+    height: 68vh;
+    min-height: 540px;
+    max-height: 780px;
+    overflow: hidden;
+    background-color: var(--jade-ink);
+}
+
+body.page-avis .hero_header::after {
+    background: linear-gradient(
+        to top,
+        var(--jade-ink) 0%,
+        hsla(310, 22%, 9%, 0.72) 52%,
+        hsla(310, 22%, 9%, 0.25) 100%
+    );
+}
+
+body.page-avis.light-mode .hero_header::after {
+    background: linear-gradient(
+        to top,
+        rgba(247, 244, 240, 1) 0%,
+        rgba(247, 244, 240, 0.78) 42%,
+        rgba(247, 244, 240, 0.18) 100%
+    );
+}
+
+body.page-avis .subtitle_wrapper {
+    gap: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    color: var(--jade-rose);
+    margin-bottom: 1.15rem;
+}
+
+body.page-avis .subtitle_wrapper .line {
+    width: 32px;
+    background-color: hsla(350, 40%, 60%, 0.6);
+}
+
+body.page-avis .main_title {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    color: var(--jade-cream);
+    margin-bottom: 1.25rem;
+}
+
+body.page-avis .main_title .highlight {
+    color: var(--jade-rose);
+    font-style: italic;
+}
+
+body.page-avis .description {
+    font-family: var(--font-body);
+    color: var(--jade-grey);
+}
+
+body.page-avis .scroll-indicator {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body.page-avis .scroll-pill {
+    width: 34px;
+    height: 54px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1.5px solid rgba(245, 239, 230, 0.45);
+    background: transparent;
+    backdrop-filter: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--jade-cream);
+    transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+body.page-avis.light-mode .scroll-pill {
+    border-color: rgba(28, 18, 25, 0.35);
+    background: transparent;
+}
+
+body.page-avis .scroll-indicator:hover .scroll-pill {
+    border-color: var(--jade-rose);
+    color: var(--jade-rose);
+    transform: translateY(2px);
+}
+
+body.page-avis .scroll-arrow {
+    font-size: 1rem;
+    color: inherit;
+    animation: jadeScrollBounce 1.8s infinite ease-in-out;
+}
+
+/* ---------- Typographie & Surfaces de la section Avis ---------- */
+body.page-avis .section-title,
+body.page-avis .avis-summary-box .score,
+body.page-avis .avis-grid-2 .avis-card blockquote {
+    font-family: var(--font-heading);
+}
+
+body.page-avis .section-title {
+    font-weight: 500;
+    color: var(--jade-cream);
+}
+
+body.page-avis .section-title span,
+body.page-avis .section-tag,
+body.page-avis .avis-eyebrow {
+    color: var(--jade-rose);
+}
+
+body.page-avis .avis-line {
+    background: hsla(350, 40%, 60%, 0.6);
+}
+
+body.page-avis .avis-summary-box,
+body.page-avis .avis-grid-2 .avis-card {
+    background-color: var(--jade-surface);
+    border-color: var(--jade-line);
+}
+
+body.page-avis .avis-btn-primary,
+body.page-avis .avis-filters .chip[aria-pressed="true"],
+body.page-avis .avis-btn-submit,
+body.page-avis .avis-badge.nouveau {
+    background-color: var(--jade-wine);
+    border-color: var(--jade-wine);
+}
+
+body.page-avis .avis-btn-primary:hover,
+body.page-avis .avis-btn-submit:hover {
+    background-color: var(--jade-action);
+}
+
+body.page-avis .avis-form-band {
+    background-color: rgba(255, 255, 255, 0.025);
+    border-top-color: var(--jade-line);
+}
+
+body.page-avis.light-mode .avis-form-band {
+    background-color: rgba(107, 36, 51, 0.03);
+}
+
+body.page-avis .avis-form-card {
+    background-color: var(--jade-surface);
+    border-color: var(--jade-line);
+}
+
+/* ---------- Pied de page (identique à Bootstrap) ---------- */
+body.page-avis .site-footer {
+    background-color: var(--jade-ink);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 4.5rem max(1.5rem, calc((100vw - 1140px) / 2)) 3rem;
+}
+
+body.page-avis.light-mode .site-footer {
+    background-color: var(--jade-ink);
+    border-top-color: rgba(28, 18, 25, 0.1);
+}
+
+body.page-avis .footer-quote {
+    max-width: 1140px;
+    margin: 0 auto 3.5rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+    line-height: 1.1;
+    color: var(--jade-cream);
+    text-align: left;
+}
+
+body.page-avis .footer-quote span {
+    color: var(--jade-rose);
+}
+
+body.page-avis .footer-divider-top {
+    display: none;
+}
+
+body.page-avis .footer-container {
+    max-width: 1140px;
+}
+
+@media (min-width: 1025px) {
+    body.page-avis .footer-brand-col {
+        padding-left: 0;
+    }
+}
+
+body.page-avis .footer-logo-img {
+    height: 70px;
+    margin-bottom: 1rem;
+}
+
+body.page-avis .footer-brand-desc {
+    color: var(--jade-grey);
+    font-size: 14px;
+    max-width: 400px;
+}
+
+body.page-avis .footer-heading {
+    margin-bottom: 1rem;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    color: var(--jade-rose);
+}
+
+body.page-avis .footer-links {
+    gap: 0.35rem;
+}
+
+body.page-avis .footer-links a,
+body.page-avis .footer-contact-link {
+    font-size: 0.85rem;
+    color: var(--jade-grey);
+}
+
+body.page-avis .footer-icon {
+    color: var(--jade-rose);
+}
+
+body.page-avis .footer-links a:hover,
+body.page-avis .footer-contact-link:hover {
+    color: var(--jade-cream);
+}
+
+body.page-avis .footer-bottom {
+    max-width: 1140px;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    color: rgba(245, 239, 230, 0.4);
+}
+
+body.page-avis.light-mode .footer-bottom {
+    border-top-color: rgba(28, 18, 25, 0.1);
+    color: rgba(28, 18, 25, 0.55);
+}
+
+/* ---------- Adaptations Mobile (< 992px) : Header, Burger Menu & Footer ---------- */
+@media (max-width: 991.98px) {
+    body.page-avis .site-header {
+        min-height: 68px !important;
+        padding: 0 1.25rem !important;
+    }
+
+    body.page-avis .site-header .brand-logo {
+        height: 44px !important;
+        max-height: 44px !important;
+        width: auto !important;
+    }
+
+    body.page-avis .header-right-actions {
+        gap: 0.85rem !important;
+    }
+
+    body.page-avis .site-header .btn-login {
+        height: 34px;
+        padding: 0 0.95rem;
+        border-radius: 15px;
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+    }
+
+    /* En-tête du menu burger plein écran (identique à la capture Bootstrap) */
+    .w3c-mobile-menu-header {
+        min-height: 68px !important;
+        margin-bottom: 1.25rem !important;
+    }
+
+    .site-header .main-nav .w3c-menu-logo img {
+        height: 42px !important;
+        width: auto !important;
+    }
+
+    .site-header .main-nav .w3c-mobile-menu-login {
+        height: 34px !important;
+        padding: 0 1.05rem !important;
+        border-radius: 999px !important;
+        background-color: #6b2433 !important;
+        color: #f5efe6 !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.02em !important;
+        text-transform: none !important;
+    }
+
+    .w3c-mobile-menu-close {
+        width: 36px !important;
+        height: 36px !important;
+        color: #f5efe6 !important;
+    }
+
+    body.light-mode .w3c-mobile-menu-close {
+        color: #1c1219 !important;
+    }
+
+    .site-header .main-nav ul a,
+    .site-header .main-nav > a {
+        font-family: 'Cormorant Garamond', Georgia, serif !important;
+        font-size: 1.65rem !important;
+        font-weight: 400 !important;
+        padding: 1.05rem 0 !important;
+    }
+
+    /* Footer centré sur mobile */
+    body.page-avis .site-footer,
+    body.page-avis .site-footer .footer-quote,
+    body.page-avis .site-footer .footer-brand-desc,
+    body.page-avis .site-footer .footer-heading,
+    body.page-avis .site-footer .footer-bottom {
+        text-align: center !important;
+    }
+}
+
+/* ---------- Mobile (< 768px) : Hero espacé + flèche centrée sous le texte ---------- */
+@media (max-width: 767.98px) {
+    body.page-avis .hero_header {
+        height: auto !important;
+        min-height: 520px !important;
+        max-height: none !important;
+        padding: 128px 24px 26px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+    }
+
+    body.page-avis .hero_header .hero_content {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100% !important;
+    }
+
+    body.page-avis .hero_header .main_title {
+        font-size: 2.85rem !important;
+        line-height: 1.06 !important;
+        margin-bottom: 1.1rem !important;
+    }
+
+    body.page-avis .hero_header .description {
+        max-width: 100% !important;
+        font-size: 0.92rem !important;
+        line-height: 1.6 !important;
+    }
+
+    body.page-avis .hero_header .scroll-indicator {
+        position: relative !important;
+        left: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        margin: 2rem auto 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+}
