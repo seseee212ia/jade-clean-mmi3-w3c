@@ -12353,3 +12353,94 @@ body.page-presentation.light-mode [data-pour-qui-item] [data-pour-qui-desc] {
         color: #1c1219 !important;
     }
 }
+
+/* ==========================================================================
+   CORRECTIF 3 — PAGE PRESTATIONS W3C : ARCHE ÉQUIPES, CHECKBOXES & MOBILE
+   ========================================================================== */
+
+/* Cases à cocher harmonisées (mode sombre & mode clair) */
+body.page-prestations .prestation-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--jade-plum);
+    background-color: var(--jade-ink);
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    vertical-align: middle;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.page-prestations .prestation-checkbox:hover {
+    border-color: var(--jade-rose);
+}
+
+body.page-prestations .prestation-checkbox:checked {
+    background-color: var(--jade-wine);
+    border-color: var(--jade-wine);
+}
+
+body.page-prestations .prestation-checkbox:checked::before {
+    content: '✓';
+    color: #f5efe6;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+@media (max-width: 991.98px) {
+    /* Harmonisation du bouton Se connecter avec les autres pages mobiles */
+    body.page-prestations .site-header .btn-login {
+        height: 36px !important;
+        padding: 0 1.15rem !important;
+        border-radius: 999px !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.04em !important;
+        text-transform: none !important;
+    }
+
+    body.page-prestations .site-footer {
+        padding-bottom: 4.75rem !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* Hero Prestations : flèche de scroll centrée sous le texte */
+    body.page-prestations .hero-prestations {
+        min-height: 500px !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        padding-bottom: 1.75rem !important;
+    }
+
+    body.page-prestations .hero-prestations-inner {
+        padding: 7.5rem 1.25rem 0 !important;
+    }
+
+    body.page-prestations .hero-prestations .scroll-indicator {
+        position: relative !important;
+        left: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        margin: 2rem auto 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    /* Panneau accordéon des prestations sur mobile */
+    body.page-prestations .prestation-detail-panel {
+        padding: 1rem 1.1rem !important;
+    }
+
+    /* Image en arche "Nos équipes" : ratio portrait pour ne pas couper les serviettes */
+    body.page-prestations .equipes-img {
+        max-width: 340px !important;
+        aspect-ratio: 4 / 4.4 !important;
+        border-radius: 999px 999px 1.25rem 1.25rem !important;
+        object-position: center 35% !important;
+    }
+}
