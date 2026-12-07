@@ -262,3 +262,76 @@
   background: transparent;
   color: #f5efe6;
 }
+
+/* ==========================================================================
+   ALIGNEMENT BOOTSTRAP (competences.html) SUR W3C
+   ========================================================================== */
+
+/* Forcer l'affichage des boutons de filtres sous "À la carte, sur mesure" */
+.filtre-prestations,
+.filtres-grille,
+#filtresPrestations,
+.toggle-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 1.75rem !important;
+}
+
+/* Afficher correctement le détail dépliable (ex. Rangements) sur mobile */
+.detail-prestation,
+.ligne-detail,
+.prestation-details,
+tr.detail-row td {
+    display: block !important;
+    width: 100% !important;
+    color: var(--jade-grey, #b1a9b1) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.detail-prestation.d-none,
+.ligne-detail.d-none,
+.prestation-details.d-none {
+    display: none !important;
+}
+
+/* Indicateur de scroll centré dans la bannière (identique à W3C) */
+.banniere-competences .scroll-indicator,
+.banniere-prestations .scroll-indicator {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    margin: 2rem auto 0;
+    width: 34px;
+    height: 54px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(245, 239, 230, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--jade-cream);
+    text-decoration: none;
+}
+
+@media (max-width: 767.98px) {
+    .banniere-competences,
+    .banniere-prestations {
+        min-height: 520px;
+        padding: 8rem 0 1.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .banniere-competences .contenu,
+    .banniere-prestations .contenu {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
