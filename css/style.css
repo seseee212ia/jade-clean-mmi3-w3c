@@ -8138,7 +8138,7 @@ body.page-presentation .value-card:active .value-line {
     /* Image en arche "Nos équipes" : ratio portrait pour ne pas couper les serviettes */
     body.page-prestations .equipes-img {
         max-width: 340px !important;
-        aspect-ratio: 4 / 4.4 !important;
+        aspect-ratio: 10 / 11 !important;
         border-radius: 999px 999px 1.25rem 1.25rem !important;
         object-position: center 35% !important;
     }
@@ -9378,6 +9378,7 @@ body.page-prestations .equipe-role p {
 body.page-prestations .equipes-img {
     display: block;
     width: 100%;
+    height: auto;
     max-width: 480px;
     margin: 0 auto;
     aspect-ratio: 4 / 3;
@@ -11512,7 +11513,7 @@ body.page-contact.light-mode .footer-bottom {
 
     body.page-contact .hero_header .main_title {
         font-family: var(--font-heading) !important;
-        font-size: 2.85rem !important;
+        font-size: clamp(2.1rem, 8.5vw, 2.85rem) !important;
         font-weight: 500 !important;
         line-height: 1.06 !important;
         margin-bottom: 1rem !important;
@@ -12238,7 +12239,7 @@ body.page-avis.light-mode .footer-bottom {
     }
 
     body.page-avis .hero_header .main_title {
-        font-size: 2.85rem !important;
+        font-size: clamp(2.1rem, 8.5vw, 2.85rem) !important;
         line-height: 1.06 !important;
         margin-bottom: 1.1rem !important;
     }
@@ -12439,7 +12440,7 @@ body.page-prestations .prestation-checkbox:checked::before {
     /* Image en arche "Nos équipes" : ratio portrait pour ne pas couper les serviettes */
     body.page-prestations .equipes-img {
         max-width: 340px !important;
-        aspect-ratio: 4 / 4.4 !important;
+        aspect-ratio: 10 / 11 !important;
         border-radius: 999px 999px 1.25rem 1.25rem !important;
         object-position: center 35% !important;
     }
