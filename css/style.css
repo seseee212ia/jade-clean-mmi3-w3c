@@ -11391,33 +11391,143 @@ body.page-contact.light-mode .footer-bottom {
 
 /* ---------- Adaptations Mobile (< 992px) ---------- */
 @media (max-width: 991.98px) {
+    /* Header & bouton identiques à Bootstrap */
     body.page-contact .site-header {
-        min-height: 68px !important;
+        min-height: 74px !important;
         padding: 0 1.25rem !important;
     }
 
     body.page-contact .site-header .brand-logo {
-        height: 44px !important;
-        max-height: 44px !important;
+        height: 48px !important;
+        max-height: 48px !important;
         width: auto !important;
     }
 
-    body.page-contact .header-right-actions {
-        gap: 0.85rem !important;
-    }
-
     body.page-contact .site-header .btn-login {
-        height: 34px;
-        padding: 0 0.9rem;
-        font-size: 0.62rem;
-        letter-spacing: 0.14em;
+        height: 36px;
+        padding: 0 1.15rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: none;
     }
 
-    body.page-contact .site-footer,
-    body.page-contact .site-footer .footer-quote,
-    body.page-contact .site-footer .footer-brand-desc,
-    body.page-contact .site-footer .footer-heading,
-    body.page-contact .site-footer .footer-bottom {
-        text-align: center !important;
+    /* Hero sans coupure brutale ni icône souris superflue */
+    body.page-contact .hero_header {
+        min-height: 54vh;
+        padding-top: 5.5rem;
+        padding-bottom: 2rem;
+    }
+
+    body.page-contact .hero_header::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            rgba(28, 18, 25, 0.35) 0%,
+            rgba(28, 18, 25, 0.78) 72%,
+            var(--jade-ink) 100%
+        );
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    body.page-contact .hero_content {
+        position: relative;
+        z-index: 2;
+        padding: 0 1.25rem;
+    }
+
+    body.page-contact .scroll-indicator {
+        display: none !important;
+    }
+
+    /* Cartes de contact avec flèche diagonale alignée à droite */
+    body.page-contact .contact-band {
+        padding-top: 0.5rem;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    body.page-contact .contact-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.15rem 1.25rem;
+        border-radius: 16px;
+    }
+
+    body.page-contact .contact-card-body {
+        flex: 1;
+        min-width: 0;
+    }
+
+    body.page-contact .contact-card-arrow {
+        margin-left: auto;
+        font-size: 1.15rem;
+        line-height: 1;
+        color: var(--jade-grey);
+        flex-shrink: 0;
+    }
+
+    /* Formulaire : titre, bordure select et alignement 3 colonnes */
+    body.page-contact .devis-card,
+    body.page-contact .contact-form-card {
+        padding: 1.75rem 1.25rem;
+        border-radius: 18px;
+    }
+
+    body.page-contact .devis-card h2,
+    body.page-contact .contact-form-card h2 {
+        font-size: 2rem;
+        line-height: 1.15;
+    }
+
+    /* Suppression de la bordure verte sur le <select> */
+    body.page-contact .contact-main select,
+    body.page-contact .contact-main select:valid,
+    body.page-contact .contact-main select:focus {
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    body.page-contact.light-mode .contact-main select,
+    body.page-contact.light-mode .contact-main select:valid,
+    body.page-contact.light-mode .contact-main select:focus {
+        border-color: rgba(28, 18, 25, 0.18) !important;
+    }
+
+    /* Alignement vertical des 3 inputs Superficie / Chambres / Salariés */
+    body.page-contact .form-row-3,
+    body.page-contact .metrics-grid,
+    body.page-contact .contact-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        align-items: end;
+    }
+
+    body.page-contact .form-row-3 label,
+    body.page-contact .metrics-grid label,
+    body.page-contact .contact-grid-3 label {
+        display: block;
+        margin-bottom: 0.4rem;
+        line-height: 1.2;
+    }
+
+    body.page-contact .form-row-3 input,
+    body.page-contact .metrics-grid input,
+    body.page-contact .contact-grid-3 input {
+        width: 100%;
+        height: 46px;
+        box-sizing: border-box;
+    }
+
+    /* Espace de sécurité en bas du footer pour le switch thème flottant */
+    body.page-contact .site-footer {
+        padding-bottom: 4.75rem !important;
     }
 }
