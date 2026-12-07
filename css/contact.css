@@ -325,3 +325,42 @@ form select {
 :root[data-theme="light"] .banniere-contact .fond::after {
   background: linear-gradient(to top, var(--jade-ink) 0%, rgba(247, 244, 240, 0.78) 55%, rgba(247, 244, 240, 0.32) 100%);
 }
+
+/* CORRECTIONS MOBILE BOOTSTRAP — PAGE CONTACT */
+/* Switch thème flottant toujours visible au-dessus de main et footer */
+.theme-switch-flottant,
+#theme-toggle-mobile,
+.floating-theme-toggle {
+    z-index: 1045 !important;
+}
+
+@media (max-width: 991.98px) {
+    /* Réduction du vide supérieur dans la bannière contact */
+    .banniere-contact .contenu {
+        padding-top: 5.75rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    .banniere-contact .fond {
+        min-height: 56vh;
+        background-size: cover;
+        background-position: center;
+    }
+
+    /* Centrage du footer mobile pour correspondre à la version W3C */
+    footer,
+    footer .footer-quote,
+    footer .footer-brand-col,
+    footer .footer-brand-desc,
+    footer .footer-heading,
+    footer .footer-links,
+    footer .footer-contact-items,
+    footer .footer-bottom {
+        text-align: center !important;
+        align-items: center !important;
+    }
+
+    footer {
+        padding-bottom: 4.75rem !important;
+    }
+}
