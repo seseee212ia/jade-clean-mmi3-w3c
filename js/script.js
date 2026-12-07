@@ -1,16 +1,16 @@
 'use strict';
 /* script.js – JavaScript unique du site Jade Clean
-   1. Commun : menu burger, thème clair/sombre, validation (toutes les pages)
-   2. Comptes et session (JCAuth) : connexion, création de compte, données de l'espace client
-   3. Menu du compte dans l'en-tête (toutes les pages, si connecté)
-   4. Connexion     (actif seulement sur connexion.html)
-   5. Avis          (actif seulement sur avis.html)
-   6. Contact       (actif seulement sur contact.html)
-   7. Espace client (actif seulement sur espace_client.html) */
+1. Commun : menu burger, thème clair/sombre, validation (toutes les pages)
+2. Comptes et session (JCAuth) : connexion, création de compte, données de l'espace client
+3. Menu du compte dans l'en-tête (toutes les pages, si connecté)
+4. Connexion     (actif seulement sur connexion.html)
+5. Avis          (actif seulement sur avis.html)
+6. Contact       (actif seulement sur contact.html)
+7. Espace client (actif seulement sur espace_client.html) */
 
 /* common.js – menu burger, thème clair/sombre, validation de formulaire (toutes les pages) */
 (function () {
-        var body = document.body;
+    var body = document.body;
 
     /* ---------- Thème ---------- */
     try { if (localStorage.getItem('theme') === 'light') body.classList.add('light-mode'); } catch (e) { /* stockage indisponible */ }
@@ -43,7 +43,7 @@
     }
     syncTheme();
 
-  /* ---------- Menu burger ---------- */
+    /* ---------- Menu burger ---------- */
     var btn = document.getElementById('menu-btn');
     var nav = document.getElementById('main-nav');
     function setMenu(open) {
@@ -139,7 +139,7 @@
         nav.insertBefore(navLabel, nav.firstChild);
         nav.insertBefore(topBar, nav.firstChild);
     }
-   
+
     /* ---------- Navbar au scroll + Barre de lecture ---------- */
     var siteHeader = document.querySelector('.site-header');
     var barreLecture = document.getElementById('barre-lecture');
@@ -180,6 +180,29 @@
     } else {
         reveals.forEach(function (el) { el.classList.add('visible'); });
     }
+
+    /* ---------- Page Présentation : aucune carte active par défaut ---------- */
+    if (body && body.classList.contains('page-presentation')) {
+        var resetPourQuiItems = function () {
+            document.querySelectorAll('.client-item, [data-pour-qui-item]').forEach(function (item) {
+                item.classList.remove('mobile-open', 'active');
+                if (!item.dataset.jcBound) {
+                    item.dataset.jcBound = 'true';
+                    item.addEventListener('click', function () {
+                        item.classList.remove('mobile-open', 'active');
+                        if (document.activeElement === item) {
+                            item.blur();
+                        }
+                    });
+                }
+            });
+        };
+        resetPourQuiItems();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', resetPourQuiItems);
+        }
+    }
+
     window.JC = { validate: validate, status: status, clearErrors: clearErrors };
 })();
 
@@ -381,7 +404,7 @@ const JCAuth = (() => {
     </div>`;
   login.replaceWith(wrap);
 
-const mobileLoginLink = document.querySelector('.w3c-mobile-menu-login');
+  const mobileLoginLink = document.querySelector('.w3c-mobile-menu-login');
   if (mobileLoginLink) {
     mobileLoginLink.href = 'espace_client.html';
     mobileLoginLink.textContent = 'Mon espace';
