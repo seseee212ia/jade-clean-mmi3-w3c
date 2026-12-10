@@ -371,12 +371,16 @@ section .container,
   display: grid;
   gap: 1.25rem;
   grid-template-columns: 1fr;
+  grid-auto-rows: 1fr;
 }
 
-.carte-service {
+.carte-service,
+.carte-large,
+.carte-petite {
   position: relative;
   display: block;
-  min-height: 330px;
+  height: 380px;
+  min-height: 380px;
   border-radius: 1.25rem;
   overflow: hidden;
   text-decoration: none;
@@ -468,6 +472,14 @@ section .container,
 @media (min-width: 768px) {
   .grille-services {
     grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .carte-service,
+  .carte-large,
+  .carte-petite {
+    height: auto;
+    min-height: 330px;
   }
 
   .carte-large {
