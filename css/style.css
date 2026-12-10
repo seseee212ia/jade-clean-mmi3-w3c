@@ -12445,3 +12445,119 @@ body.page-prestations .prestation-checkbox:checked::before {
         object-position: center 35% !important;
     }
 }
+
+/* ==========================================================================
+   CORRECTIF FINAL ACCUEIL W3C (LA MAISON, SAVOIR-FAIRE & HERO MOBILE)
+   ========================================================================== */
+
+/* SECTION "LA MAISON" (WEB) : bordure de séparation sur la miniature & alignement */
+@media (min-width: 992px) {
+    body.page-accueil .about-section {
+        max-width: 1140px !important;
+        margin: 0 auto !important;
+        padding: 5.5rem 1.5rem 6.5rem !important;
+        gap: 4rem !important;
+        align-items: center !important;
+    }
+
+    body.page-accueil .about-images {
+        flex: 0 0 460px !important;
+        width: 460px !important;
+        max-width: 460px !important;
+        padding: 0 2.25rem 3.75rem 0 !important;
+        margin: 0 !important;
+    }
+}
+
+body.page-accueil .img-small,
+body.page-accueil .img-small:hover,
+body.page-accueil .about-images .img-small,
+body.page-accueil.light-mode .img-small,
+body.page-accueil.light-mode .img-small:hover,
+body.page-accueil.light-mode .about-images .img-small {
+    position: absolute !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    top: auto !important;
+    width: 43% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 6px solid var(--jade-ink) !important;
+    border-radius: 1.4rem !important;
+    background-color: var(--jade-ink) !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38) !important;
+    overflow: hidden !important;
+    z-index: 4 !important;
+}
+
+body.page-accueil.light-mode .img-small,
+body.page-accueil.light-mode .about-images .img-small {
+    box-shadow: 0 18px 40px rgba(28, 18, 25, 0.14) !important;
+}
+
+body.page-accueil .img-small img,
+body.page-accueil .img-small:hover img,
+body.page-accueil.light-mode .img-small img {
+    border-radius: 1.05rem !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+}
+
+/* SECTION "SAVOIR-FAIRE" : cadre à 430px pour afficher le drap plié en entier */
+body.page-accueil .services-grid-new .service-card-img,
+body.page-accueil .services-grid-new .service-card-img[style*="linge-soyeux.png"] {
+    min-height: 430px !important;
+    height: 430px !important;
+    background-size: cover !important;
+    background-position: center center !important;
+}
+
+body.page-accueil .services-grid-new .service-card-img::before {
+    background-size: cover !important;
+    background-position: center center !important;
+}
+
+@media (max-width: 767.98px) {
+    body.page-accueil .services-grid-new .service-card-img,
+    body.page-accueil .services-grid-new .service-card-img[style*="linge-soyeux.png"] {
+        min-height: 380px !important;
+        height: 380px !important;
+    }
+}
+
+/* VERSION MOBILE W3C : image de fond du Hero visible comme sur Bootstrap */
+@media (max-width: 991.98px) {
+    body.page-accueil .hero-section {
+        background-image: url('../images/Suite_hôtel_luxe.png') !important;
+        background-size: cover !important;
+        background-position: 62% center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    body.page-accueil .hero-section::before {
+        background: linear-gradient(
+            180deg,
+            rgba(28, 18, 25, 0.52) 0%,
+            rgba(28, 18, 25, 0.38) 42%,
+            rgba(28, 18, 25, 0.86) 84%,
+            var(--jade-ink) 100%
+        ) !important;
+    }
+
+    body.page-accueil .hero-section::after {
+        display: none !important;
+    }
+
+    body.page-accueil.light-mode .hero-section::before {
+        background: linear-gradient(
+            180deg,
+            rgba(247, 244, 240, 0.65) 0%,
+            rgba(247, 244, 240, 0.45) 42%,
+            rgba(247, 244, 240, 0.88) 84%,
+            var(--jade-ink) 100%
+        ) !important;
+    }
+}
