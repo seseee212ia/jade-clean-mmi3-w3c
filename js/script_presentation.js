@@ -2,8 +2,8 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Forcer la lecture des états animations
-    document.addEventListener("touchstart", function() {}, {passive: true});
+    // Active le support :active sur iOS / mobile
+    document.addEventListener('touchstart', function() {}, { passive: true });
 
     const header = document.querySelector('.site-header');
     const mobileThemeBtn = document.getElementById('mobileThemeBtn');
@@ -63,7 +63,21 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Gestion du menu burger mobile (ouverture & fermeture sur croix / liens / Échap / redimensionnement)
+    // Défilement fluide au clic sur l'indicateur du Hero
+    const scrollIndicator = document.querySelector('.hero-presentation .scroll-indicator');
+    const introSection = document.getElementById('introSection') || document.querySelector('.intro-section');
+    if (scrollIndicator && introSection) {
+        const scrollToIntro = () => introSection.scrollIntoView({ behavior: 'smooth' });
+        scrollIndicator.addEventListener('click', scrollToIntro);
+        scrollIndicator.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                scrollToIntro();
+            }
+        });
+    }
+
+    // Gestion du menu burger mobile
     const burgerMenu = document.querySelector('.burger-menu');
     const mainNav = document.querySelector('.main-nav');
     const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
@@ -146,7 +160,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     }
 
-    // Header fixe avec animation d'affichage / masquage au scroll (identique à Bootstrap)
+    // Header fixe avec animation d'affichage / masquage au scroll
     let lastScroll = window.scrollY || 0;
     const scrollThreshold = 10;
 
@@ -176,36 +190,37 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    // Animations légères sur les cartes Valeurs (Interactions avancées au clic)
-    const valueCards = document.querySelectorAll('.value-card');
-    valueCards.forEach(card => {
-        card.addEventListener('click', function() {
-            const title = this.querySelector('h3').textContent;
-            console.log(`Valeur consultée : ${title}`);
-        });
-    });
-
-    // Section « Pour qui » : suppression de toute sélection par défaut & animation uniquement au survol / focus clavier
-    const pourQuiItems = document.querySelectorAll('[data-pour-qui-item], .clients-list .client-item');
+    // Section « Pour qui » : animation identique à Bootstrap (survol Web + toucher/tap Mobile + clavier)
+    const pourQuiItems = document.querySelectorAll('.clients-list .client-item, [data-pour-qui-item]');
     pourQuiItems.forEach(item => {
-        // Retire toute sélection active par défaut
-        item.classList.remove('mobile-open', 'active');
+        item.classList.remove('mobile-open', 'active', 'is-active');
 
-        // Évite qu'un clic/tap ne verrouille une sélection persistante ou :focus-visible
-        item.addEventListener('click', function() {
-            this.classList.remove('mobile-open', 'active');
-            if (document.activeElement === this) {
-                this.blur();
+        item.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const wasActive = this.classList.contains('is-active');
+            pourQuiItems.forEach(el => el.classList.remove('is-active', 'mobile-open', 'active'));
+            if (!wasActive) {
+                this.classList.add('is-active');
             }
         });
 
-        // Accessibilité clavier (Entrée / Espace) alignée sur global.js (Bootstrap)
         item.addEventListener('keydown', function(e) {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                this.focus();
+                const wasActive = this.classList.contains('is-active');
+                pourQuiItems.forEach(el => el.classList.remove('is-active', 'mobile-open', 'active'));
+                if (!wasActive) {
+                    this.classList.add('is-active');
+                }
             }
         });
+    });
+
+    // Ferme la sélection mobile « Pour qui » si l'utilisateur touche ailleurs sur la page
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.clients-list')) {
+            pourQuiItems.forEach(el => el.classList.remove('is-active', 'mobile-open', 'active'));
+        }
     });
 
     // Gestion du toggle mode sombre / clair (Desktop + Mobile)
