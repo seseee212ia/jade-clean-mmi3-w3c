@@ -84,7 +84,6 @@
     
     <!-- Feuille de style CSS -->
     <link rel="stylesheet" href="css/style.css">
-    
 </head>
 
 <body class="page-presentation">
@@ -97,7 +96,7 @@
         document.addEventListener('touchstart', function () {}, { passive: true });
     </script>
 
-   <!-- Header / navigation -->
+    <!-- Header / navigation -->
     <header class="site-header">
         <div class="logo-container">
             <a href="index.html">
@@ -125,7 +124,7 @@
             <a href="avis.html">Avis</a>
         </nav>
 
-      <!-- Actions regroupées pour le bouton suivi du burger -->
+        <!-- Actions regroupées pour le bouton suivi du burger -->
         <div class="header-right-actions">
             <label class="theme-switch" id="themeToggle">
                 <input type="checkbox" id="themeCheckbox" aria-label="Changer de thème">
@@ -155,7 +154,7 @@
         <!-- Hero section présentation -->
         <section class="hero-presentation">
             <div class="hero-content">
-                 <div class="subtitle_wrapper">
+                <div class="subtitle_wrapper">
                     <span class="number">01</span>
                     <span class="line"></span>
                     <span class="text">PRÉSENTATION</span>
@@ -165,7 +164,7 @@
             </div>
             
             <!-- Icône de scroll animée -->
-            <div class="scroll-indicator">
+            <div class="scroll-indicator" role="button" tabindex="0" aria-label="Défiler vers la présentation">
                 <div class="scroll-pill">
                     <span class="scroll-arrow">↓</span>
                 </div>
@@ -173,7 +172,7 @@
         </section>
 
         <!-- Section intro texte -->
-        <section class="intro-section">
+        <section class="intro-section" id="introSection">
             <div class="intro-container">
                 <div class="intro-left">
                     <h2>Jade Clean veille sur les adresses de prestige — <span>là où l'exigence ne tolère aucune approximation.</span></h2>
@@ -195,67 +194,59 @@
             </div>
         </section>
 
-        <!-- Section clients / confiance-->
+        <!-- Section clients / confiance -->
         <section class="clients-section">
             <div class="section-header">
                 <span class="section-tag">— POUR QUI</span>
                 <h2 class="section-title">Les adresses qui nous <span>font confiance</span>.</h2>
             </div>
             
-            <div class="clients-list">
+           <div class="clients-list">
                 <!-- Adresse 01 -->
-                <div class="list-group-item client-item" tabindex="0">
-                    <div class="client-item">
-                        <div class="client-item-content">
-                            <span class="client-num">01</span>
-                            <h3 class="client-name">Palaces</h3>
-                            <p class="client-desc">Un niveau de finition à la mesure des plus grandes adresses.</p>
-                        </div>
-                        <div class="client-hover-wrapper">
-                            <img src="images/Palace_lutecia.jpg" alt="Palaces">
-                        </div>
+                <div class="client-item" data-pour-qui-item tabindex="0">
+                    <div class="client-item-content">
+                        <span class="client-num">01</span>
+                        <h3 class="client-name" data-pour-qui-title>Palaces</h3>
+                        <p class="client-desc" data-pour-qui-desc>Un niveau de finition à la mesure des plus grandes adresses.</p>
+                    </div>
+                    <div class="client-hover-wrapper" aria-hidden="true">
+                        <img src="images/Lobby_hôtel_prestige.png" alt="Palaces de prestige" loading="lazy">
                     </div>
                 </div>
 
                 <!-- Adresse 02 -->
-                <div class="list-group-item client-item" tabindex="0">
-                    <div class="client-item">
-                        <div class="client-item-content">
-                            <span class="client-num">02</span>
-                            <h3 class="client-name">Hôtels 5 étoiles</h3>
-                            <p class="client-desc">Des équipes dédiées, intégrées à vos process d'étage.</p>
-                        </div>
-                        <div class="client-hover-wrapper">
-                            <img src="images/Hotel_5etoiles.jpg" alt="Hôtels 5 étoiles">
-                        </div>
+                <div class="client-item" data-pour-qui-item tabindex="0">
+                    <div class="client-item-content">
+                        <span class="client-num">02</span>
+                        <h3 class="client-name" data-pour-qui-title>Hôtels 5 étoiles</h3>
+                        <p class="client-desc" data-pour-qui-desc>Des équipes dédiées, intégrées à vos process d'étage.</p>
                     </div>
-                 </div>
+                    <div class="client-hover-wrapper" aria-hidden="true">
+                        <img src="images/Gouvernante%20Jade%20Clean%20au%20travail.png" alt="Hôtels 5 étoiles" loading="lazy">
+                    </div>
+                </div>
 
                 <!-- Adresse 03 -->
-                <div class="list-group-item client-item" tabindex="0">
-                    <div class="client-item">
-                        <div class="client-item-content">
-                            <span class="client-num">03</span>
-                            <h3 class="client-name">Maisons de caractère</h3>
-                            <p class="client-desc">Le respect des matières nobles et des lieux singuliers.</p>
-                        </div>
-                        <div class="client-hover-wrapper">
-                            <img src="images/maison_de_caractere.jpg" alt="Maisons de caractère">
-                        </div>
+                <div class="client-item" data-pour-qui-item tabindex="0">
+                    <div class="client-item-content">
+                        <span class="client-num">03</span>
+                        <h3 class="client-name" data-pour-qui-title>Maisons de caractère</h3>
+                        <p class="client-desc" data-pour-qui-desc>Le respect des matières nobles et des lieux singuliers.</p>
                     </div>
-                 </div>
+                    <div class="client-hover-wrapper" aria-hidden="true">
+                        <img src="images/maison-caractere.png" alt="Maisons de caractère" loading="lazy">
+                    </div>
+                </div>
 
                 <!-- Adresse 04 -->
-                 <div class="list-group-item client-item" tabindex="0">
-                    <div class="client-item">
-                        <div class="client-item-content">
-                            <span class="client-num">04</span>
-                            <h3 class="client-name">Conciergeries</h3>
-                            <p class="client-desc">Une réactivité absolue entre deux séjours.</p>
-                        </div>
-                        <div class="client-hover-wrapper">
-                            <img src="images/conciergerie.jpg" alt="Conciergeries">
-                        </div>
+                <div class="client-item" data-pour-qui-item tabindex="0">
+                    <div class="client-item-content">
+                        <span class="client-num">04</span>
+                        <h3 class="client-name" data-pour-qui-title>Conciergeries</h3>
+                        <p class="client-desc" data-pour-qui-desc>Une réactivité absolue entre deux séjours.</p>
+                    </div>
+                    <div class="client-hover-wrapper" aria-hidden="true">
+                        <img src="images/conciergerie.png" alt="Conciergeries haut de gamme" loading="lazy">
                     </div>
                 </div>
             </div>
