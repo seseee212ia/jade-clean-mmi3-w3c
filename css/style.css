@@ -2,7 +2,7 @@
    Pages : Accueil, Présentation, Prestations, Connexion, Contact, Avis, Espace client & interne et CGV */
 
 /* ==========================================================================
-   1. VARIABLES GLOBALES, THÈMES & RESET
+1. VARIABLES GLOBALES, THÈMES & RESET
    ========================================================================== */
 :root {
     /* Palette principale unifiée */
@@ -76,6 +76,8 @@ body {
     background-color: var(--jade-ink);
     color: var(--jade-cream);
     font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -104,7 +106,7 @@ main.contact-main {
 }
 
 /* ==========================================================================
-   2. ACCESSIBILITÉ, PROGRESSION & ANIMATIONS D'APPARITION
+2. ACCESSIBILITÉ, PROGRESSION & ANIMATIONS D'APPARITION
    ========================================================================== */
 .skip-link {
     position: absolute;
@@ -201,7 +203,7 @@ main.contact-main {
 }
 
 /* ==========================================================================
-   3. ÉLÉMENTS RÉUTILISABLES (TITRES, TAGS, SCROLL PILL)
+3. ÉLÉMENTS RÉUTILISABLES (TITRES, TAGS, SCROLL PILL)
    ========================================================================== */
 .section-tag {
     display: flex;
@@ -266,7 +268,7 @@ main.contact-main {
 
 .scroll-indicator {
     position: absolute;
-    bottom: 1.25rem;
+    bottom: 1.75rem;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
@@ -315,7 +317,7 @@ body.light-mode .scroll-pill {
 }
 
 /* ==========================================================================
-   4. HEADER, NAVIGATION, MENU COMPTE & TOGGLE THÈME UNIFIÉS
+4. HEADER, NAVIGATION, MENU COMPTE & TOGGLE THÈME UNIFIÉS
    ========================================================================== */
 .site-header {
     position: fixed;
@@ -324,7 +326,7 @@ body.light-mode .scroll-pill {
     right: 0;
     width: 100%;
     min-height: 80px;
-    padding: 0 1.5rem;
+    padding: 0 1.75rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -355,7 +357,7 @@ body.light-mode .site-header {
 }
 
 .site-header .brand-logo {
-    height: 64px;
+    height: 60px;
     width: auto;
     object-fit: contain;
     display: block;
@@ -379,9 +381,10 @@ body.light-mode .w3c-menu-logo img {
     align-items: center;
     justify-content: center;
     height: 38px;
-    padding: 0 1.1rem;
+    padding: 0 1.2rem;
     border-radius: 15px;
     background-color: var(--jade-wine);
+    border: 1px solid var(--jade-wine);
     color: #f5efe6;
     text-decoration: none;
     font-size: 0.62rem;
@@ -390,12 +393,15 @@ body.light-mode .w3c-menu-logo img {
     text-transform: uppercase;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: background-color 0.25s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .site-header .btn-login:hover,
-.btn-login:hover {
+.btn-login:hover,
+.site-header .btn-login:active,
+.btn-login:active {
     background-color: var(--jade-action);
+    border-color: var(--jade-action);
     color: #f5efe6;
 }
 
@@ -404,8 +410,8 @@ body.light-mode .w3c-menu-logo img {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 28px;
-    height: 20px;
+    width: 26px;
+    height: 18px;
     background: transparent;
     border: none;
     cursor: pointer;
@@ -428,7 +434,7 @@ body.light-mode .w3c-menu-logo img {
 }
 
 .burger-menu.active .burger-bar:nth-child(1) {
-    transform: translateY(9px) rotate(45deg);
+    transform: translateY(8px) rotate(45deg);
 }
 
 .burger-menu.active .burger-bar:nth-child(2) {
@@ -436,7 +442,7 @@ body.light-mode .w3c-menu-logo img {
 }
 
 .burger-menu.active .burger-bar:nth-child(3) {
-    transform: translateY(-9px) rotate(-45deg);
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 /* Navigation principale (Desktop >= 992px) */
@@ -456,7 +462,21 @@ body.light-mode .w3c-menu-logo img {
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 1.5rem;
+        gap: 1.85rem;
+    }
+
+    .main-nav ul {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.85rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .main-nav li {
+        list-style: none;
     }
 
     .header-right-actions {
@@ -470,14 +490,14 @@ body.light-mode .w3c-menu-logo img {
         display: none;
     }
 
-   .main-nav a {
+    .main-nav a {
         position: relative;
         display: inline-block;
-        padding: 0.5rem 0;
+        padding: 0.45rem 0;
         font-family: var(--font-body);
-        font-size: 0.85rem;
+        font-size: 0.78rem;
         font-weight: 500;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.06em;
         text-transform: none;
         text-decoration: none;
         white-space: nowrap;
@@ -486,7 +506,8 @@ body.light-mode .w3c-menu-logo img {
     }
 
     .main-nav a:hover,
-    .main-nav a.active {
+    .main-nav a.active,
+    .main-nav a[aria-current="page"] {
         color: var(--jade-cream);
     }
 
@@ -494,7 +515,7 @@ body.light-mode .w3c-menu-logo img {
         content: "";
         position: absolute;
         left: 0;
-        bottom: -4px;
+        bottom: -2px;
         width: 100%;
         height: 1px;
         background-color: var(--jade-rose);
@@ -503,7 +524,8 @@ body.light-mode .w3c-menu-logo img {
     }
 
     .main-nav a:hover::after,
-    .main-nav a.active::after {
+    .main-nav a.active::after,
+    .main-nav a[aria-current="page"]::after {
         opacity: 1;
     }
 
@@ -512,7 +534,8 @@ body.light-mode .w3c-menu-logo img {
     }
 
     body.light-mode .main-nav a:hover,
-    body.light-mode .main-nav a.active {
+    body.light-mode .main-nav a.active,
+    body.light-mode .main-nav a[aria-current="page"] {
         color: #1c1219;
     }
 }
@@ -525,7 +548,7 @@ body.light-mode .w3c-menu-logo img {
     }
 
     .site-header .brand-logo {
-        height: 44px;
+        height: 42px;
         width: auto;
     }
 
@@ -534,13 +557,13 @@ body.light-mode .w3c-menu-logo img {
     }
 
     .site-header .btn-login {
-        height: 36px;
-        padding: 0 1.15rem;
+        height: 34px;
+        padding: 0 1rem;
         border-radius: 999px;
-        font-size: 0.72rem;
-        font-weight: 500;
-        letter-spacing: 0.04em;
-        text-transform: none;
+        font-size: 0.6rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
     }
 
     .site-header .main-nav {
@@ -609,9 +632,10 @@ body.light-mode .w3c-menu-logo img {
         background-color: var(--jade-wine);
         color: #f5efe6;
         font-family: var(--font-body);
-        font-size: 0.72rem;
-        font-weight: 500;
-        letter-spacing: 0.02em;
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
         text-decoration: none;
         white-space: nowrap;
     }
@@ -988,7 +1012,7 @@ body.light-mode .mobile-theme-fab {
 }
 
 /* ==========================================================================
-   5. PAGE ACCUEIL (body.page-accueil)
+5. PAGE ACCUEIL (body.page-accueil)
    ========================================================================== */
 
 /* Hero section */
@@ -997,7 +1021,7 @@ body.page-accueil .hero-section {
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
-    padding: 96px 1.5rem 4.5rem;
+    padding: 96px 1.5rem 5.75rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1007,7 +1031,7 @@ body.page-accueil .hero-section {
     background-color: var(--jade-ink);
     background-image: url('../images/Suite_hôtel_luxe.png');
     background-size: cover;
-    background-position: 68% center;
+    background-position: 62% center;
     background-repeat: no-repeat;
 }
 
@@ -1016,10 +1040,10 @@ body.page-accueil .hero-section::before {
     position: absolute;
     inset: 0;
     background: linear-gradient(
-        to right,
-        var(--jade-ink) 0%,
-        hsla(310, 22%, 9%, 0.88) 45%,
-        hsla(310, 22%, 9%, 0.4) 100%
+        180deg,
+        rgba(28, 18, 25, 0.82) 0%,
+        rgba(28, 18, 25, 0.72) 50%,
+        var(--jade-ink) 100%
     );
     z-index: 1;
     pointer-events: none;
@@ -1032,8 +1056,8 @@ body.page-accueil .hero-section::after {
     background: linear-gradient(
         to top,
         var(--jade-ink) 0%,
-        transparent 50%,
-        hsla(310, 22%, 9%, 0.4) 100%
+        transparent 55%,
+        rgba(28, 18, 25, 0.45) 100%
     );
     z-index: 1;
     pointer-events: none;
@@ -1041,10 +1065,10 @@ body.page-accueil .hero-section::after {
 
 body.page-accueil.light-mode .hero-section::before {
     background: linear-gradient(
-        to right,
-        var(--jade-ink) 0%,
-        rgba(247, 244, 240, 0.88) 45%,
-        rgba(247, 244, 240, 0.35) 100%
+        180deg,
+        rgba(247, 244, 240, 0.86) 0%,
+        rgba(247, 244, 240, 0.76) 50%,
+        var(--jade-ink) 100%
     );
 }
 
@@ -1052,8 +1076,8 @@ body.page-accueil.light-mode .hero-section::after {
     background: linear-gradient(
         to top,
         var(--jade-ink) 0%,
-        transparent 50%,
-        rgba(247, 244, 240, 0.38) 100%
+        transparent 55%,
+        rgba(247, 244, 240, 0.42) 100%
     );
 }
 
@@ -1064,7 +1088,7 @@ body.page-accueil .hero-content {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 520px;
+    max-width: 500px;
 }
 
 body.page-accueil .hero-tagline {
@@ -1090,11 +1114,14 @@ body.page-accueil .hero-tagline::before {
 
 body.page-accueil .hero-title {
     font-family: var(--font-heading);
-    font-size: clamp(2.7rem, 4.6vw, 4.35rem);
+    font-size: clamp(2.55rem, 4.4vw, 4.2rem);
     line-height: 0.98;
     font-weight: 500;
     color: var(--jade-cream);
     max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
 }
 
 body.page-accueil .hero-title span {
@@ -1103,20 +1130,21 @@ body.page-accueil .hero-title span {
 }
 
 body.page-accueil .hero-subtitle {
-    margin-top: 2rem;
-    max-width: 28rem;
-    font-size: 15px;
+    margin: 1.5rem auto 0;
+    max-width: 24rem;
+    font-size: 0.9rem;
     line-height: 1.7;
     color: var(--jade-grey);
+    text-align: center;
 }
 
 body.page-accueil .hero-buttons {
-    margin-top: 2.5rem;
+    margin-top: 2.25rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     width: 100%;
-    max-width: 400px;
+    max-width: 360px;
 }
 
 .btn-primary,
@@ -1140,11 +1168,15 @@ body.page-accueil .hero-buttons {
 
 .btn-primary {
     background-color: var(--jade-wine);
+    border: 1px solid var(--jade-wine);
     color: #f5efe6;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary:focus-visible {
     background-color: var(--jade-action);
+    border-color: var(--jade-action);
     color: #f5efe6;
 }
 
@@ -1158,7 +1190,9 @@ body.light-mode .btn-secondary {
     border-color: rgba(28, 18, 25, 0.25);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover,
+.btn-secondary:active,
+.btn-secondary:focus-visible {
     background: rgba(255, 255, 255, 0.08);
     border-color: var(--jade-rose);
     color: var(--jade-cream);
@@ -1187,16 +1221,35 @@ body.page-accueil .hero-image-wrapper {
 @media (min-width: 992px) {
     body.page-accueil .hero-section {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
         align-items: center;
         text-align: left;
         background-position: center;
-        padding: 96px max(2rem, calc((100vw - 1140px) / 2)) 4.5rem;
-        gap: 2rem;
+        padding: 104px max(2rem, calc((100vw - 1140px) / 2)) 5.75rem;
+        gap: 2.5rem;
+    }
+
+    body.page-accueil .hero-section::before {
+        background: linear-gradient(
+            to right,
+            var(--jade-ink) 0%,
+            hsla(310, 22%, 9%, 0.92) 48%,
+            hsla(310, 22%, 9%, 0.55) 100%
+        );
+    }
+
+    body.page-accueil.light-mode .hero-section::before {
+        background: linear-gradient(
+            to right,
+            var(--jade-ink) 0%,
+            rgba(247, 244, 240, 0.92) 48%,
+            rgba(247, 244, 240, 0.45) 100%
+        );
     }
 
     body.page-accueil .hero-content {
         align-items: flex-start;
+        max-width: 490px;
     }
 
     body.page-accueil .hero-tagline {
@@ -1208,7 +1261,17 @@ body.page-accueil .hero-image-wrapper {
     }
 
     body.page-accueil .hero-title {
-        max-width: none;
+        max-width: 480px;
+        margin-left: 0;
+        margin-right: 0;
+        text-align: left;
+    }
+
+    body.page-accueil .hero-subtitle {
+        margin: 1.75rem 0 0;
+        max-width: 27rem;
+        font-size: 0.95rem;
+        text-align: left;
     }
 
     body.page-accueil .hero-buttons {
@@ -1226,28 +1289,28 @@ body.page-accueil .hero-image-wrapper {
         display: block;
         position: relative;
         justify-self: end;
-        width: 82%;
-        max-width: 450px;
+        width: 78%;
+        max-width: 395px;
         z-index: 2;
     }
 
     body.page-accueil .hero-image-wrapper::before {
         content: "";
         position: absolute;
-        left: -20px;
-        top: -20px;
+        left: -16px;
+        top: -16px;
         width: 100%;
         height: 100%;
         border-radius: 999px 999px 0 0;
-        border: 1px solid hsla(350, 40%, 60%, 0.4);
+        border: 1px solid hsla(350, 40%, 60%, 0.35);
         z-index: 1;
         pointer-events: none;
     }
 
     body.page-accueil .arch-image {
         position: relative;
-        aspect-ratio: 3 / 4;
-        max-height: 68vh;
+        aspect-ratio: 3 / 4.15;
+        max-height: 70vh;
         border-radius: 999px 999px 0 0;
         z-index: 2;
     }
@@ -1300,7 +1363,7 @@ body.light-mode .stats-bar {
 .about-section {
     max-width: 1140px;
     margin: 0 auto;
-    padding: 4.5rem 1.5rem 6rem;
+    padding: 4.5rem 1.5rem 5.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1320,9 +1383,9 @@ body.light-mode .stats-bar {
 .about-images {
     position: relative;
     width: 100%;
-    max-width: 450px;
+    max-width: 440px;
     margin: 0 auto;
-    padding: 0 2.8rem 3.8rem 0;
+    padding: 0 2.25rem 1.75rem 0;
 }
 
 .img-tall {
@@ -1335,7 +1398,7 @@ body.light-mode .stats-bar {
 .img-tall img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 4.75;
+    aspect-ratio: 4 / 4.35;
     object-fit: cover;
     border-radius: 1.5rem;
 }
@@ -1344,12 +1407,20 @@ body.light-mode .stats-bar {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 42%;
+    width: 40%;
     aspect-ratio: 1 / 1;
-    border: 5px solid var(--jade-ink);
+    border: 6px solid var(--jade-ink);
+    background-color: var(--jade-ink);
     border-radius: 1.35rem;
     overflow: hidden;
+    box-shadow: none;
     z-index: 4;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+body.light-mode .img-small {
+    border-color: #f7f4f0;
+    background-color: #f7f4f0;
 }
 
 .img-small img {
@@ -1357,7 +1428,7 @@ body.light-mode .stats-bar {
     width: 100%;
     height: 100%;
     aspect-ratio: 1 / 1;
-    border-radius: calc(1.35rem - 5px);
+    border-radius: calc(1.35rem - 6px);
     object-fit: cover;
     object-position: center;
 }
@@ -1385,7 +1456,7 @@ body.light-mode .badge-mission {
 .about-text {
     flex: 1;
     width: 100%;
-    max-width: 560px;
+    max-width: 540px;
     text-align: left;
 }
 
@@ -1400,7 +1471,7 @@ body.light-mode .badge-mission {
 
 .about-text h2 {
     margin-top: 1rem;
-    max-width: 540px;
+    max-width: 520px;
     font-family: var(--font-heading);
     font-size: clamp(2.15rem, 3.4vw, 3rem);
     font-weight: 500;
@@ -1429,7 +1500,7 @@ body.light-mode .badge-mission {
     display: inline-flex;
     align-items: center;
     gap: 1rem;
-    margin-top: 2.5rem;
+    margin-top: 2.25rem;
     font-size: 0.62rem;
     font-weight: 500;
     text-transform: uppercase;
@@ -1451,6 +1522,10 @@ body.light-mode .badge-mission {
     transition: all 0.3s ease;
 }
 
+body.light-mode .arrow-circle {
+    border-color: rgba(28, 18, 25, 0.16);
+}
+
 .text-link:hover .arrow-circle {
     border-color: var(--jade-wine);
     background-color: var(--jade-wine);
@@ -1458,20 +1533,20 @@ body.light-mode .badge-mission {
 }
 
 @media (min-width: 992px) {
- .about-section,
+    .about-section,
     .about-container {
         flex-direction: row;
         justify-content: space-between;
-        padding: 5.5rem 1.5rem 6.5rem;
+        padding: 5.5rem 1.5rem 6rem;
         gap: 4.5rem;
     }
 
-   .about-images {
-        flex: 0 0 450px;
-        width: 450px;
-        max-width: 450px;
+    .about-images {
+        flex: 0 0 440px;
+        width: 440px;
+        max-width: 440px;
         margin: 0;
-        padding: 0 2.8rem 3.8rem 0;
+        padding: 0 2.25rem 1.75rem 0;
     }
 }
 
@@ -1576,21 +1651,31 @@ body.light-mode .badge-mission {
 .card-overlay {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 2;
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: linear-gradient(to top, var(--jade-ink) 0%, hsla(310, 22%, 9%, 0.4) 50%, transparent 100%);
+    background: linear-gradient(
+        to top,
+        rgba(28, 18, 25, 0.96) 0%,
+        rgba(28, 18, 25, 0.72) 45%,
+        rgba(28, 18, 25, 0.16) 100%
+    );
     transition: opacity 0.4s ease;
 }
 
 body.light-mode .card-overlay {
-    background: linear-gradient(to top, rgba(28, 18, 25, 0.92) 0%, rgba(28, 18, 25, 0.45) 55%, transparent 100%);
+    background: linear-gradient(
+        to top,
+        rgba(28, 18, 25, 0.95) 0%,
+        rgba(28, 18, 25, 0.68) 48%,
+        rgba(28, 18, 25, 0.14) 100%
+    );
 }
 
 .service-card-img:hover .card-overlay {
-    opacity: 0.92;
+    opacity: 0.95;
 }
 
 .card-top {
@@ -1601,7 +1686,7 @@ body.light-mode .card-overlay {
 
 .card-number {
     font-size: 0.75rem;
-    color: var(--jade-grey);
+    color: rgba(245, 239, 230, 0.78);
     letter-spacing: 1.5px;
 }
 
@@ -1609,7 +1694,8 @@ body.light-mode .card-overlay {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: hsla(30, 18%, 96%, 0.12);
+    background: rgba(28, 18, 25, 0.42);
+    border: 1px solid rgba(245, 239, 230, 0.22);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     display: flex;
@@ -1618,11 +1704,12 @@ body.light-mode .card-overlay {
     color: #f5efe6;
     cursor: pointer;
     z-index: 10;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .service-card-img:hover .card-arrow {
     background-color: var(--jade-wine);
+    border-color: var(--jade-wine);
 }
 
 .arrow-link {
@@ -1649,23 +1736,19 @@ body.light-mode .card-overlay {
 .card-content p {
     margin-top: 0.5rem;
     font-size: 0.88rem;
-    color: var(--jade-grey);
-}
-
-body.light-mode .card-content p {
     color: rgba(245, 239, 230, 0.82);
 }
 
 .card-price {
     display: inline-block;
     margin-top: 1rem;
-    border-top: 1px solid hsla(350, 40%, 60%, 0.4);
+    border-top: 1px solid hsla(350, 40%, 60%, 0.45);
     padding-top: 0.75rem;
     font-size: 0.58rem;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.24em;
-    color: #c8717e;
+    color: #d9828f;
 }
 
 /* Sections Engagements & Valeurs (Structure partagée) */
@@ -2119,7 +2202,7 @@ body.light-mode .cta-banner {
 }
 
 /* ==========================================================================
-   6. PAGE PRÉSENTATION (body.page-presentation)
+6. PAGE PRÉSENTATION (body.page-presentation)
    ========================================================================== */
 .hero-presentation {
     display: flex;
@@ -2516,7 +2599,7 @@ body.light-mode .feature-card {
 }
 
 /* ==========================================================================
-   7. PAGE PRESTATIONS (body.page-prestations)
+7. PAGE PRESTATIONS (body.page-prestations)
    ========================================================================== */
 .hero-prestations {
     position: relative;
@@ -3149,7 +3232,7 @@ body.light-mode .forfaits-section {
 }
 
 /* ==========================================================================
-   8. HERO COMMUN (CONTACT & AVIS) & FORMULAIRES PARTAGÉS
+8. HERO COMMUN (CONTACT & AVIS) & FORMULAIRES PARTAGÉS
    ========================================================================== */
 .hero_header {
     position: relative;
@@ -3292,7 +3375,7 @@ body.light-mode .hero_header::after {
 }
 
 /* ==========================================================================
-   9. PAGE CONTACT (body.page-contact)
+9. PAGE CONTACT (body.page-contact)
    ========================================================================== */
 .contact-band {
     padding: 48px 20px 72px;
@@ -3781,7 +3864,7 @@ body.light-mode .form_status.ko {
         z-index: 1;
     }
 
-   body.page-contact.light-mode .hero_header::after {
+    body.page-contact.light-mode .hero_header::after {
         background: linear-gradient(
             180deg,
             rgba(247, 244, 240, 0.25) 0%,
@@ -3825,7 +3908,7 @@ body.light-mode .form_status.ko {
 }
 
 /* ==========================================================================
-   10. PAGE AVIS (body.page-avis) & FORMULAIRES COMMUNS (.form-card)
+10. PAGE AVIS (body.page-avis) & FORMULAIRES COMMUNS (.form-card)
    ========================================================================== */
 .img_avis {
     object-position: 65% center;
@@ -4422,11 +4505,11 @@ body.light-mode .field-error {
     color: #e5877f;
 }
 
-body.light-mode .form-status.ok {
+body.light-mode .form_status.ok {
     color: #1e7a3c;
 }
 
-body.light-mode .form-status.ko {
+body.light-mode .form_status.ko {
     color: #b3261e;
 }
 
@@ -4574,7 +4657,7 @@ body.light-mode .form-card .form-group.has-error input[type="checkbox"] {
 }
 
 /* ==========================================================================
-   11. PAGE CONNEXION (body.page-connexion)
+11. PAGE CONNEXION (body.page-connexion)
    ========================================================================== */
 body.page-connexion .connexion-layout {
     display: flex;
@@ -4982,7 +5065,7 @@ body.page-connexion .theme-switch {
 }
 
 /* ==========================================================================
-   12. PAGE CGV (body.page-cgv)
+12. PAGE CGV (body.page-cgv)
    ========================================================================== */
 .banniere-cgv {
     position: relative;
@@ -5170,7 +5253,7 @@ body.light-mode .texte-legal {
 }
 
 /* ==========================================================================
-   13. PAGE ESPACE INTERNE / ADMIN (body.page-admin)
+13. PAGE ESPACE INTERNE / ADMIN (body.page-admin)
    ========================================================================== */
 main.admin-main {
     padding: 8.25rem 0 6rem;
@@ -5711,7 +5794,7 @@ body.light-mode .admin-badge {
 }
 
 /* ==========================================================================
-   14. ESPACE CLIENT & MODALES (<dialog>)
+14. ESPACE CLIENT & MODALES (<dialog>)
    ========================================================================== */
 .page-section {
     max-width: 1100px;
@@ -5892,7 +5975,8 @@ body.light-mode .admin-badge {
     line-height: 1.3;
 }
 
-.row {
+.view .row,
+.client-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -6162,7 +6246,7 @@ dialog h2 {
 }
 
 /* ==========================================================================
-   15. FOOTER UNIFIÉ (TOUTES PAGES)
+15. FOOTER UNIFIÉ (TOUTES PAGES)
    ========================================================================== */
 .site-footer {
     background-color: var(--jade-ink);
@@ -6358,5 +6442,3 @@ body.light-mode .footer-bottom {
         text-align: left;
     }
 }
-
-
