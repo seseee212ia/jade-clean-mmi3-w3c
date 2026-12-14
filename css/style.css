@@ -470,15 +470,15 @@ body.light-mode .w3c-menu-logo img {
         display: none;
     }
 
-    .main-nav a {
+   .main-nav a {
         position: relative;
         display: inline-block;
         padding: 0.5rem 0;
         font-family: var(--font-body);
-        font-size: 0.62rem;
+        font-size: 0.85rem;
         font-weight: 500;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        text-transform: none;
         text-decoration: none;
         white-space: nowrap;
         color: rgba(245, 239, 230, 0.62);
@@ -1007,7 +1007,7 @@ body.page-accueil .hero-section {
     background-color: var(--jade-ink);
     background-image: url('../images/Suite_hôtel_luxe.png');
     background-size: cover;
-    background-position: center;
+    background-position: 68% center;
     background-repeat: no-repeat;
 }
 
@@ -1062,6 +1062,7 @@ body.page-accueil .hero-content {
     z-index: 2;
     display: flex;
     flex-direction: column;
+    align-items: center;
     width: 100%;
     max-width: 520px;
 }
@@ -1081,7 +1082,7 @@ body.page-accueil .hero-tagline {
 
 body.page-accueil .hero-tagline::before {
     content: "";
-    display: inline-block;
+    display: none;
     width: 32px;
     height: 1px;
     background-color: hsla(350, 40%, 60%, 0.6);
@@ -1093,6 +1094,7 @@ body.page-accueil .hero-title {
     line-height: 0.98;
     font-weight: 500;
     color: var(--jade-cream);
+    max-width: 360px;
 }
 
 body.page-accueil .hero-title span {
@@ -1114,6 +1116,7 @@ body.page-accueil .hero-buttons {
     flex-direction: column;
     gap: 0.75rem;
     width: 100%;
+    max-width: 400px;
 }
 
 .btn-primary,
@@ -1192,34 +1195,26 @@ body.page-accueil .hero-image-wrapper {
         gap: 2rem;
     }
 
-    body.page-accueil .hero-section::before {
-        background: linear-gradient(to right, var(--jade-ink) 0%, hsla(310, 22%, 9%, 0.88) 45%, hsla(310, 22%, 9%, 0.4) 100%);
-    }
-
-    body.page-accueil .hero-section::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to top, var(--jade-ink) 0%, transparent 50%, hsla(310, 22%, 9%, 0.4) 100%);
-        z-index: 1;
-        pointer-events: none;
-    }
-
-    body.page-accueil.light-mode .hero-section::before {
-        background: linear-gradient(to right, var(--jade-ink) 0%, rgba(247, 244, 240, 0.88) 45%, rgba(247, 244, 240, 0.35) 100%);
-    }
-
-    body.page-accueil.light-mode .hero-section::after {
-        background: linear-gradient(to top, var(--jade-ink) 0%, transparent 50%, rgba(247, 244, 240, 0.38) 100%);
+    body.page-accueil .hero-content {
+        align-items: flex-start;
     }
 
     body.page-accueil .hero-tagline {
         justify-content: flex-start;
     }
 
+    body.page-accueil .hero-tagline::before {
+        display: inline-block;
+    }
+
+    body.page-accueil .hero-title {
+        max-width: none;
+    }
+
     body.page-accueil .hero-buttons {
         flex-direction: row;
         justify-content: flex-start;
+        max-width: none;
     }
 
     body.page-accueil .btn-primary,
@@ -1231,7 +1226,7 @@ body.page-accueil .hero-image-wrapper {
         display: block;
         position: relative;
         justify-self: end;
-        width: 78%;
+        width: 82%;
         max-width: 450px;
         z-index: 2;
     }
@@ -1327,7 +1322,7 @@ body.light-mode .stats-bar {
     width: 100%;
     max-width: 450px;
     margin: 0 auto;
-    padding: 0 1.85rem 3.1rem 0;
+    padding: 0 2.8rem 3.8rem 0;
 }
 
 .img-tall {
@@ -1349,20 +1344,12 @@ body.light-mode .stats-bar {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 44%;
+    width: 42%;
     aspect-ratio: 1 / 1;
     border: 5px solid var(--jade-ink);
     border-radius: 1.35rem;
-    background-color: var(--jade-ink);
-    box-shadow: none;
     overflow: hidden;
     z-index: 4;
-}
-
-body.light-mode .img-small {
-    border-color: var(--jade-ink);
-    background-color: var(--jade-ink);
-    box-shadow: none;
 }
 
 .img-small img {
@@ -1373,6 +1360,12 @@ body.light-mode .img-small {
     border-radius: calc(1.35rem - 5px);
     object-fit: cover;
     object-position: center;
+}
+
+body.light-mode .img-small {
+    border-color: var(--jade-ink);
+    background-color: var(--jade-ink);
+    box-shadow: none;
 }
 
 .badge-mission {
@@ -1479,12 +1472,12 @@ body.light-mode .badge-mission {
         gap: 4.5rem;
     }
 
-    .about-images {
+   .about-images {
         flex: 0 0 450px;
         width: 450px;
         max-width: 450px;
         margin: 0;
-        padding: 0 1.85rem 3.1rem 0;
+        padding: 0 2.8rem 3.8rem 0;
     }
 }
 
@@ -1537,8 +1530,8 @@ body.light-mode .badge-mission {
     }
 
     .services-grid-new .service-card-img {
-        height: auto;
-        min-height: 330px;
+        min-height: 380px;
+        height: 380px;
         border-radius: 1.25rem;
     }
 
@@ -1580,6 +1573,10 @@ body.light-mode .badge-mission {
     transform: scale(1);
     transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 0;
+}
+
+.service-card-img:hover::before {
+    transform: scale(1.05);
 }
 
 @media (max-width: 767.98px) {
@@ -6380,3 +6377,5 @@ body.light-mode .footer-bottom {
         text-align: left;
     }
 }
+
+
