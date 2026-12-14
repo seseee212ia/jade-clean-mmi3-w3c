@@ -1362,12 +1362,6 @@ body.light-mode .stats-bar {
     object-position: center;
 }
 
-body.light-mode .img-small {
-    border-color: var(--jade-ink);
-    background-color: var(--jade-ink);
-    box-shadow: none;
-}
-
 .badge-mission {
     position: absolute;
     left: 1.5rem;
@@ -1569,30 +1563,6 @@ body.light-mode .badge-mission {
     background-image: inherit;
     background-size: cover;
     background-position: center center;
-    background-repeat: no-repeat;
-    transform: scale(1);
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 0;
-}
-
-.service-card-img:hover::before {
-    transform: scale(1.05);
-}
-
-@media (max-width: 767.98px) {
-    .service-card-img {
-        min-height: 380px;
-        height: 380px;
-    }
-}
-
-.service-card-img::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: inherit;
-    background-size: cover;
-    background-position: center;
     background-repeat: no-repeat;
     transform: scale(1);
     transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3788,6 +3758,8 @@ body.light-mode .form_status.ok {
 body.light-mode .form_status.ko {
     color: #b3261e;
 }
+
+@media (max-width: 767.98px) {
     body.page-contact .hero_header {
         height: auto;
         min-height: 480px;
@@ -3841,6 +3813,7 @@ body.light-mode .form_status.ko {
     body.page-contact .contact-grid-3 input {
         height: 46px;
     }
+}
 
 /* ==========================================================================
    10. PAGE AVIS (body.page-avis) & FORMULAIRES COMMUNS (.form-card)
