@@ -1632,8 +1632,13 @@ body.light-mode .arrow-circle {
     justify-content: flex-end;
     min-height: 380px;
     height: 380px;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: var(--jade-ink);
     border-radius: 1.25rem;
     overflow: hidden;
+    isolation: isolate;
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -1644,7 +1649,7 @@ body.light-mode .arrow-circle {
 .service-card-img::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -4px;
     background-image: inherit;
     background-size: cover;
     background-position: center center;
