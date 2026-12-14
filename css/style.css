@@ -3781,6 +3781,15 @@ body.light-mode .form_status.ko {
         z-index: 1;
     }
 
+   body.page-contact.light-mode .hero_header::after {
+        background: linear-gradient(
+            180deg,
+            rgba(247, 244, 240, 0.25) 0%,
+            rgba(247, 244, 240, 0.82) 72%,
+            var(--jade-ink) 100%
+        );
+    }
+
     body.page-contact .hero_header .hero_content {
         position: relative;
         inset: auto;
