@@ -1437,6 +1437,12 @@ body.light-mode .img-small {
     object-position: center;
 }
 
+.img-small::before,
+.img-small::after {
+    content: none !important;
+    display: none !important;
+}
+
 .badge-mission {
     position: absolute;
     left: 1.5rem;
