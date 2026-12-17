@@ -440,6 +440,7 @@ section .container,
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 2;
   color: #f5efe6;
   transition: background-color .3s ease;
 }
@@ -454,6 +455,7 @@ section .container,
   bottom: 0;
   left: 0;
   right: 0;
+  z-index: 2;
   padding: 1.75rem;
 }
 
