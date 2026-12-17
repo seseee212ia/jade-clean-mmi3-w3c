@@ -876,18 +876,22 @@ section .container,
   }
 
 .header .fond {
-    background-position: 62% center;
-    background-repeat: no-repeat;
-  }
+  background-position: 62% center !important;
+  background-repeat: no-repeat;
+}
 
-  .voile-horizontal {
-    background: linear-gradient(
-      180deg,
-      rgba(28, 18, 25, 0.82) 0%,
-      rgba(28, 18, 25, 0.65) 50%,
-      var(--jade-ink) 100%
-    );
-  }
+.voile-horizontal {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 18, 25, 0.72) 0%,
+    rgba(28, 18, 25, 0.45) 52%,
+    var(--jade-ink) 100%
+  );
+}
+
+.voile-vertical {
+  display: none;
+}
   
   .header .contenu {
     padding-top: 2.5rem;
@@ -928,16 +932,6 @@ section .container,
 }
 
 /* ---------- 9. Adaptations Mode Clair ---------- */
-@media (max-width: 991.98px) {
-  :root[data-theme="light"] .voile-horizontal {
-    background: linear-gradient(
-      180deg,
-      rgba(247, 244, 240, 0.86) 0%,
-      rgba(247, 244, 240, 0.72) 50%,
-      var(--jade-ink) 100%
-    );
-  }
-}
 
 :root[data-theme="light"] .chiffres-cles {
   background: #ffffff;
@@ -1017,4 +1011,15 @@ section .container,
 :root[data-theme="light"] .scroll-indicator:hover {
   border-color: var(--jade-rose);
   color: var(--jade-rose);
+}
+
+@media (max-width: 991.98px) {
+  :root[data-theme="light"] .voile-horizontal {
+  background: linear-gradient(
+    180deg,
+    rgba(247, 244, 240, 0.76) 0%,
+    rgba(247, 244, 240, 0.48) 52%,
+    var(--jade-ink) 100%
+    );
+  }
 }
