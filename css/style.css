@@ -2293,9 +2293,9 @@ body.light-mode .cta-banner {
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 150px 20px 85px;
+    min-height: 72vh;
+    min-height: 72svh;
+    padding: 120px 20px 28px;
     position: relative;
     background: linear-gradient(90deg, rgba(28, 18, 26, 0.95) 0%, rgba(28, 18, 26, 0.65) 50%, rgba(28, 18, 26, 0.1) 100%),
                 url('../images/Lobby_h%C3%B4tel_prestige.png');
@@ -2350,7 +2350,7 @@ body.light-mode .hero-presentation {
 
 /* Section Intro */
 .intro-section {
-    padding: 48px 20px 24px;
+    padding: 45px 20px 25px;
 }
 
 .intro-container {
@@ -2396,10 +2396,10 @@ body.light-mode .hero-presentation {
 .feature-img {
     display: block;
     width: 100%;
-    min-height: 340px;
-    height: 46vh;
-    max-height: 450px;
-    object-fit: cover;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
     object-position: center;
     border-radius: 20px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
@@ -2471,12 +2471,16 @@ body.light-mode .feature-card {
     background-color: transparent;
     cursor: pointer;
     overflow: hidden;
-    transition: background-color 0.35s ease, border-color 0.35s ease;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.45s ease;
 }
 
 .client-item-content {
     display: flex;
     flex-direction: column;
+    transform: translateX(0);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .client-num {
@@ -2510,7 +2514,7 @@ body.light-mode .feature-card {
 }
 
 /* Survol réel uniquement (Desktop avec souris) */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 992px) {
     body:not(.light-mode) .client-item:hover,
     body:not(.light-mode) [data-pour-qui-item]:hover {
         background-color: rgba(107, 36, 51, 0.28);
@@ -2546,8 +2550,119 @@ body.light-mode .feature-card {
     }
 }
 
+/* Mobile & tablette portrait : flèche sous le texte + état actif « Pour qui » */
+@media (max-width: 991.98px) {
+    .hero-presentation .scroll-indicator {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        margin: 1.75rem auto 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-presentation .scroll-pill {
+        width: 30px;
+        height: 52px;
+    }
+
+    .client-item:focus:not(:focus-visible),
+    [data-pour-qui-item]:focus:not(:focus-visible) {
+        outline: none;
+    }
+
+    .client-item:hover .client-item-content,
+    .client-item:focus-visible .client-item-content,
+    .client-item:active .client-item-content,
+    .client-item.is-active .client-item-content,
+    [data-pour-qui-item]:hover .client-item-content,
+    [data-pour-qui-item]:focus-visible .client-item-content,
+    [data-pour-qui-item]:active .client-item-content,
+    [data-pour-qui-item].is-active .client-item-content {
+        transform: translateX(4px);
+    }
+
+    /* Mode sombre */
+    body:not(.light-mode) .client-item:hover,
+    body:not(.light-mode) .client-item:focus-visible,
+    body:not(.light-mode) .client-item:active,
+    body:not(.light-mode) .client-item.is-active,
+    body:not(.light-mode) [data-pour-qui-item]:hover,
+    body:not(.light-mode) [data-pour-qui-item]:focus-visible,
+    body:not(.light-mode) [data-pour-qui-item]:active,
+    body:not(.light-mode) [data-pour-qui-item].is-active {
+        background-color: rgba(58, 28, 39, 0.72);
+        border-color: transparent;
+        padding-left: 22px;
+        padding-right: 16px;
+    }
+
+    body:not(.light-mode) .client-item:hover .client-name,
+    body:not(.light-mode) .client-item:focus-visible .client-name,
+    body:not(.light-mode) .client-item:active .client-name,
+    body:not(.light-mode) .client-item.is-active .client-name,
+    body:not(.light-mode) [data-pour-qui-item]:hover [data-pour-qui-title],
+    body:not(.light-mode) [data-pour-qui-item]:focus-visible [data-pour-qui-title],
+    body:not(.light-mode) [data-pour-qui-item]:active [data-pour-qui-title],
+    body:not(.light-mode) [data-pour-qui-item].is-active [data-pour-qui-title] {
+        color: #c2707e;
+    }
+
+    body:not(.light-mode) .client-item:hover .client-desc,
+    body:not(.light-mode) .client-item:focus-visible .client-desc,
+    body:not(.light-mode) .client-item:active .client-desc,
+    body:not(.light-mode) .client-item.is-active .client-desc,
+    body:not(.light-mode) [data-pour-qui-item]:hover [data-pour-qui-desc],
+    body:not(.light-mode) [data-pour-qui-item]:focus-visible [data-pour-qui-desc],
+    body:not(.light-mode) [data-pour-qui-item]:active [data-pour-qui-desc],
+    body:not(.light-mode) [data-pour-qui-item].is-active [data-pour-qui-desc] {
+        color: var(--jade-cream);
+    }
+
+    /* Mode clair */
+    body.light-mode .client-item:hover,
+    body.light-mode .client-item:focus-visible,
+    body.light-mode .client-item:active,
+    body.light-mode .client-item.is-active,
+    body.light-mode [data-pour-qui-item]:hover,
+    body.light-mode [data-pour-qui-item]:focus-visible,
+    body.light-mode [data-pour-qui-item]:active,
+    body.light-mode [data-pour-qui-item].is-active {
+        background-color: #f6eaee;
+        border-color: transparent;
+        padding-left: 22px;
+        padding-right: 16px;
+    }
+
+    body.light-mode .client-item:hover .client-name,
+    body.light-mode .client-item:focus-visible .client-name,
+    body.light-mode .client-item:active .client-name,
+    body.light-mode .client-item.is-active .client-name,
+    body.light-mode [data-pour-qui-item]:hover [data-pour-qui-title],
+    body.light-mode [data-pour-qui-item]:focus-visible [data-pour-qui-title],
+    body.light-mode [data-pour-qui-item]:active [data-pour-qui-title],
+    body.light-mode [data-pour-qui-item].is-active [data-pour-qui-title] {
+        color: #6a2531;
+    }
+
+    body.light-mode .client-item:hover .client-desc,
+    body.light-mode .client-item:focus-visible .client-desc,
+    body.light-mode .client-item:active .client-desc,
+    body.light-mode .client-item.is-active .client-desc,
+    body.light-mode [data-pour-qui-item]:hover [data-pour-qui-desc],
+    body.light-mode [data-pour-qui-item]:focus-visible [data-pour-qui-desc],
+    body.light-mode [data-pour-qui-item]:active [data-pour-qui-desc],
+    body.light-mode [data-pour-qui-item].is-active [data-pour-qui-desc] {
+        color: #1c1219;
+    }
+}
+
+
 @media (min-width: 992px) {
     .hero-presentation {
+        min-height: 100vh;
+        min-height: 100svh;
         padding: 120px 40px 85px;
     }
 
@@ -2572,6 +2687,7 @@ body.light-mode .feature-card {
         min-height: 460px;
         height: 55vh;
         max-height: 560px;
+        object-fit: cover;
     }
 
     .clients-section {
