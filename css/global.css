@@ -383,7 +383,6 @@ img {
 }
 
 /* ---------- 5. Bannières et sections communes ---------- */
-/* Bannière avec image : <section class="banniere banniere-xxx"> (l'image est définie dans le CSS de la page) */
 .banniere {
   position: relative;
   min-height: 520px;
