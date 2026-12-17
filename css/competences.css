@@ -1,50 +1,486 @@
-/* Image de la bannière (le reste de la bannière est dans global.css) */
-.banniere-competences .fond {
-  background-image: url('../img/bathroom.png');
+/* ==========================================================================
+   PAGE PRESTATIONS (competences.html) — alignée à l'identique sur W3C
+   Portée strictement limitée à body.page-prestations
+   ========================================================================== */
+
+body.page-prestations {
+  overflow-x: clip;
 }
 
-/* --- Grille tarifaire (table Bootstrap habillée) --- */
-.grille-tarifs {
+body.page-prestations [hidden] {
+  display: none !important;
+}
+
+body.page-prestations .container-jade {
+  max-width: 1140px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+body.page-prestations :focus-visible {
+  outline: 2px solid var(--jade-rose);
+  outline-offset: 3px;
+}
+
+body.page-prestations .skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 2000;
+  background: var(--jade-wine);
+  color: #f5efe6;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+body.page-prestations .skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- 1. Header & Menu mobile ---------- */
+body.page-prestations .navbar-principale {
+  min-height: 80px;
+  padding: 0 1.75rem;
+}
+
+body.page-prestations:has(#menu-mobile.ouvert) .navbar-principale {
+  transform: translateY(0);
+}
+
+body.page-prestations .navbar-principale .logo {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
+body.page-prestations .nav-right-actions {
+  gap: 1rem;
+}
+
+body.page-prestations .nav-cta {
+  height: 38px;
+  padding: 0 1.2rem;
+  border-radius: 15px !important;
+  border: 1px solid var(--jade-wine);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+body.page-prestations .nav-cta:hover {
+  border-color: var(--jade-action);
+}
+
+/* Burger 3 barres (identique à W3C) */
+body.page-prestations .burger {
+  width: 26px;
+  height: 18px;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 0;
+  transition: opacity 0.25s ease;
+}
+
+body.page-prestations .burger span {
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+body.page-prestations .burger.ouvert {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.page-prestations .burger.ouvert span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+body.page-prestations .burger.ouvert span:nth-child(2) {
+  opacity: 0;
+}
+
+body.page-prestations .burger.ouvert span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+@media (min-width: 992px) {
+  body.page-prestations .navbar-principale .nav-center-links {
+    gap: 1.85rem !important;
+  }
+
+  body.page-prestations .navbar-principale .nav-link {
+    padding: 0.45rem 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  body.page-prestations .navbar-principale .nav-link::after {
+    bottom: -2px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body.page-prestations .navbar-principale {
+    min-height: 68px;
+    padding: 0 1.25rem;
+  }
+
+  body.page-prestations .navbar-principale .logo {
+    height: 42px;
+  }
+
+  body.page-prestations .nav-right-actions {
+    gap: 0.85rem;
+  }
+
+  body.page-prestations .navbar-principale .nav-cta {
+    height: 34px;
+    padding: 0 1rem;
+    border-radius: 999px !important;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  body.page-prestations #menu-mobile {
+    padding: 0 1.5rem 2rem !important;
+  }
+
+  body.page-prestations #menu-mobile .bs-mobile-menu-header {
+    min-height: 68px !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  body.page-prestations #menu-mobile .bs-menu-logo img {
+    height: 42px !important;
+    max-width: none !important;
+  }
+
+  body.page-prestations #menu-mobile .bs-mobile-menu-login {
+    height: 34px !important;
+    padding: 0 1.05rem !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-size: 0.62rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+  }
+
+  body.page-prestations #menu-mobile .bs-mobile-menu-close {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1.5rem !important;
+  }
+
+  body.page-prestations #menu-mobile .titre {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    padding-bottom: 0.9rem;
+  }
+
+  body.page-prestations #menu-mobile li a {
+    padding: 1.05rem 0;
+    font-size: 1.65rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  :root[data-theme="light"] body.page-prestations #menu-mobile li.actif a,
+  :root[data-theme="light"] body.page-prestations #menu-mobile li a.active {
+    color: var(--jade-wine);
+  }
+}
+
+/* ---------- 2. Bannière Hero & Indicateur de scroll ---------- */
+body.page-prestations .banniere-competences {
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--jade-ink);
+}
+
+/* Donne la priorité à la suite hôtelière (rendu W3C), repli sur bathroom.png */
+body.page-prestations .banniere-competences .fond {
+  background-image: url('../img/Suite_hôtel_luxe.png'), url('../img/bathroom.png');
+  background-size: cover;
+  background-position: center;
+}
+
+body.page-prestations .banniere-competences .contenu {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8.5rem 1.5rem 4.25rem;
+}
+
+body.page-prestations .banniere-competences h1 {
+  margin: 1.25rem 0 0;
+  font-size: clamp(3rem, 6.5vw, 5.2rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--jade-cream);
+  text-align: left;
+}
+
+body.page-prestations .banniere-competences .description {
+  margin: 1.5rem 0 0;
+  max-width: 36rem;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--jade-grey);
+  text-align: left;
+}
+
+body.page-prestations .banniere-competences .scroll-indicator {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+body.page-prestations .scroll-pill {
+  width: 34px;
+  height: 54px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 239, 230, 0.45);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jade-cream);
+  transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] body.page-prestations .scroll-pill,
+body.page-prestations.light-mode .scroll-pill {
+  border-color: rgba(28, 18, 25, 0.35);
+}
+
+body.page-prestations .scroll-indicator:hover .scroll-pill {
+  border-color: var(--jade-rose);
+  color: var(--jade-rose);
+  transform: translateY(2px);
+}
+
+body.page-prestations .scroll-arrow {
+  font-size: 1rem;
+  font-weight: 300;
+  color: inherit;
+  animation: jadeScrollBounce 1.8s infinite ease-in-out;
+}
+
+@keyframes jadeScrollBounce {
+  0%, 100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.page-prestations .banniere-competences {
+    min-height: 500px;
+    padding: 0 0 1.75rem;
+  }
+
+  body.page-prestations .banniere-competences .contenu {
+    padding: 7.5rem 1.25rem 0;
+  }
+
+  body.page-prestations .banniere-competences .scroll-indicator {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    margin: 2rem auto 0;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* ---------- 3. Filtres, Grille tarifaire, Accordéons & Barre de devis ---------- */
+body.page-prestations .prestations-carte-section {
+  padding: 6rem 0;
+}
+
+body.page-prestations .prestations-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+body.page-prestations .prestation-filter-btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 15px;
+  border: 1px solid var(--jade-line);
+  background: transparent;
+  color: var(--jade-grey);
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+body.page-prestations .prestation-filter-btn:hover {
+  border-color: var(--jade-rose);
+  color: var(--jade-cream);
+}
+
+body.page-prestations .prestation-filter-btn.active {
+  background-color: var(--jade-wine);
+  border-color: var(--jade-wine);
+  color: #f5efe6;
+}
+
+body.page-prestations .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 2.25rem;
+}
+
+body.page-prestations .grille-tarifs {
   --bs-table-bg: transparent;
   --bs-table-color: var(--jade-grey);
   --bs-table-border-color: var(--jade-line);
-  --bs-table-hover-bg: rgba(255, 255, 255, 0.025);
-  --bs-table-hover-color: var(--jade-grey);
-  margin-top: 3rem;
-  margin-bottom: 0;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--jade-grey);
 }
 
-.grille-tarifs th {
-  padding: .9rem .4rem;
+body.page-prestations .grille-tarifs > thead > tr > th {
+  padding: 0.9rem 0.4rem;
+  background-color: transparent;
   border-top: 1px solid var(--jade-line);
-  font-size: .56rem;
+  border-bottom: 1px solid var(--jade-line);
+  box-shadow: none;
+  font-family: var(--font-body);
+  font-size: 0.56rem;
   font-weight: 500;
-  letter-spacing: .25em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--jade-rose);
+  text-align: left;
 }
 
-.grille-tarifs td {
-  padding: 1.4rem .4rem;
+body.page-prestations .grille-tarifs > thead > tr > th.text-end {
+  text-align: right;
+}
+
+body.page-prestations .grille-tarifs th.col-select,
+body.page-prestations .grille-tarifs td.col-select {
+  width: 52px;
+  text-align: center;
+}
+
+body.page-prestations .grille-tarifs > tbody > tr > td {
+  padding: 1.4rem 0.4rem;
+  background-color: transparent;
+  border-bottom: 1px solid var(--jade-line);
+  box-shadow: none;
   vertical-align: middle;
-  font-size: .8rem;
+  font-size: 0.8rem;
+  color: var(--jade-grey);
 }
 
-.grille-tarifs .nom {
+body.page-prestations .prestation-main-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+body.page-prestations .prestation-main-row:hover > td {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+:root[data-theme="light"] body.page-prestations .prestation-main-row:hover > td,
+body.page-prestations.light-mode .prestation-main-row:hover > td {
+  background-color: rgba(107, 36, 51, 0.035);
+}
+
+body.page-prestations .prestation-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--jade-plum);
+  background-color: var(--jade-ink);
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  vertical-align: middle;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.page-prestations .prestation-checkbox:hover {
+  border-color: var(--jade-rose);
+}
+
+body.page-prestations .prestation-checkbox:checked {
+  background-color: var(--jade-wine);
+  border-color: var(--jade-wine);
+}
+
+body.page-prestations .prestation-checkbox:checked::before {
+  content: '✓';
+  color: #f5efe6;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.page-prestations .grille-tarifs .nom {
   display: block;
   font-family: var(--font-heading);
   font-size: 1.4rem;
+  font-weight: 400;
   line-height: 1.2;
   color: var(--jade-cream);
 }
 
-.grille-tarifs .detail {
-  display: block;
-  font-size: .74rem;
-  color: var(--jade-grey);
+body.page-prestations .prestation-chevron {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--jade-rose);
+  transition: transform 0.25s ease;
 }
 
-.grille-tarifs .tarif {
+body.page-prestations .prestation-main-row.is-open .prestation-chevron {
+  transform: rotate(180deg);
+}
+
+body.page-prestations .grille-tarifs .detail {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--jade-grey);
+  margin-top: 0.15rem;
+}
+
+body.page-prestations .grille-tarifs .tarif {
   text-align: right;
   white-space: nowrap;
   font-family: var(--font-heading);
@@ -53,285 +489,541 @@
   color: var(--jade-rose);
 }
 
-/* --- Abonnements (cards Bootstrap) --- */
-.carte-forfait {
+/* Panneau de détail dépliable (conserve display: table-cell sur tous les écrans) */
+body.page-prestations .grille-tarifs > tbody > tr.prestation-detail-row > td {
+  padding: 0 0.4rem 1.25rem;
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+:root[data-theme="light"] body.page-prestations .grille-tarifs > tbody > tr.prestation-detail-row > td,
+body.page-prestations.light-mode .grille-tarifs > tbody > tr.prestation-detail-row > td {
+  background-color: rgba(107, 36, 51, 0.02);
+}
+
+body.page-prestations .prestation-detail-panel {
+  background: var(--jade-surface);
+  border: 1px solid var(--jade-line);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+body.page-prestations .prestation-detail-intro {
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--jade-cream);
+}
+
+body.page-prestations .prestation-detail-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--jade-grey);
+}
+
+body.page-prestations .prestation-detail-list strong {
+  color: var(--jade-cream);
+  font-weight: 500;
+}
+
+/* Barre de sélection pour devis groupé */
+body.page-prestations .selection-devis-bar {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--jade-surface);
+  border: 1px solid var(--jade-line);
+  border-radius: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+body.page-prestations .selection-devis-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+body.page-prestations .selection-devis-info strong {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--jade-cream);
+}
+
+body.page-prestations .selection-devis-info span {
+  font-size: 0.8rem;
+  color: var(--jade-grey);
+}
+
+body.page-prestations .btn-selection-devis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 1.4rem;
+  border-radius: 15px;
+  border: none;
+  background-color: var(--jade-wine);
+  color: #f5efe6;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, opacity 0.25s ease;
+}
+
+body.page-prestations .btn-selection-devis:hover:not(:disabled) {
+  background-color: var(--jade-action);
+}
+
+body.page-prestations .btn-selection-devis:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767.98px) {
+  body.page-prestations .grille-tarifs .nom {
+    font-size: 1.2rem;
+  }
+
+  body.page-prestations .prestation-detail-panel {
+    padding: 1rem 1.1rem;
+  }
+}
+
+/* ---------- 4. Forfaits & Abonnements annuels ---------- */
+body.page-prestations .forfaits-section {
+  padding: 6rem 0;
+  background-color: rgba(255, 255, 255, 0.025);
+  border-top: 1px solid var(--jade-line);
+  border-bottom: 1px solid var(--jade-line);
+}
+
+:root[data-theme="light"] body.page-prestations .forfaits-section,
+body.page-prestations.light-mode .forfaits-section {
+  background-color: rgba(107, 36, 51, 0.03);
+}
+
+body.page-prestations .forfaits-desc {
+  margin: 1rem auto 0;
+  max-width: 34rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--jade-grey);
+  text-align: center;
+}
+
+body.page-prestations .forfaits-grid {
+  margin-top: 3rem;
+}
+
+body.page-prestations .carte-forfait {
   --bs-card-bg: var(--jade-surface);
   --bs-card-border-color: var(--jade-line);
   --bs-card-border-radius: 1.5rem;
   --bs-card-spacer-y: 2rem;
   --bs-card-spacer-x: 1.9rem;
   --bs-card-color: var(--jade-cream);
+  position: relative;
 }
 
-.carte-forfait.mis-en-avant {
+body.page-prestations .carte-forfait .card-body {
+  padding: 2rem 1.9rem;
+}
+
+body.page-prestations .carte-forfait.mis-en-avant {
   --bs-card-bg: var(--jade-wine);
   --bs-card-border-color: var(--jade-wine);
 }
 
-.carte-forfait .sur-titre {
-  font-size: .56rem;
+body.page-prestations .carte-forfait .sur-titre {
+  display: block;
+  font-size: 0.56rem;
 }
 
-.carte-forfait.mis-en-avant .sur-titre {
-  color: rgba(245, 239, 230, 0.75);
+body.page-prestations .carte-forfait.mis-en-avant .sur-titre {
+  color: rgba(245, 239, 230, 0.78);
 }
 
-.carte-forfait .card-title {
-  margin: .8rem 0 .6rem;
+body.page-prestations .carte-forfait .card-title {
+  margin: 0.8rem 0 0.6rem;
   font-family: var(--font-heading);
   font-size: 2.3rem;
   font-weight: 500;
+  line-height: 1.1;
   color: var(--jade-cream);
 }
 
-.carte-forfait .prix {
+body.page-prestations .carte-forfait .prix {
   margin: 0;
   padding-bottom: 1.4rem;
   border-bottom: 1px solid var(--jade-line);
   font-family: var(--font-heading);
   font-size: 1.8rem;
+  font-weight: 400;
   color: var(--jade-cream);
 }
 
-.carte-forfait.mis-en-avant .prix {
+body.page-prestations .carte-forfait.mis-en-avant .prix {
   border-color: rgba(245, 239, 230, 0.2);
 }
 
-.carte-forfait .prix small {
+body.page-prestations .carte-forfait .prix small {
   font-family: var(--font-body);
-  font-size: .7rem;
+  font-size: 0.7rem;
   color: var(--jade-grey);
 }
 
-.carte-forfait.mis-en-avant .prix small {
-  color: rgba(245, 239, 230, 0.7);
+body.page-prestations .carte-forfait.mis-en-avant .prix small {
+  color: rgba(245, 239, 230, 0.78);
 }
 
-.badge-populaire {
+body.page-prestations .badge-populaire {
   position: absolute;
   top: 1.2rem;
   right: 1.2rem;
-  padding: .35rem .8rem;
-  background: var(--jade-cream);
-  color: var(--jade-ink);
-  font-size: .52rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: #f5efe6;
+  color: #1c1219;
+  font-size: 0.52rem;
   font-weight: 600;
-  letter-spacing: .2em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-.inclus {
+body.page-prestations .inclus {
   list-style: none;
   padding: 0;
   margin: 1.4rem 0 2rem;
 }
 
-.inclus li {
+body.page-prestations .inclus li {
   display: flex;
-  gap: .6rem;
-  padding: .3rem 0;
-  font-size: .82rem;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+  font-size: 0.82rem;
   color: var(--jade-cream);
   opacity: 0.88;
 }
 
-.inclus i {
+body.page-prestations .forfait-check {
   flex-shrink: 0;
   color: var(--jade-rose);
+  font-weight: 600;
 }
 
-.mis-en-avant .inclus i {
-  color: var(--jade-cream);
+body.page-prestations .carte-forfait.mis-en-avant,
+body.page-prestations .carte-forfait.mis-en-avant .card-title,
+body.page-prestations .carte-forfait.mis-en-avant .prix,
+body.page-prestations .carte-forfait.mis-en-avant .inclus li,
+body.page-prestations .carte-forfait.mis-en-avant .forfait-check {
+  color: #f5efe6;
 }
 
-.bouton-forfait {
+body.page-prestations .bouton-forfait {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .6rem;
+  gap: 0.6rem;
   height: 42px;
   padding: 0 1.25rem;
-  border-radius: 15px;
+  border-radius: 15px !important;
   border: 1px solid var(--jade-plum);
   color: var(--jade-cream);
-  font-size: .62rem;
-  letter-spacing: .2em;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: border-color .25s, background-color .25s, color .25s;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-.bouton-forfait:hover {
+body.page-prestations .bouton-forfait:hover {
   border-color: var(--jade-rose);
   color: var(--jade-cream);
 }
 
-.mis-en-avant .bouton-forfait {
-  border-color: var(--jade-cream);
-  background: var(--jade-cream);
-  color: var(--jade-ink);
+body.page-prestations .carte-forfait.mis-en-avant .bouton-forfait {
+  border-color: #f5efe6;
+  background: #f5efe6;
+  color: #1c1219 !important;
 }
 
-.mis-en-avant .bouton-forfait:hover {
+body.page-prestations .carte-forfait.mis-en-avant .bouton-forfait:hover {
   background: transparent;
-  color: var(--jade-cream);
+  color: #f5efe6 !important;
 }
 
-/* --- Nos équipes (présentation du personnel) --- */
-.roles {
+@media (min-width: 992px) {
+  body.page-prestations .carte-forfait.mis-en-avant {
+    transform: translateY(-0.75rem);
+  }
+}
+
+/* ---------- 5. Nos équipes ---------- */
+body.page-prestations .equipes-section {
+  padding: 6rem 0;
+}
+
+body.page-prestations .equipes-intro {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--jade-grey);
+}
+
+body.page-prestations .equipes-second {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--jade-grey);
+}
+
+body.page-prestations .roles {
   list-style: none;
   margin: 2rem 0 0;
   padding: 1.5rem 0 0;
   border-top: 1px solid var(--jade-line);
 }
 
-.role {
+body.page-prestations .role {
   display: flex;
+  align-items: flex-start;
   gap: 1rem;
   margin-bottom: 1.3rem;
 }
 
-.role i {
-  margin-top: .2rem;
+body.page-prestations .equipe-role-icon {
+  margin-top: 0.2rem;
   flex-shrink: 0;
-  font-size: 1.2rem;
   color: var(--jade-rose);
 }
 
-.role h3 {
+body.page-prestations .role h3 {
   margin: 0;
   font-family: var(--font-heading);
   font-size: 1.35rem;
+  font-weight: 500;
   line-height: 1.1;
   color: var(--jade-cream);
 }
 
-.role p {
-  margin: .3rem 0 0;
-  font-size: .85rem;
+body.page-prestations .role p {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
   line-height: 1.5;
   color: var(--jade-grey);
 }
 
-.image-arche {
+body.page-prestations .image-arche {
   display: block;
   width: 100%;
+  height: auto;
+  max-width: 480px;
+  margin: 0 auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 12rem 12rem 1.5rem 1.5rem;
 }
 
-@media (min-width: 992px) {
-  .carte-forfait.mis-en-avant {
-    transform: translateY(-.75rem);
-  }
-}
-
-@media (max-width: 767px) {
-  .grille-tarifs .nom {
-    font-size: 1.2rem;
-  }
-}
-
-/* Lisibilité de la carte mise en avant (Signature) sur fond pourpre en version claire */
-:root[data-theme="light"] .carte-forfait.mis-en-avant,
-:root[data-theme="light"] .carte-forfait.mis-en-avant .card-title,
-:root[data-theme="light"] .carte-forfait.mis-en-avant .prix,
-:root[data-theme="light"] .carte-forfait.mis-en-avant .inclus li,
-:root[data-theme="light"] .carte-forfait.mis-en-avant .inclus i {
-  color: #f5efe6;
-}
-
-:root[data-theme="light"] .carte-forfait.mis-en-avant .sur-titre,
-:root[data-theme="light"] .carte-forfait.mis-en-avant .prix small {
-  color: rgba(245, 239, 230, 0.78);
-}
-
-:root[data-theme="light"] .carte-forfait.mis-en-avant .badge-populaire {
-  background: #f5efe6;
-  color: #1c1219;
-}
-
-:root[data-theme="light"] .carte-forfait.mis-en-avant .bouton-forfait {
-  border-color: #f5efe6;
-  background: #f5efe6;
-  color: #1c1219;
-}
-
-:root[data-theme="light"] .carte-forfait.mis-en-avant .bouton-forfait:hover {
-  background: transparent;
-  color: #f5efe6;
-}
-
-/* ==========================================================================
-   ALIGNEMENT BOOTSTRAP (competences.html) SUR W3C
-   ========================================================================== */
-
-/* Forcer l'affichage des boutons de filtres sous "À la carte, sur mesure" */
-.filtre-prestations,
-.filtres-grille,
-#filtresPrestations,
-.toggle-group {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 0.5rem !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-    margin-top: 1.5rem !important;
-    margin-bottom: 1.75rem !important;
-}
-
-/* Afficher correctement le détail dépliable (ex. Rangements) sur mobile */
-.detail-prestation,
-.ligne-detail,
-.prestation-details,
-tr.detail-row td {
-    display: block !important;
-    width: 100% !important;
-    color: var(--jade-grey, #b1a9b1) !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-.detail-prestation.d-none,
-.ligne-detail.d-none,
-.prestation-details.d-none {
-    display: none !important;
-}
-
-/* Indicateur de scroll centré dans la bannière (identique à W3C) */
-.banniere-competences .scroll-indicator,
-.banniere-prestations .scroll-indicator {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    margin: 2rem auto 0;
-    width: 34px;
-    height: 54px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(245, 239, 230, 0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--jade-cream);
-    text-decoration: none;
-}
-
 @media (max-width: 767.98px) {
-    .banniere-competences,
-    .banniere-prestations {
-        min-height: 520px;
-        padding: 8rem 0 1.75rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-    }
+  body.page-prestations .image-arche {
+    max-width: 340px;
+    aspect-ratio: 10 / 11;
+    border-radius: 999px 999px 1.25rem 1.25rem;
+    object-position: center 35%;
+  }
+}
 
-    .banniere-competences .contenu,
-    .banniere-prestations .contenu {
-        padding-top: 0;
-        padding-bottom: 0;
-    }
+/* ---------- 6. Footer (aligné à l'identique sur W3C) ---------- */
+body.page-prestations footer.site-footer-bs {
+  background-color: var(--jade-ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 4.5rem 0 3rem;
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease;
+}
+
+:root[data-theme="light"] body.page-prestations footer.site-footer-bs,
+body.page-prestations.light-mode footer.site-footer-bs {
+  border-top-color: rgba(28, 18, 25, 0.1);
+}
+
+body.page-prestations footer .footer-tagline {
+  margin: 0 0 3.5rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--jade-cream);
+}
+
+body.page-prestations footer .footer-logo-link {
+  display: inline-block;
+}
+
+body.page-prestations footer .logo {
+  height: 70px;
+  width: auto;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+body.page-prestations footer .footer-brand-desc {
+  color: var(--jade-grey);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 400px;
+  margin-bottom: 0;
+}
+
+body.page-prestations footer .footer-heading {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--jade-rose);
+  text-transform: uppercase;
+}
+
+body.page-prestations footer .footer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+body.page-prestations footer .footer-link {
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--jade-grey);
+}
+
+body.page-prestations footer .footer-link:hover {
+  color: var(--jade-cream);
+}
+
+body.page-prestations footer .footer-contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+body.page-prestations footer .footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body.page-prestations footer .footer-icon {
+  flex-shrink: 0;
+  color: var(--jade-rose);
+}
+
+body.page-prestations footer .footer-bottom {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 12px;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: none;
+  color: rgba(245, 239, 230, 0.4);
+}
+
+:root[data-theme="light"] body.page-prestations footer .footer-bottom,
+body.page-prestations.light-mode footer .footer-bottom {
+  border-top-color: rgba(28, 18, 25, 0.1);
+  color: rgba(28, 18, 25, 0.55);
+}
+
+body.page-prestations footer .footer-right-tag {
+  text-transform: uppercase;
+}
+
+@media (min-width: 992px) {
+  body.page-prestations footer .footer-row-jade {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin: 0;
+  }
+
+  body.page-prestations footer .footer-row-jade > .footer-col-jade {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  body.page-prestations footer .footer-tagline,
+  body.page-prestations footer .footer-bottom {
+    text-align: left;
+  }
+
+  body.page-prestations footer .footer-nav-list,
+  body.page-prestations footer .footer-contact-items {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body.page-prestations footer.site-footer-bs {
+    padding-bottom: 4.75rem;
+  }
+
+  body.page-prestations footer .footer-row-jade {
+    gap: 40px;
+    margin: 0;
+  }
+
+  body.page-prestations footer .footer-col-jade {
+    padding: 0;
+  }
+
+  body.page-prestations footer .footer-contact-items {
+    align-items: center;
+  }
+
+  body.page-prestations footer .footer-contact-link {
+    justify-content: center;
+  }
+
+  /* Bouton flottant mobile de thème identique au format compact W3C */
+  body.page-prestations .mobile-theme-fab {
+    gap: 0.3rem !important;
+    padding: 4px !important;
+  }
+
+  body.page-prestations .mobile-theme-fab .theme-toggle-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  body.page-prestations .mobile-theme-fab .theme-toggle-icon img.theme-icon-img {
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
+
+/* ---------- 7. Suppression des overrides hérités incompatibles ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.page-prestations .scroll-arrow {
+    animation: none !important;
+  }
 }
