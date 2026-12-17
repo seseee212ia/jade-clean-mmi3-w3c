@@ -28,6 +28,7 @@ section .container,
   inset: 0;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 }
 
 .voile-horizontal {
@@ -183,7 +184,7 @@ section .container,
 /* Indicateur de scroll (identique à W3C) */
 .scroll-indicator {
   position: absolute;
-  bottom: 1.25rem;
+  bottom: 1.75rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
@@ -199,8 +200,13 @@ section .container,
   transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
 }
 
-.scroll-indicator i {
+.scroll-indicator i,
+.scroll-indicator svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1rem;
+  line-height: 1;
   animation: scrollBounce 1.8s infinite ease-in-out;
 }
 
@@ -212,10 +218,10 @@ section .container,
 
 @keyframes scrollBounce {
   0%, 100% {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
   }
   50% {
-    transform: translateY(5px);
+    transform: translateY(2px);
   }
 }
 
@@ -394,6 +400,7 @@ section .container,
   height: 100%;
   object-fit: cover;
   object-position: center center;
+  z-index: 0;
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -404,6 +411,7 @@ section .container,
 .carte-service .voile {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(to top, var(--jade-ink) 0%, hsla(310, 22%, 9%, 0.4) 50%, transparent 100%);
   transition: opacity .4s ease;
 }
@@ -473,7 +481,7 @@ section .container,
 @media (max-width: 767.98px) {
   #services .grille-services {
     grid-template-columns: 1fr !important;
-    grid-auto-rows: 380px !important;
+    grid-auto-rows: 280px !important;
   }
 
   #services .grille-services > div,
@@ -482,9 +490,9 @@ section .container,
   #services .carte-service {
     grid-column: 1 / -1 !important;
     width: 100% !important;
-    height: 380px !important;
-    min-height: 380px !important;
-    max-height: 380px !important;
+    height: 280px !important;
+    min-height: 280px !important;
+    max-height: 280px !important;
     aspect-ratio: auto !important;
   }
 
@@ -494,7 +502,16 @@ section .container,
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
-    object-position: center center !important;
+    object-position: center 45%;
+  }
+
+  #services .carte-service .voile {
+    background: linear-gradient(
+      to top,
+      rgba(28, 18, 25, 0.94) 0%,
+      rgba(28, 18, 25, 0.42) 48%,
+      transparent 82%
+    );
   }
 }
 
@@ -858,6 +875,20 @@ section .container,
     text-align: center;
   }
 
+.header .fond {
+    background-position: 62% center;
+    background-repeat: no-repeat;
+  }
+
+  .voile-horizontal {
+    background: linear-gradient(
+      180deg,
+      rgba(28, 18, 25, 0.82) 0%,
+      rgba(28, 18, 25, 0.65) 50%,
+      var(--jade-ink) 100%
+    );
+  }
+  
   .header .contenu {
     padding-top: 2.5rem;
     padding-bottom: 5rem;
@@ -897,6 +928,17 @@ section .container,
 }
 
 /* ---------- 9. Adaptations Mode Clair ---------- */
+@media (max-width: 991.98px) {
+  :root[data-theme="light"] .voile-horizontal {
+    background: linear-gradient(
+      180deg,
+      rgba(247, 244, 240, 0.86) 0%,
+      rgba(247, 244, 240, 0.72) 50%,
+      var(--jade-ink) 100%
+    );
+  }
+}
+
 :root[data-theme="light"] .chiffres-cles {
   background: #ffffff;
   border-bottom-color: rgba(28, 18, 25, 0.14);
