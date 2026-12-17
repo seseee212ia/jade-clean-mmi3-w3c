@@ -1462,13 +1462,16 @@ body.light-mode .stats-bar {
     display: block;
     width: 100%;
     height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
     aspect-ratio: 1 / 1;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-    border-radius: 1.35rem !important;
+    border-radius: 0 !important;
     object-fit: cover;
     object-position: center;
+    transform: scale(1.06);
 }
 
 .img-small::before,
