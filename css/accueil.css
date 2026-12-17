@@ -457,6 +457,8 @@ section .container,
   right: 0;
   z-index: 2;
   padding: 1.75rem;
+  color: #f5efe6;
+  line-height: 1.4;
 }
 
 .carte-service h3 {
