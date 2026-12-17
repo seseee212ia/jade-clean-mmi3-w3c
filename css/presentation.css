@@ -40,8 +40,9 @@ body.page-presentation .hero-presentation {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 150px 20px 85px 20px;
-  min-height: 100vh;
+  padding: 120px 20px 28px 20px;
+  min-height: 72vh;
+  min-height: 72svh;
   position: relative;
   background: linear-gradient(90deg, rgba(28, 18, 26, 0.95) 0%, rgba(28, 18, 26, 0.65) 50%, rgba(28, 18, 26, 0.1) 100%), url('../img/lobby.png');
   background-color: var(--bg-dark);
@@ -103,10 +104,13 @@ body.page-presentation .hero-presentation .hero-subtitle {
 
 /* Indicateur de scroll animé */
 body.page-presentation .scroll-indicator {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  margin: 1.75rem auto 0 auto;
+  display: flex;
+  justify-content: center;
   z-index: 10;
   text-decoration: none;
 }
@@ -300,21 +304,6 @@ body.page-presentation .client-item.mobile-open {
               transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
   overflow: hidden;
-}
-
-body.page-presentation .client-item::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 18%;
-  bottom: 18%;
-  width: 3px;
-  border-radius: 3px;
-  background-color: #C2707E;
-  opacity: 0;
-  transform: scaleY(0.35);
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.page-presentation .client-item-content {
@@ -640,6 +629,15 @@ body.page-presentation .footer-right-tag {
     min-height: 100vh;
   }
 
+  body.page-presentation .scroll-indicator {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    display: block;
+  }
+
   body.page-presentation .hero-presentation .hero-title {
     font-size: 3.3rem;
     max-width: 760px;
@@ -683,10 +681,6 @@ body.page-presentation .footer-right-tag {
     border-top: 1px solid var(--border-color);
     border-bottom: none;
     border-radius: 0 !important;
-  }
-
-  body.page-presentation .client-item::before {
-    display: none;
   }
 
   body.page-presentation .client-item-content {
@@ -1169,14 +1163,6 @@ body.page-presentation .footer-quote {
     }
 }
 
-/* Hero mobile raccourci (moins long sur téléphone) */
-@media (max-width: 767.98px) {
-    body.page-presentation .hero-presentation {
-        min-height: 72svh !important;
-        padding: 120px 20px 56px 20px !important;
-    }
-}
-
 /* Footer Bootstrap 100 % identique à celui de la version W3C */
 body.page-presentation footer,
 body.page-presentation .site-footer {
@@ -1296,25 +1282,6 @@ body.page-presentation .footer-bottom {
 body.page-presentation.light-mode .footer-bottom {
     border-top-color: rgba(28, 18, 25, 0.1) !important;
     color: rgba(28, 18, 25, 0.55) !important;
-}
-
-/* Mobile (< 768px) : flèche de scroll placée SOUS le texte (sans chevauchement) */
-@media (max-width: 767.98px) {
-    body.page-presentation .hero-presentation {
-        min-height: 72svh !important;
-        padding: 120px 20px 28px 20px !important;
-        justify-content: flex-end !important;
-    }
-
-    body.page-presentation .hero-presentation .scroll-indicator {
-        position: relative !important;
-        left: auto !important;
-        bottom: auto !important;
-        transform: none !important;
-        margin: 1.75rem auto 0 auto !important;
-        display: flex !important;
-        justify-content: center !important;
-    }
 }
 
 /* Typographie unifiée du footer en version mobile (Bootstrap) */
