@@ -2396,10 +2396,10 @@ body.light-mode .hero-presentation {
 .feature-img {
     display: block;
     width: 100%;
-    min-height: 0;
-    height: auto;
-    max-height: none;
-    object-fit: contain;
+    min-height: 340px;
+    height: 46vh;
+    max-height: 450px;
+    object-fit: cover;
     object-position: center;
     border-radius: 20px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
