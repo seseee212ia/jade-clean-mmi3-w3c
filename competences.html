@@ -7,7 +7,7 @@
   <link rel="icon" type="image/webp" href="img/jadeclean-logo.webp">
   <meta name="theme-color" content="#490009">
   <meta name="description"
-    content="Grilles de prestations, forfaits et abonnements annuels Jade Clean pour l’hôtellerie de prestige.">
+    content="Grilles de prestations, forfaits et abonnements mensuels ou annuels Jade Clean pour l’hôtellerie de prestige.">
   <title>Compétences &amp; tarifs – Jade Clean</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -397,21 +397,28 @@
     <section class="partie fond-clair forfaits-section" id="forfaits" aria-labelledby="forfaits-title">
       <div class="container container-jade">
         <div class="text-center reveal">
-          <p class="sur-titre justify-content-center"><span class="trait"></span>Forfaits &amp; abonnements annuels</p>
+          <p class="sur-titre justify-content-center"><span class="trait"></span>Forfaits &amp; abonnements</p>
           <h2 id="forfaits-title" class="titre-section">Choisissez votre <em>niveau d’exigence</em>.</h2>
-          <p class="texte forfaits-desc">Trois niveaux d’engagement, sans frais de dossier.</p>
+          <p class="texte forfaits-desc">Au mois sans engagement, ou à l’année avec 10 % de remise. Sans frais de dossier.</p>
+          <div class="bascule-abonnement" role="group" aria-label="Type d’abonnement">
+            <button type="button" class="bascule-btn active" data-billing="annuel" aria-pressed="true">Annuel <span>-10 %</span></button>
+            <button type="button" class="bascule-btn" data-billing="mensuel" aria-pressed="false">Mensuel</button>
+          </div>
         </div>
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 forfaits-grid">
           <div class="col">
             <article class="card h-100 carte-forfait reveal">
               <div class="card-body d-flex flex-column">
-                <span class="sur-titre">Entretien quotidien</span>
+                <span class="sur-titre">Parties communes</span>
                 <h3 class="card-title">Essentiel</h3>
-                <p class="prix">1 890 € <small>/ mois</small></p>
+                <p class="prix p-annuel">890 € <small>HT / mois</small></p>
+                <p class="note-prix p-annuel">Engagement 12 mois, soit 10 680 € HT / an</p>
+                <p class="prix p-mensuel">990 € <small>HT / mois</small></p>
+                <p class="note-prix p-mensuel">Sans engagement, résiliable chaque mois</p>
                 <ul class="inclus">
-                  <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Nettoyage quotidien des chambres</li>
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Parties communes et couloirs</li>
+                  <li><span class="forfait-check" aria-hidden="true">&#10003;</span>30 h d’intervention incluses par mois</li>
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Entretien des sanitaires</li>
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Équipe dédiée 6j/7</li>
                 </ul>
@@ -427,9 +434,13 @@
               <div class="card-body d-flex flex-column">
                 <span class="sur-titre">Excellence hôtelière</span>
                 <h3 class="card-title">Signature</h3>
-                <p class="prix">3 450 € <small>/ mois</small></p>
+                <p class="prix p-annuel">1 690 € <small>HT / mois</small></p>
+                <p class="note-prix p-annuel">Engagement 12 mois, soit 20 280 € HT / an</p>
+                <p class="prix p-mensuel">1 890 € <small>HT / mois</small></p>
+                <p class="note-prix p-mensuel">Sans engagement, résiliable chaque mois</p>
                 <ul class="inclus">
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Tout le forfait Essentiel</li>
+                  <li><span class="forfait-check" aria-hidden="true">&#10003;</span>60 h d’intervention incluses par mois</li>
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Remise à blanc après chaque départ</li>
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Traitement des textiles délicats</li>
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Rangements et dressings</li>
@@ -446,9 +457,13 @@
               <div class="card-body d-flex flex-column">
                 <span class="sur-titre">Exigence 5 étoiles</span>
                 <h3 class="card-title">Prestige</h3>
-                <p class="prix">Sur mesure</p>
+                <p class="prix p-annuel"><span class="des">dès</span> 2 690 € <small>HT / mois</small></p>
+                <p class="note-prix p-annuel">Engagement 12 mois, tarif final sur devis</p>
+                <p class="prix p-mensuel"><span class="des">dès</span> 2 990 € <small>HT / mois</small></p>
+                <p class="note-prix p-mensuel">Sans engagement, tarif final sur devis</p>
                 <ul class="inclus">
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Tout le forfait Signature</li>
+                  <li><span class="forfait-check" aria-hidden="true">&#10003;</span>90 h d’intervention incluses par mois</li>
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Vitres et surfaces vitrées</li>
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Astreinte urgence 24h/24</li>
                   <li><span class="forfait-check" aria-hidden="true">&#10003;</span>Contrôle qualité mensuel</li>
@@ -591,6 +606,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/global.js"></script>
   <script src="js/competences.js"></script>
+  <script src="js/abonnements.js"></script>
 </body>
 
 </html>

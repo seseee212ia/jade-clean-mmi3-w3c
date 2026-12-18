@@ -147,26 +147,7 @@
   </section> -->
 
   <!----------PRÉSENTATION-------------->
-  <section class="pb-5 pb-lg-6" id="manifeste">
-    <div class="chiffres-cles">
-      <div class="container">
-        <div class="grille-chiffres">
-          <div class="chiffre">
-            <div class="valeur">&lt; 2h</div>
-            <div class="label">Prise en charge des urgences</div>
-          </div>
-          <div class="chiffre">
-            <div class="valeur">7j/7</div>
-            <div class="label">Équipes mobilisables</div>
-          </div>
-          <div class="chiffre">
-            <div class="valeur">100 %</div>
-            <div class="label">Interventions contrôlées</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
+  <section class="pt-5 pt-lg-6" id="manifeste">
     <div class="container py-5">
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
@@ -175,7 +156,7 @@
             <div class="image-secondaire">
               <img src="img/linen.png" alt="Linge de lit impeccable">
             </div>
-            <span class="badge-manifeste">Depuis notre première mission</span>
+            <span class="badge-manifeste">Après notre passage</span>
           </div>
         </div>
 
@@ -183,7 +164,7 @@
           <div class="reveal reveal-d1">
             <p class="sur-titre">
               <span class="trait"></span>
-              La maison
+              Qui sommes-nous
             </p>
             <h2 class="titre-section">
               Le soin invisible qui fait les <em>grands séjours</em>.
@@ -199,8 +180,27 @@
               <span class="rond">
                 <i class="bi bi-arrow-right"></i>
               </span>
-              Découvrir la maison
+              Découvrez-nous
             </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chiffres-cles">
+      <div class="container">
+        <div class="grille-chiffres">
+          <div class="chiffre">
+            <div class="valeur">&lt; 2h</div>
+            <div class="label">Prise en charge des urgences</div>
+          </div>
+          <div class="chiffre">
+            <div class="valeur">7j/7</div>
+            <div class="label">Équipes mobilisables</div>
+          </div>
+          <div class="chiffre">
+            <div class="valeur">100 %</div>
+            <div class="label">Interventions contrôlées</div>
           </div>
         </div>
       </div>
@@ -324,25 +324,34 @@
       <div class="text-center mx-auto max-w-2xl reveal">
         <p class="sur-titre justify-content-center">
           <span class="trait"></span>
-          Abonnements annuels
+          Abonnements
         </p>
         <h2 class="titre-section">
           Trois niveaux <em>d'engagement</em>.
         </h2>
         <p class="texte-section mx-auto">
-          Des abonnements annuels clairs, sans frais de dossier.
+          Au mois sans engagement, ou à l’année avec 10 % de remise. Sans frais de dossier.
         </p>
+        <div class="bascule-abonnement" role="group" aria-label="Type d’abonnement">
+          <button type="button" class="bascule-btn active" data-billing="annuel" aria-pressed="true">Annuel <span>-10 %</span></button>
+          <button type="button" class="bascule-btn" data-billing="mensuel" aria-pressed="false">Mensuel</button>
+        </div>
       </div>
 
       <div class="row g-4 mt-4 forfaits-slider" id="forfaitsSlider">
         <div class="col-md-4">
           <div class="reveal h-100">
             <a href="contact.html#forfaits" class="carte-forfait">
-              <span class="sur-titre-carte">Entretien quotidien</span>
+              <span class="sur-titre-carte">Parties communes</span>
               <h3>Essentiel</h3>
-              <div class="prix">
-                1 890 € <span class="periode">/ mois</span>
+              <div class="prix p-annuel">
+                890 € <span class="periode">HT / mois</span>
               </div>
+              <p class="note-prix p-annuel">Engagement 12 mois, soit 10 680 € HT / an</p>
+              <div class="prix p-mensuel">
+                990 € <span class="periode">HT / mois</span>
+              </div>
+              <p class="note-prix p-mensuel">Sans engagement, résiliable chaque mois</p>
               <div class="lien-carte">
                 Demander un devis
                 <i class="bi bi-arrow-right"></i>
@@ -356,9 +365,14 @@
             <a href="contact.html#forfaits" class="carte-forfait vedette">
               <span class="sur-titre-carte">Le plus choisi</span>
               <h3>Signature</h3>
-              <div class="prix">
-                3 450 € <span class="periode">/ mois</span>
+              <div class="prix p-annuel">
+                1 690 € <span class="periode">HT / mois</span>
               </div>
+              <p class="note-prix p-annuel">Engagement 12 mois, soit 20 280 € HT / an</p>
+              <div class="prix p-mensuel">
+                1 890 € <span class="periode">HT / mois</span>
+              </div>
+              <p class="note-prix p-mensuel">Sans engagement, résiliable chaque mois</p>
               <div class="lien-carte">
                 Demander un devis
                 <i class="bi bi-arrow-right"></i>
@@ -372,9 +386,14 @@
             <a href="contact.html#forfaits" class="carte-forfait">
               <span class="sur-titre-carte">Exigence 5 étoiles</span>
               <h3>Prestige</h3>
-              <div class="prix">
-                Sur mesure
+              <div class="prix p-annuel">
+                <span class="des">dès</span> 2 690 € <span class="periode">HT / mois</span>
               </div>
+              <p class="note-prix p-annuel">Engagement 12 mois, tarif final sur devis</p>
+              <div class="prix p-mensuel">
+                <span class="des">dès</span> 2 990 € <span class="periode">HT / mois</span>
+              </div>
+              <p class="note-prix p-mensuel">Sans engagement, tarif final sur devis</p>
               <div class="lien-carte">
                 Demander un devis
                 <i class="bi bi-arrow-right"></i>
@@ -480,5 +499,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/global.js"></script>
   <script src="js/accueil.js"></script>
+  <script src="js/abonnements.js"></script>
 </body>
 </html>

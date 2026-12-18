@@ -16,6 +16,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/espace-interne.css">
   <link rel="stylesheet" href="css/espace-client.css">
 </head>
 
@@ -79,209 +80,97 @@
     </div>
   </nav>
 
-  <section class="banniere">
-
-    <div class="container position-relative contenu">
-      <div class="reveal">
-        <p class="sur-titre">
-          <span>05</span>
-          <span class="trait"></span>
-          Espace Client
-        </p>
-        <h1>Bonjour, <em id="client-name-bs">Hôtel Le Prestige</em></h1>
-        <p class="description">
-          Voici l'activité de votre établissement.
-        </p>
-        <p class="statut-connexion mb-0 mt-3" id="infoUtilisateur">
-          Connecté · 
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <main class="py-5">
-    <div class="container max-w-7xl">
-
-      <div class="onglets mb-4" role="tablist" aria-label="Navigation espace client">
-        <button type="button" class="onglet actif" data-panneau="panneauTableau">
-          Aperçu
-        </button>
-        <button type="button" class="onglet" data-panneau="panneauPrestations">
-          Prestations
-        </button>
-        <button type="button" class="onglet" data-panneau="panneauDevis">
-          Devis <span class="badge-onglet" id="badgeDevis">2</span>
-        </button>
-        <button type="button" class="onglet" data-panneau="panneauContrats">
-          Contrats
-        </button>
-        <button type="button" class="onglet" data-panneau="panneauFactures">
-          Factures <span class="badge-onglet" id="badgeFactures">2</span>
-        </button>
-        <button type="button" class="onglet" data-panneau="panneauRapports">
-          Rapports <span class="badge-onglet" id="badgeRapports">1</span>
-        </button>
+  <main class="page-interne page-client">
+    <div class="container">
+      <div class="entete-espace">
+        <p class="sur-titre-espace">Espace client Jade Clean</p>
+        <h1 class="bonjour-client">Bonjour, <em id="client-name-bs">Hôtel Le Prestige</em></h1>
+        <p class="bonjour">Suivez vos interventions, validez vos devis et réglez vos factures depuis un seul espace.</p>
+        <p class="statut-connexion-interne mt-2 mb-0" id="infoUtilisateur">Connecté</p>
       </div>
 
-      <div class="panneau actif" id="panneauTableau">
-        <div class="bloc-a-faire mb-5" id="blocAFaire">
-          <h2 class="font-heading h3 text-jade-cream mb-3">À faire</h2>
-          <div class="d-flex flex-column gap-2" id="listeAFaire">
-            <button type="button" class="ligne-a-faire" data-cible-onglet="panneauDevis" id="actionDevis">
-              <span class="texte-a-faire" id="texteActionDevis">devis à valider</span>
-              <span class="ouvrir-a-faire">OUVRIR</span>
-            </button>
-            <button type="button" class="ligne-a-faire" data-cible-onglet="panneauRapports" id="actionRapports">
-              <span class="texte-a-faire" id="texteActionRapports">rapport à consulter</span>
-              <span class="ouvrir-a-faire">OUVRIR</span>
-            </button>
-            <button type="button" class="ligne-a-faire" data-cible-onglet="panneauFactures" id="actionFactures">
-              <span class="texte-a-faire" id="texteActionFactures">factures à régler</span>
-              <span class="ouvrir-a-faire">OUVRIR</span>
-            </button>
+      <!-- Onglets : composant Tab de Bootstrap, comme l'espace interne -->
+      <ul class="nav onglets" id="ongletsClient" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="btn-apercu" data-bs-toggle="tab" data-bs-target="#onglet-apercu" type="button" role="tab" aria-controls="onglet-apercu" aria-selected="true">Aperçu</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="btn-prestations" data-bs-toggle="tab" data-bs-target="#onglet-prestations" type="button" role="tab" aria-controls="onglet-prestations" aria-selected="false">Prestations</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="btn-devis" data-bs-toggle="tab" data-bs-target="#onglet-devis" type="button" role="tab" aria-controls="onglet-devis" aria-selected="false">Devis <span class="badge-onglet" id="badgeDevis"></span></button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="btn-contrats" data-bs-toggle="tab" data-bs-target="#onglet-contrats" type="button" role="tab" aria-controls="onglet-contrats" aria-selected="false">Contrats</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="btn-factures" data-bs-toggle="tab" data-bs-target="#onglet-factures" type="button" role="tab" aria-controls="onglet-factures" aria-selected="false">Factures <span class="badge-onglet" id="badgeFactures"></span></button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="btn-rapports" data-bs-toggle="tab" data-bs-target="#onglet-rapports" type="button" role="tab" aria-controls="onglet-rapports" aria-selected="false">Rapports <span class="badge-onglet" id="badgeRapports"></span></button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="onglet-apercu" role="tabpanel" aria-labelledby="btn-apercu" tabindex="0">
+          <div class="row g-3 g-lg-4" id="indicateurs"></div>
+          <div class="carte-espace mt-5 d-none" id="blocAFaire">
+            <h2 class="titre-carte mb-3">À faire en priorité</h2>
+            <div class="d-flex flex-column gap-2" id="listeAFaire"></div>
+          </div>
+          <div class="carte-espace mt-4">
+            <h2 class="titre-carte">Prochaines interventions</h2>
+            <p class="texte-carte mt-1">Prestations confirmées et programmées dans votre établissement.</p>
+            <div id="listeProchaines"></div>
           </div>
         </div>
 
-        <div class="row g-3 mb-5">
-          <div class="col-6 col-lg-3">
-            <div class="stat-carte">
-              <div class="stat-valeur" id="statPlanifiee">4</div>
-              <div class="stat-libelle">À venir</div>
+        <div class="tab-pane fade" id="onglet-prestations" role="tabpanel" aria-labelledby="btn-prestations" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <h2 class="titre-carte">Suivi des prestations</h2>
+            <div class="toggle-group mb-0" id="filtresPrestations">
+              <button type="button" class="toggle-btn active" data-filtre="a_venir">À venir</button>
+              <button type="button" class="toggle-btn" data-filtre="en_cours">En cours</button>
+              <button type="button" class="toggle-btn" data-filtre="passees">Passées</button>
             </div>
           </div>
-          <div class="col-6 col-lg-3">
-            <div class="stat-carte">
-              <div class="stat-valeur text-jade-rose" id="statDemandee">1</div>
-              <div class="stat-libelle">Demandes</div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3">
-            <div class="stat-carte">
-              <div class="stat-valeur" id="statEnCours">1</div>
-              <div class="stat-libelle">En cours</div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3">
-            <div class="stat-carte">
-              <div class="stat-valeur" id="statTerminee">2</div>
-              <div class="stat-libelle">Terminées</div>
-            </div>
-          </div>
+          <div id="listeHistorique"></div>
         </div>
 
-        <div>
-          <div class="mb-4">
-            <h2 class="font-heading h3 text-jade-cream mb-1">Prochaines interventions</h2>
-            <p class="text-jade-grey small mb-0">Prestations confirmées et programmées dans votre établissement.</p>
-          </div>
-
-          <div class="d-flex flex-column gap-2" id="listeProchaines"></div>
-        </div>
-      </div>
-
-      <div class="panneau" id="panneauPrestations">
-        <div>
-          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-3">
-            <h2 class="font-heading h4 text-jade-cream mb-0">Suivi des prestations</h2>
-            <div class="groupe-filtres">
-              <button type="button" class="btn-filtre actif" data-filtre="a_venir">À venir</button>
-              <button type="button" class="btn-filtre" data-filtre="en_cours">En cours</button>
-              <button type="button" class="btn-filtre" data-filtre="passees">Passées</button>
-            </div>
-          </div>
-
-          <div id="listeHistorique" class="d-flex flex-column gap-2"></div>
-        </div>
-      </div>
-
-      <div class="panneau" id="panneauDevis">
-        <div>
-          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+        <div class="tab-pane fade" id="onglet-devis" role="tabpanel" aria-labelledby="btn-devis" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
             <div>
-              <h2 class="font-heading h4 text-jade-cream mb-1">Vos propositions tarifaires</h2>
-              <p class="text-jade-grey small mb-0">Vos demandes de chiffrage et devis en attente de validation.</p>
+              <h2 class="titre-carte">Vos propositions tarifaires</h2>
+              <p class="texte-carte mt-1">Les devis à valider apparaissent en premier.</p>
             </div>
-            <a href="contact.html?besoin=Abonnement" class="bouton-primaire">
-              <i class="bi bi-plus-lg"></i> Demander un devis
-            </a>
+            <a href="contact.html?besoin=Abonnement" class="bouton-principal"><i class="bi bi-plus-lg"></i> Demander un devis</a>
           </div>
+          <div id="listeDevis"></div>
+        </div>
 
-          <div class="d-flex flex-column gap-3" id="listeDevis"></div>
+        <div class="tab-pane fade" id="onglet-contrats" role="tabpanel" aria-labelledby="btn-contrats" tabindex="0">
+          <h2 class="titre-carte mb-3">Votre abonnement</h2>
+          <div id="listeContrats"></div>
+          <h2 class="titre-carte mt-5 mb-1">Nos formules</h2>
+          <p class="texte-carte mt-1 mb-3">Mensuel sans engagement, ou annuel avec engagement de 12 mois et 10 % de remise.</p>
+          <div class="row g-3" id="listeFormules"></div>
+        </div>
+
+        <div class="tab-pane fade" id="onglet-factures" role="tabpanel" aria-labelledby="btn-factures" tabindex="0">
+          <div id="resteARegler"></div>
+          <div id="listeFactures"></div>
+        </div>
+
+        <div class="tab-pane fade" id="onglet-rapports" role="tabpanel" aria-labelledby="btn-rapports" tabindex="0">
+          <h2 class="titre-carte">Comptes rendus qualité</h2>
+          <p class="texte-carte mt-1 mb-3">Un rapport est publié après chaque intervention.</p>
+          <div id="listeRapports"></div>
         </div>
       </div>
-
-      <div class="panneau" id="panneauContrats">
-        <div>
-          <div class="mb-4">
-            <h2 class="font-heading h4 text-jade-cream mb-1">Vos contrats actifs</h2>
-            <p class="text-jade-grey small mb-0">Vos abonnements annuels et conditions d'intervention.</p>
-          </div>
-
-          <div class="d-flex flex-column gap-3">
-            <div class="carte-prestation">
-              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
-                <div>
-                  <span class="text-jade-grey small text-uppercase tracking-wider">CTR-2026-008</span>
-                  <h3 class="titre-prestation mt-1">Abonnement Annuel — Forfait Signature</h3>
-                </div>
-                <span class="badge-statut valide">Actif</span>
-              </div>
-              <div class="prix">
-                3 450 € <span class="periode">/ mois</span>
-              </div>
-              <div class="mt-2 text-jade-grey small">
-                <i class="bi bi-calendar3 me-1 text-jade-rose"></i> Émis le 01 janvier 2026 · Échéance : 31 décembre 2026
-              </div>
-              <div class="resume-doc mt-3">
-                Prestations 6j/7 · Chambres, suites et parties communes · Référent dédié.
-              </div>
-            </div>
-
-            <div class="carte-prestation">
-              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
-                <div>
-                  <span class="text-jade-grey small text-uppercase tracking-wider">CTR-2025-012</span>
-                  <h3 class="titre-prestation mt-1">Avenant — Entretien Spécifique Terrasses & Spas</h3>
-                </div>
-                <span class="badge-statut archive">Terminé</span>
-              </div>
-              <div class="prix">
-                1 200 € <span class="periode">/ mois</span>
-              </div>
-              <div class="mt-2 text-jade-grey small">
-                <i class="bi bi-calendar3 me-1 text-jade-rose"></i> Émis le 01 juin 2025 · Échéance : 30 septembre 2025
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panneau" id="panneauFactures">
-        <div>
-          <div class="mb-4">
-            <h2 class="font-heading h4 text-jade-cream mb-1">Vos factures</h2>
-            <p class="text-jade-grey small mb-0">Relevés mensuels et échéances de paiement.</p>
-          </div>
-
-          <div class="d-flex flex-column gap-3" id="listeFactures"></div>
-        </div>
-      </div>
-
-      <div class="panneau" id="panneauRapports">
-        <div>
-          <div class="mb-4">
-            <h2 class="font-heading h4 text-jade-cream mb-1">Comptes rendus qualité</h2>
-            <p class="text-jade-grey small mb-0">Audits de conformité après intervention.</p>
-          </div>
-
-          <div class="d-flex flex-column gap-3" id="listeRapports"></div>
-        </div>
-      </div>
-
     </div>
   </main>
 
-  <button type="button" class="bouton-primaire btn-demande-flottant" data-bs-toggle="modal" data-bs-target="#modalDemande">
+  <button type="button" class="bouton-principal btn-demande-flottant" data-bs-toggle="modal" data-bs-target="#modalDemande">
     <i class="bi bi-plus-lg"></i> Demander une prestation
   </button>
 
@@ -338,7 +227,7 @@
                 placeholder="Contraintes d'accès, horaires..."></textarea>
             </div>
 
-            <button type="submit" class="bouton-primaire w-100" style="height: 48px;">
+            <button type="submit" class="bouton-principal w-100" style="height: 48px;">
               Envoyer la demande
             </button>
           </form>
