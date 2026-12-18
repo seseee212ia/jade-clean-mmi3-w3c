@@ -92,7 +92,7 @@
                     <div class="admin-card">
                         <h2>Pilotage de l’espace interne</h2>
                         <p>
-                            Traitez les demandes de devis en prestation régulière (contrat annuel) ou ponctuelle, gérez
+                            Traitez les demandes de devis en prestation régulière (abonnement) ou ponctuelle, gérez
                             les profils des établissements clients, affectez les agents disponibles, planifiez et
                             confirmez les interventions puis établissez les contrats et factures synchronisés avec
                             l’espace client.
@@ -150,10 +150,9 @@
                         <div class="admin-field">
                             <label for="clientFormulaSelect">Type de prestation</label>
                             <select id="clientFormulaSelect" class="admin-select-full">
-                                <option value="Essentiel">Contrat annuel — Essentiel (1 890 € HT / mois)</option>
-                                <option value="Signature" selected>Contrat annuel — Signature (3 450 € HT / mois)
-                                </option>
-                                <option value="Prestige">Contrat annuel — Prestige (Sur mesure)</option>
+                                <option value="Essentiel">Abonnement Essentiel (dès 890 € HT / mois)</option>
+                                <option value="Signature" selected>Abonnement Signature (dès 1 690 € HT / mois)</option>
+                                <option value="Prestige">Abonnement Prestige (dès 2 690 € HT / mois, sur devis)</option>
                                 <option value="Prestation ponctuelle">Prestation ponctuelle à la carte</option>
                             </select>
                         </div>
@@ -261,7 +260,7 @@
                 </div>
 
                 <form id="adminContractForm" class="admin-form-card" hidden>
-                    <h2 class="admin-form-title">Établir un contrat d’abonnement annuel</h2>
+                    <h2 class="admin-form-title">Établir un contrat d’abonnement</h2>
                     <div class="admin-form-grid">
                         <div class="admin-field">
                             <label for="ctrClientSelect">Établissement client</label>
@@ -270,9 +269,16 @@
                         <div class="admin-field">
                             <label for="ctrFormulaSelect">Formule d’abonnement</label>
                             <select id="ctrFormulaSelect" class="admin-select-full">
-                                <option value="Essentiel|1890">Essentiel — 1 890 € HT / mois</option>
-                                <option value="Signature|3450" selected>Signature — 3 450 € HT / mois</option>
-                                <option value="Prestige|5200">Prestige — 5 200 € HT / mois</option>
+                                <optgroup label="Annuel (engagement 12 mois, -10 %)">
+                                    <option value="Essentiel annuel|890">Essentiel — 890 € HT / mois</option>
+                                    <option value="Signature annuel|1690" selected>Signature — 1 690 € HT / mois</option>
+                                    <option value="Prestige annuel|2690">Prestige — dès 2 690 € HT / mois</option>
+                                </optgroup>
+                                <optgroup label="Mensuel (sans engagement)">
+                                    <option value="Essentiel mensuel|990">Essentiel — 990 € HT / mois</option>
+                                    <option value="Signature mensuel|1890">Signature — 1 890 € HT / mois</option>
+                                    <option value="Prestige mensuel|2990">Prestige — dès 2 990 € HT / mois</option>
+                                </optgroup>
                             </select>
                         </div>
                         <div class="admin-field">
@@ -280,7 +286,7 @@
                             <input type="date" id="ctrStartDate" value="2026-12-01" required>
                         </div>
                         <div class="admin-field">
-                            <label for="ctrEndDate">Date d’échéance annuelle</label>
+                            <label for="ctrEndDate">Date d’échéance</label>
                             <input type="date" id="ctrEndDate" value="2027-12-01" required>
                         </div>
                     </div>
@@ -300,11 +306,11 @@
                         <div class="admin-field">
                             <label for="invLabelInput">Libellé de la prestation / abonnement</label>
                             <input type="text" id="invLabelInput" required
-                                placeholder="Ex. : Abonnement Signature — Décembre 2026">
+                                placeholder="Ex. : Abonnement annuel Signature — Décembre 2026">
                         </div>
                         <div class="admin-field">
                             <label for="invAmountInput">Montant HT (€)</label>
-                            <input type="number" id="invAmountInput" min="1" step="1" required placeholder="3450">
+                            <input type="number" id="invAmountInput" min="1" step="1" required placeholder="1690">
                         </div>
                         <div class="admin-field">
                             <label for="invDueInput">Échéance de règlement</label>

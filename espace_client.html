@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
-<body>
+<body class="page-client">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
         <div class="logo-container">
@@ -38,18 +38,20 @@
         </div>
     </header>
 
-    <main id="contenu" class="client-main">
-        <div class="page-section">
-            <div class="subtitle_wrapper">
+    <main id="contenu" class="admin-main client-main">
+        <div class="admin-container">
+            <div class="admin-header">
+                <div class="subtitle_wrapper">
                     <span class="number">05</span>
                     <span class="line"></span>
                     <span class="text">ESPACE CLIENT</span>
                 </div>
-            <h1 class="section-title">Bonjour, <span id="client-name">Hôtel</span></h1>
-            <p class="lead">Voici l’activité de votre établissement.</p>
-            <p class="live" id="live" role="status" aria-live="polite"></p>
-            <nav class="tabs" id="tabs" aria-label="Sections de l’espace client"></nav>
-            <div class="view" id="view"></div>
+                <h1 class="admin-title client-hello">Bonjour, <span id="client-name">Hôtel</span></h1>
+                <p class="admin-subtitle">Suivez vos interventions, validez vos devis et réglez vos factures depuis un seul espace.</p>
+                <p class="admin-session-status" id="live" role="status" aria-live="polite"></p>
+            </div>
+            <nav class="admin-tabs" id="tabs" aria-label="Sections de l’espace client"></nav>
+            <div class="client-view" id="view"></div>
         </div>
         <button type="button" class="btn-pill cta-fixed" id="ask"><span aria-hidden="true">+</span> Demander une prestation</button>
     </main>

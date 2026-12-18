@@ -209,7 +209,29 @@
             </div>
         </section>
 
-        <!-- Stats bar -->
+        <!-- Section presentation -->
+        <section id="presentation" class="about-section">
+            <div class="about-images">
+                <div class="img-tall">
+                    <img src="images/Lobby_hôtel_prestige.png" alt="Lobby d'hôtel de luxe - Jade Clean">
+                    <div class="badge-mission">APRÈS NOTRE PASSAGE</div>
+                </div>
+                <div class="img-small">
+                    <img src="images/linge-soyeux.png" alt="Linge de maison soyeux - Jade Clean">
+                </div>
+            </div>
+            <div class="about-text">
+                <span class="section-tag">QUI SOMMES-NOUS</span>
+                <h2>Le soin invisible qui fait les <span>grands séjours.</span></h2>
+                <p>Jade Clean intervient avec discrétion absolue, tenue impeccable, gestes précis.</p>
+                <p>Chaque prestation est contrôlée et documentée, pour que vos clients retrouvent la même perfection, chambre après chambre.</p>
+                <a href="presentation.html" class="text-link">
+                    <span class="arrow-circle">→</span> DÉCOUVREZ-NOUS
+                </a>
+            </div>
+        </section>
+
+        <!-- Chiffres clés -->
         <div class="stats-bar">
             <div class="stat-item">
                 <span class="stat-number">&lt;2h</span>
@@ -224,28 +246,6 @@
                 <span class="stat-label">Interventions contrôlées</span>
             </div>
         </div>
-
-        <!-- Section presentation -->
-        <section id="presentation" class="about-section">
-            <div class="about-images">
-                <div class="img-tall">
-                    <img src="images/Lobby_hôtel_prestige.png" alt="Lobby d'hôtel de luxe - Jade Clean">
-                    <div class="badge-mission">DEPUIS NOTRE PREMIÈRE MISSION</div>
-                </div>
-                <div class="img-small">
-                    <img src="images/linge-soyeux.png" alt="Linge de maison soyeux - Jade Clean">
-                </div>
-            </div>
-            <div class="about-text">
-                <span class="section-tag">LA MAISON</span>
-                <h2>Le soin invisible qui fait les <span>grands séjours.</span></h2>
-                <p>Jade Clean intervient avec discrétion absolue, tenue impeccable, gestes précis.</p>
-                <p>Chaque prestation est contrôlée et documentée, pour que vos clients retrouvent la même perfection, chambre après chambre.</p>
-                <a href="presentation.html" class="text-link">
-                    <span class="arrow-circle">→</span> DÉCOUVRIR LA MAISON
-                </a>
-            </div>
-        </section>
 
         <!-- Grille des prestations -->
         <section id="prestations" class="services-section">
@@ -335,18 +335,25 @@
             </div>
         </section>
 
-       <!-- Section abonnements annuels -->
+       <!-- Section abonnements -->
         <section class="pricing-section">
-            <span class="section-tag center">ABONNEMENTS ANNUELS</span>
+            <span class="section-tag center">ABONNEMENTS</span>
             <h2 class="section-title center">Trois niveaux <span>d'engagement.</span></h2>
-            <p class="section-desc center">Des abonnements annuels clairs, sans frais de dossier.</p>
+            <p class="section-desc center">Au mois sans engagement, ou à l’année avec 10 % de remise. Sans frais de dossier.</p>
+            <div class="billing-toggle" role="group" aria-label="Type d’abonnement">
+                <button type="button" class="billing-btn active" data-billing="annuel" aria-pressed="true">Annuel <span>-10 %</span></button>
+                <button type="button" class="billing-btn" data-billing="mensuel" aria-pressed="false">Mensuel</button>
+            </div>
 
             <div class="pricing-grid">
                 <a href="contact.html" class="pricing-card">
                     <div class="pricing-card-content">
-                        <span class="pricing-badge">Entretien quotidien</span>
+                        <span class="pricing-badge">Parties communes</span>
                         <h3>Essentiel</h3>
-                        <div class="price">1 890 € <span>/ mois</span></div>
+                        <div class="price p-annuel">890 € <span>HT / mois</span></div>
+                        <p class="price-note p-annuel">Engagement 12 mois, soit 10 680 € HT / an</p>
+                        <div class="price p-mensuel">990 € <span>HT / mois</span></div>
+                        <p class="price-note p-mensuel">Sans engagement, résiliable chaque mois</p>
                     </div>
                     <div class="pricing-divider"></div>
                     <span class="btn-devis">DEMANDER UN DEVIS <span class="devis-arrow" aria-hidden="true">&rarr;</span></span>
@@ -356,7 +363,10 @@
                     <div class="pricing-card-content">
                         <span class="pricing-badge">Le plus choisi</span>
                         <h3>Signature</h3>
-                        <div class="price">3 450 € <span>/ mois</span></div>
+                        <div class="price p-annuel">1 690 € <span>HT / mois</span></div>
+                        <p class="price-note p-annuel">Engagement 12 mois, soit 20 280 € HT / an</p>
+                        <div class="price p-mensuel">1 890 € <span>HT / mois</span></div>
+                        <p class="price-note p-mensuel">Sans engagement, résiliable chaque mois</p>
                     </div>
                     <div class="pricing-divider"></div>
                     <span class="btn-devis">DEMANDER UN DEVIS <span class="devis-arrow" aria-hidden="true">&rarr;</span></span>
@@ -366,7 +376,10 @@
                     <div class="pricing-card-content">
                         <span class="pricing-badge">Exigence 5 étoiles</span>
                         <h3>Prestige</h3>
-                        <div class="price">Sur mesure</div>
+                        <div class="price p-annuel"><small>dès</small> 2 690 € <span>HT / mois</span></div>
+                        <p class="price-note p-annuel">Engagement 12 mois, tarif final sur devis</p>
+                        <div class="price p-mensuel"><small>dès</small> 2 990 € <span>HT / mois</span></div>
+                        <p class="price-note p-mensuel">Sans engagement, tarif final sur devis</p>
                     </div>
                     <div class="pricing-divider"></div>
                     <span class="btn-devis">DEMANDER UN DEVIS <span class="devis-arrow" aria-hidden="true">&rarr;</span></span>
@@ -463,5 +476,6 @@
     <script src="js/compte.js" defer></script>
     <script src="js/compte_interne.js" defer></script>
     <script src="js/script_index.js" defer></script>
+    <script src="js/abonnements.js" defer></script>
 </body>
 </html>
