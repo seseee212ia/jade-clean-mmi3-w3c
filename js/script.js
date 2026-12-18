@@ -435,12 +435,14 @@ const JCAuth = (() => {
 /* ===== Menu du compte dans l'en-tête (toutes les pages, quand le client est connecté) ===== */
 (() => {
   const sess = JCAuth.session();
-  const actions = document.querySelector('.header-right-actions');
-  const login = actions && actions.querySelector('a.btn-login');
-  if (!sess || !login) return;
+  if (!sess) return;
+
   const { user, hotel } = sess;
   const onEspace = Boolean(document.getElementById('view'));
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Prolonge immédiatement la session à chaque changement de page
+  JCAuth.touch();
 
   function jcToast(msg) {
     const el = document.createElement('div');
@@ -449,7 +451,31 @@ const JCAuth = (() => {
     setTimeout(() => el.remove(), 3500);
   }
 
-  /* Remplace « SE CONNECTER » par l'icône de profil et son menu */
+  /* 1. Ajoute systématiquement le lien « Espace client » dans la navigation principale */
+  const nav = document.querySelector('.main-nav');
+  if (nav && !nav.querySelector('a[href$="espace_client.html"]')) {
+    const a = document.createElement('a');
+    a.href = 'espace_client.html';
+    a.textContent = 'Espace client';
+    if (onEspace) {
+      a.className = 'active';
+      a.setAttribute('aria-current', 'page');
+    }
+    nav.append(a);
+  }
+
+  /* 2. Met à jour le bouton du menu mobile */
+  const mobileLoginLink = document.querySelector('.w3c-mobile-menu-login');
+  if (mobileLoginLink) {
+    mobileLoginLink.href = 'espace_client.html';
+    mobileLoginLink.textContent = 'Espace client';
+  }
+
+  /* 3. Remplace « SE CONNECTER » par l'icône de profil et son menu */
+  const actions = document.querySelector('.header-right-actions');
+  const login = actions && actions.querySelector('a.btn-login');
+  if (!login) return;
+
   const wrap = document.createElement('div');
   wrap.className = 'account';
   wrap.innerHTML = `<button type="button" class="account-btn" id="account-btn" aria-expanded="false" aria-controls="account-panel" aria-label="Mon compte : ${esc(user.nom)}">
@@ -457,29 +483,14 @@ const JCAuth = (() => {
     </button>
     <div class="account-panel" id="account-panel" hidden>
       <p class="account-who"><strong>${esc(user.nom)}</strong><span>${esc(hotel.nom)} · ${esc(user.role)}</span></p>
-      <a href="espace_client.html"${onEspace ? ' aria-current="page"' : ''}>Mon espace client</a>
+      <a href="espace_client.html"${onEspace ? ' class="active" aria-current="page"' : ''}>Mon espace client</a>
       <a href="espace_client.html#profil" id="account-profile">Mon profil</a>
       <button type="button" id="pw-open">Changer le mot de passe</button>
       <button type="button" id="logout-btn" class="danger">Se déconnecter</button>
     </div>`;
   login.replaceWith(wrap);
 
-  const mobileLoginLink = document.querySelector('.w3c-mobile-menu-login');
-  if (mobileLoginLink) {
-    mobileLoginLink.href = 'espace_client.html';
-    mobileLoginLink.textContent = 'Mon espace';
-  }
-
-  /* Lien « Espace client » dans la navigation principale */
-  const nav = document.querySelector('.main-nav');
-  if (nav && !nav.querySelector('a[href="espace_client.html"]')) {
-    const a = document.createElement('a');
-    a.href = 'espace_client.html'; a.textContent = 'Espace client';
-    if (onEspace) { a.className = 'active'; a.setAttribute('aria-current', 'page'); }
-    nav.append(a); /* toujours en dernière position, après Contact */
-  }
-
-  /* Ouverture / fermeture (disclosure accessible au clavier) */
+  /* Ouverture / fermeture */
   const btn = wrap.querySelector('#account-btn'), panel = wrap.querySelector('#account-panel');
   function setOpen(open, focusBtn) {
     panel.hidden = !open;
@@ -491,7 +502,6 @@ const JCAuth = (() => {
   wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); setOpen(false, true); } });
   wrap.addEventListener('focusout', e => { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) setOpen(false); });
 
-  /* Profil : sur l'espace client, on ouvre l'onglet sans recharger la page */
   wrap.querySelector('#account-profile').addEventListener('click', e => {
     if (!onEspace) return;
     e.preventDefault(); setOpen(false);
@@ -534,7 +544,7 @@ const JCAuth = (() => {
     d.querySelector('#logout-cancel').focus();
   });
 
-  /* Changement de mot de passe (boîte de dialogue créée à la demande) */
+  /* Changement de mot de passe */
   function pwDialog() {
     let d = document.getElementById('pw-dlg');
     if (d) return d;
@@ -576,7 +586,7 @@ const JCAuth = (() => {
     else window.location.reload();
   }
   setInterval(checkSessionExpiry, 15000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSessionExpiry(); }); 
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSessionExpiry(); });
 })();
 
 /* ===== connexion (uniquement sur connexion.html) ===== */
