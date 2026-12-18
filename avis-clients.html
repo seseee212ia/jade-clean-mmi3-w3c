@@ -20,13 +20,13 @@
 
 <body>
 
-   <nav class="navbar navbar-expand-lg fixed-top navbar-principale scrolled" id="mainNavbar">
+  <nav class="navbar navbar-expand-lg fixed-top navbar-principale scrolled" id="mainNavbar">
     <div class="container-fluid nav-grid-container">
       <a class="navbar-brand py-0 d-flex align-items-center" href="index.html" aria-label="Jade Clean — accueil">
         <img src="img/jadeclean-logo.webp" alt="Jade Clean" class="logo">
       </a>
 
-      <ul class="navbar-nav flex-row align-items-center gap-4 my-0 nav-center-links">
+      <ul class="navbar-nav flex-row align-items-center my-0 nav-center-links">
         <li class="nav-item">
           <a class="nav-link" href="index.html">Accueil</a>
         </li>
@@ -50,7 +50,8 @@
           <span class="theme-toggle-icon sun"><img src="img/icons-soleil.png" alt="Mode clair" class="theme-icon-img"></span>
         </button>
         <a href="connexion.html" class="nav-cta" id="navAuthBtn">Se connecter</a>
-        <button id="menu-btn" class="burger d-lg-none" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile">
+        <button type="button" id="menu-btn" class="burger d-lg-none" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile">
+          <span></span>
           <span></span>
           <span></span>
         </button>
@@ -77,29 +78,27 @@
     </div>
   </nav>
 
-
   <section class="banniere banniere-avis">
     <div class="fond"></div>
 
-  <div class="container position-relative contenu">
-    <div class="reveal">
-      <p class="sur-titre">04 <span class="trait"></span> Avis</p>
-      <h1>
-        Ils nous font <em>confiance</em>.
-      </h1>
-      <p class="description">
-        Gouvernantes, directeurs et responsables d'étage partagent leur expérience avec nos équipes.
-      </p>
+    <div class="contenu">
+      <div class="reveal">
+        <p class="sur-titre">04 <span class="trait"></span> Avis</p>
+        <h1>
+          Ils nous font <em>confiance</em>.
+        </h1>
+        <p class="description">
+          Gouvernantes, directeurs et responsables d'étage partagent leur expérience avec nos équipes.
+        </p>
+      </div>
     </div>
-</div>
 
-    <a href="#avis-contenu" class="scroll-indicator" aria-label="Faire défiler vers la suite">
-      <i class="bi bi-arrow-down"></i>
+    <a href="#avis-contenu" class="scroll-indicator" aria-label="Défiler vers les avis clients">
+      <span class="scroll-arrow" aria-hidden="true">↓</span>
     </a>
-    
   </section>
 
-  <main>
+  <main id="contenu">
     <section class="partie" id="avis-contenu">
       <div class="container">
         <div class="row g-4 g-lg-5">
@@ -115,41 +114,41 @@
                 </div>
                 <div class="etoiles mt-2" id="etoilesMoyenne" aria-hidden="true"></div>
                 <p class="texte mb-4" id="nombreAvis">0 avis</p>
-              <div class="ligne-repartition">
-                <span>5 <i class="bi bi-star-fill"></i></span>
-                <div class="progress" role="progressbar" aria-label="Avis à 5 étoiles" aria-valuemin="0" aria-valuemax="100">
-                  <div class="progress-bar" id="barre5" style="width: 0%"></div>
+                <div class="ligne-repartition">
+                  <span>5 <i class="bi bi-star-fill"></i></span>
+                  <div class="progress" role="progressbar" aria-label="Avis à 5 étoiles" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" id="barre5" style="width: 0%"></div>
+                  </div>
+                  <span class="nombre" id="nombre5">0</span>
                 </div>
-                <span class="nombre" id="nombre5">0</span>
-              </div>
-              <div class="ligne-repartition">
-                <span>4 <i class="bi bi-star-fill"></i></span>
-                <div class="progress" role="progressbar" aria-label="Avis à 4 étoiles" aria-valuemin="0" aria-valuemax="100">
-                  <div class="progress-bar" id="barre4" style="width: 0%"></div>
+                <div class="ligne-repartition">
+                  <span>4 <i class="bi bi-star-fill"></i></span>
+                  <div class="progress" role="progressbar" aria-label="Avis à 4 étoiles" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" id="barre4" style="width: 0%"></div>
+                  </div>
+                  <span class="nombre" id="nombre4">0</span>
                 </div>
-                <span class="nombre" id="nombre4">0</span>
-              </div>
-              <div class="ligne-repartition">
-                <span>3 <i class="bi bi-star-fill"></i></span>
-                <div class="progress" role="progressbar" aria-label="Avis à 3 étoiles" aria-valuemin="0" aria-valuemax="100">
-                  <div class="progress-bar" id="barre3" style="width: 0%"></div>
+                <div class="ligne-repartition">
+                  <span>3 <i class="bi bi-star-fill"></i></span>
+                  <div class="progress" role="progressbar" aria-label="Avis à 3 étoiles" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" id="barre3" style="width: 0%"></div>
+                  </div>
+                  <span class="nombre" id="nombre3">0</span>
                 </div>
-                <span class="nombre" id="nombre3">0</span>
-              </div>
-              <div class="ligne-repartition">
-                <span>2 <i class="bi bi-star-fill"></i></span>
-                <div class="progress" role="progressbar" aria-label="Avis à 2 étoiles" aria-valuemin="0" aria-valuemax="100">
-                  <div class="progress-bar" id="barre2" style="width: 0%"></div>
+                <div class="ligne-repartition">
+                  <span>2 <i class="bi bi-star-fill"></i></span>
+                  <div class="progress" role="progressbar" aria-label="Avis à 2 étoiles" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" id="barre2" style="width: 0%"></div>
+                  </div>
+                  <span class="nombre" id="nombre2">0</span>
                 </div>
-                <span class="nombre" id="nombre2">0</span>
-              </div>
-              <div class="ligne-repartition">
-                <span>1 <i class="bi bi-star-fill"></i></span>
-                <div class="progress" role="progressbar" aria-label="Avis à 1 étoiles" aria-valuemin="0" aria-valuemax="100">
-                  <div class="progress-bar" id="barre1" style="width: 0%"></div>
+                <div class="ligne-repartition">
+                  <span>1 <i class="bi bi-star-fill"></i></span>
+                  <div class="progress" role="progressbar" aria-label="Avis à 1 étoiles" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" id="barre1" style="width: 0%"></div>
+                  </div>
+                  <span class="nombre" id="nombre1">0</span>
                 </div>
-                <span class="nombre" id="nombre1">0</span>
-              </div>
                 <a href="#laisserAvis" class="bouton-principal w-100 mt-4">Laisser un avis</a>
               </div>
             </div>
@@ -223,16 +222,16 @@
                 <div class="mb-3">
                   <span class="label-champ" id="labelNote">Votre note *</span>
                   <div class="notation" role="radiogroup" aria-labelledby="labelNote">
-                  <input type="radio" id="note5" name="note" value="5">
-                  <label for="note5" title="5 étoiles"><i class="bi bi-star-fill"></i><span class="visually-hidden">5 étoiles</span></label>
-                  <input type="radio" id="note4" name="note" value="4">
-                  <label for="note4" title="4 étoiles"><i class="bi bi-star-fill"></i><span class="visually-hidden">4 étoiles</span></label>
-                  <input type="radio" id="note3" name="note" value="3">
-                  <label for="note3" title="3 étoiles"><i class="bi bi-star-fill"></i><span class="visually-hidden">3 étoiles</span></label>
-                  <input type="radio" id="note2" name="note" value="2">
-                  <label for="note2" title="2 étoiles"><i class="bi bi-star-fill"></i><span class="visually-hidden">2 étoiles</span></label>
-                  <input type="radio" id="note1" name="note" value="1">
-                  <label for="note1" title="1 étoile"><i class="bi bi-star-fill"></i><span class="visually-hidden">1 étoile</span></label>
+                    <input type="radio" id="note5" name="note" value="5">
+                    <label for="note5" title="5 étoiles"><i class="bi bi-star-fill"></i><span class="visually-hidden">5 étoiles</span></label>
+                    <input type="radio" id="note4" name="note" value="4">
+                    <label for="note4" title="4 étoiles"><i class="bi bi-star-fill"></i><span class="visually-hidden">4 étoiles</span></label>
+                    <input type="radio" id="note3" name="note" value="3">
+                    <label for="note3" title="3 étoiles"><i class="bi bi-star-fill"></i><span class="visually-hidden">3 étoiles</span></label>
+                    <input type="radio" id="note2" name="note" value="2">
+                    <label for="note2" title="2 étoiles"><i class="bi bi-star-fill"></i><span class="visually-hidden">2 étoiles</span></label>
+                    <input type="radio" id="note1" name="note" value="1">
+                    <label for="note1" title="1 étoile"><i class="bi bi-star-fill"></i><span class="visually-hidden">1 étoile</span></label>
                   </div>
                 </div>
 
@@ -254,25 +253,26 @@
     </section>
   </main>
 
-
-<footer class="py-5">
-    <div class="container py-4">
+  <footer class="site-footer-bs">
+    <div class="container">
       <p class="footer-tagline">
         et votre Espace <span class="accent">devient Beauté</span>
       </p>
 
       <div class="footer-grid">
-        <div class="row g-4">
-          <div class="col-lg-5">
-            <img src="img/jadeclean-logo.webp" alt="Jade Clean" class="logo mb-3">
-            <p class="description pe-lg-5" style="color: var(--jade-grey); font-size: 14px; max-width: 400px;">
+        <div class="row">
+          <div class="col-footer-brand">
+            <a href="index.html" class="d-inline-block">
+              <img src="img/jadeclean-logo.webp" alt="Jade Clean" class="logo mb-3">
+            </a>
+            <p class="description mb-0" style="color: var(--jade-grey); font-size: 14px; max-width: 400px;">
               Prestation de ménage et d'entretien pour hôtels.
             </p>
           </div>
 
-          <div class="col-sm-6 col-lg-4">
+          <div class="col-footer-nav">
             <div class="footer-heading">Navigation</div>
-            <ul class="list-unstyled mb-0">
+            <ul class="list-unstyled mb-0 footer-nav-list">
               <li><a href="index.html" class="footer-link">Accueil</a></li>
               <li><a href="presentation.html" class="footer-link">Présentation</a></li>
               <li><a href="competences.html" class="footer-link">Prestations</a></li>
@@ -282,17 +282,17 @@
             </ul>
           </div>
 
-          <div class="col-sm-6 col-lg-3">
+          <div class="col-footer-contact">
             <div class="footer-heading">Contact</div>
-            <ul class="list-unstyled mb-0">
+            <ul class="list-unstyled mb-0 footer-contact-list">
               <li>
                 <a href="tel:+33689967821" class="footer-link">
-                  <i class="bi bi-telephone"></i> +33 6 89 96 78 21
+                  <i class="bi bi-telephone"></i> <span>+33 6 89 96 78 21</span>
                 </a>
               </li>
               <li>
                 <a href="mailto:info@jadeclean.net" class="footer-link">
-                  <i class="bi bi-envelope"></i> info@jadeclean.net
+                  <i class="bi bi-envelope"></i> <span>info@jadeclean.net</span>
                 </a>
               </li>
             </ul>
@@ -300,9 +300,9 @@
         </div>
       </div>
 
-      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <div class="footer-bottom d-flex flex-column flex-lg-row justify-content-between align-items-center">
         <span>© 2026 Jade Clean</span>
-        <span>Partenaire hôtelières de luxe</span>
+        <span>Ménage professionnel · Hôtellerie de prestige</span>
       </div>
     </div>
   </footer>
@@ -311,5 +311,4 @@
   <script src="js/global.js"></script>
   <script src="js/avis-clients.js"></script>
 </body>
-
 </html>
