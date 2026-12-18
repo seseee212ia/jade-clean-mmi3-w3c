@@ -1559,3 +1559,19 @@ body.page-prestations .carte-forfait .note-prix {
 body.page-prestations .carte-forfait.mis-en-avant .note-prix {
   border-color: rgba(245, 239, 230, .2);
 }
+
+/* ---------- Couleurs de statut (espace client et espace interne) ---------- */
+:root {
+  --st-late: #e07a86;
+  --st-wait: #d6aa7a;
+  --st-ok: #9cc3a6;
+  --st-plan: #a9a3c4;
+  --st-off: var(--jade-grey);
+}
+
+:root[data-theme="light"] {
+  --st-late: #a3303f;
+  --st-wait: #8f5a1c;
+  --st-ok: #3f7652;
+  --st-plan: #5b5482;
+}

@@ -175,13 +175,17 @@
   background: var(--jade-wine);
 }
 
-.statut.vert {
-  border-color: #5fa77a;
+.statut.vert,
+.statut.orange,
+.statut.bleu {
+  border-color: color-mix(in srgb, var(--st-c) 55%, transparent);
+  background: color-mix(in srgb, var(--st-c) 10%, transparent);
+  color: var(--st-c);
 }
 
-.statut.orange {
-  border-color: #d9a25b;
-}
+.statut.vert { --st-c: var(--st-ok); }
+.statut.orange { --st-c: var(--st-wait); }
+.statut.bleu { --st-c: var(--st-plan); }
 
 .statut.gris {
   border-color: var(--jade-plum);

@@ -4,21 +4,6 @@
    et ajoute les codes couleur de statut propres au client.
    ========================================================================== */
 
-:root {
-  --st-late: #e0525f;
-  --st-wait: #e39a3b;
-  --st-ok: #4fae7f;
-  --st-plan: #7f97b2;
-  --st-off: var(--jade-grey);
-}
-
-:root[data-theme="light"] {
-  --st-late: #c0303f;
-  --st-wait: #b8690f;
-  --st-ok: #23804f;
-  --st-plan: #4d6782;
-}
-
 .page-client {
   padding-bottom: 8rem;
 }
@@ -75,9 +60,9 @@ button.indicateur:hover {
   align-items: center;
   gap: .45rem;
   padding: .45rem 1rem;
-  border: 1.5px solid var(--st-c);
-  background: color-mix(in srgb, var(--st-c) 15%, transparent);
-  font-size: .7rem;
+  border: 1px solid color-mix(in srgb, var(--st-c) 55%, transparent);
+  background: color-mix(in srgb, var(--st-c) 10%, transparent);
+  font-size: .66rem;
   font-weight: 600;
   letter-spacing: .12em;
   color: var(--st-c);
@@ -98,16 +83,9 @@ button.indicateur:hover {
 .st-off, .ton-off { --st-c: var(--st-off); }
 
 /* Cartes : liseré de couleur à gauche selon le statut */
-.carte-client {
-  border-left: 4px solid var(--st-c) !important;
-}
-
-.carte-client.ton-off {
-  border-left-color: hsla(312, 20%, 24%, 0.6) !important;
-}
-
-.carte-client.ton-late {
-  background: color-mix(in srgb, var(--st-late) 7%, var(--jade-surface));
+.carte-client.ton-late,
+.carte-client.ton-wait {
+  border-left: 3px solid var(--st-c) !important;
 }
 
 .row .carte-client {
@@ -151,8 +129,9 @@ button.indicateur:hover {
   margin-bottom: 1.5rem;
   padding: 1.5rem 1.75rem;
   border-radius: 1.6rem;
-  border: 1.5px solid var(--st-c);
-  background: color-mix(in srgb, var(--st-c) 12%, var(--jade-surface));
+  border: 1px solid hsla(312, 20%, 24%, 0.6);
+  border-left: 3px solid var(--st-c);
+  background: var(--jade-surface);
 }
 
 .label-reste {
