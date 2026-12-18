@@ -203,7 +203,7 @@ body.page-cgv {
 }
 
 .page-cgv .banniere-cgv .fond {
-  background-image: url('../img/Lobby_h%C3%B4tel_prestige.png'), url('../img/suite.png');
+  background-image: url('../img/Lobby_h%C3%B4tel_prestige.png');
   background-size: cover;
   background-position: center;
 }
