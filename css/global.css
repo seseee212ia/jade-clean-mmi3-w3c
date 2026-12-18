@@ -1368,94 +1368,71 @@ footer .description {
   display: block !important;
 }
 
-/* MENU MOBILE (W3C & BOOTSTRAP) : en-tête logo + "Se connecter" + croix × */
+/* MENU MOBILE (W3C & BOOTSTRAP) : en-tête logo + "Se connecter / Mon espace" + croix × */
 @media (max-width: 991.98px) {
   #menu-mobile {
-    padding: 0 1.5rem 2rem !important;
+    padding: 0 1.5rem 2rem;
   }
 
-  /* Cible l'en-tête du menu mobile quelle que soit sa classe (W3C ou Bootstrap) */
-  #menu-mobile .bs-mobile-menu-header,
-  #menu-mobile .mobile-menu-header,
-  #menu-mobile > div:first-child,
-  #menu-mobile > header:first-child {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-    min-height: 74px !important;
-    margin-bottom: 1.5rem !important;
-    padding: 0 !important;
-    border-bottom: none !important;
-    box-shadow: none !important;
+  #menu-mobile .bs-mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 74px;
+    margin-bottom: 1.5rem;
+    padding: 0;
+    border-bottom: none;
+    box-shadow: none;
+    flex-shrink: 0;
   }
 
-  /* Logo dans le menu mobile */
-  #menu-mobile .bs-menu-logo img,
-  #menu-mobile .mobile-menu-header img,
-  #menu-mobile > div:first-child img,
-  #menu-mobile > header:first-child img {
-    height: 36px !important;
-    width: auto !important;
-    max-width: 130px !important;
-    object-fit: contain !important;
-    display: block !important;
+  #menu-mobile .bs-menu-logo img {
+    height: 36px;
+    width: auto;
+    max-width: 130px;
+    object-fit: contain;
+    display: block;
   }
 
-  /* Conteneur actions droite (bouton Se connecter + croix) */
-  #menu-mobile .bs-mobile-menu-actions,
-  #menu-mobile .mobile-menu-actions {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 0.75rem !important;
+  #menu-mobile .bs-mobile-menu-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
-  /* Bouton "Se connecter" calibré à l'identique (typographie gérée par .bs-mobile-menu-login en section 4) */
-  #menu-mobile .bs-mobile-menu-login,
-  #menu-mobile .mobile-menu-login,
-  #menu-mobile > div:first-child a[href*="connexion"],
-  #menu-mobile > header:first-child a[href*="connexion"] {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: auto !important;
-    min-width: 0 !important;
-    height: 32px !important;
-    padding: 0 1rem !important;
-    border-radius: 999px !important;
-    background: var(--jade-wine, #6b2433) !important;
-    border: 1px solid rgba(200, 113, 126, 0.35) !important;
-    color: #f5efe6 !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-    margin-left: auto !important;
-    margin-right: 0.65rem !important;
+  #menu-mobile .bs-mobile-menu-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: var(--jade-wine, #6b2433);
+    border: 1px solid rgba(200, 113, 126, 0.35);
+    color: #f5efe6;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
-  #menu-mobile .bs-mobile-menu-actions .bs-mobile-menu-login {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-
-  /* Croix de fermeture × alignée et de même taille */
-  #menu-mobile .bs-mobile-menu-close,
-  #menu-mobile .mobile-menu-close,
-  #menu-mobile > div:first-child button,
-  #menu-mobile > header:first-child button {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 34px !important;
-    height: 34px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    color: var(--jade-cream, #f5efe6) !important;
-    font-size: 1.65rem !important;
-    line-height: 1 !important;
-    cursor: pointer !important;
-    flex-shrink: 0 !important;
+  #menu-mobile .bs-mobile-menu-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    color: var(--jade-cream, #f5efe6);
+    cursor: pointer;
+    flex-shrink: 0;
   }
 }
 
