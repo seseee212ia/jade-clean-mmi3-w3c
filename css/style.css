@@ -116,6 +116,19 @@ main.contact-main {
     display: none !important;
 }
 
+/* Espace entre le bloc d'article CGV et le footer (W3C) */
+body.page-cgv main,
+body.page-cgv main#contenu {
+  padding-bottom: 6.5rem;
+}
+
+@media (max-width: 767.98px) {
+  body.page-cgv main,
+  body.page-cgv main#contenu {
+    padding-bottom: 4.5rem;
+  }
+}
+
 /* ==========================================================================
 2. ACCESSIBILITÉ, PROGRESSION & ANIMATIONS D'APPARITION
    ========================================================================== */
