@@ -201,6 +201,7 @@ const badge = statut => {
   return `<span class="statut st-${info.ton}">${info.label}</span>`;
 };
 const vide = texte => `<p class="vide">${texte}</p>`;
+const grille = cartes => `<div class="row row-cols-1 row-cols-md-2 g-3">${cartes.map(c => `<div class="col">${c}</div>`).join('')}</div>`;
 
 function chargerListe(cle, defaut) {
   const stock = localStorage.getItem(cle);
@@ -332,31 +333,27 @@ function afficherApercu() {
   const factOuvertes = nb.retard + nb.regler;
 
   const kpi = [
-    [nb.venir, 'Interventions à venir', 'prestations', 'plan'],
-    [nb.devis, 'Devis à valider', 'devis', nb.devis ? 'wait' : ''],
-    [factOuvertes, 'Factures à régler', 'factures', nb.retard ? 'late' : (factOuvertes ? 'wait' : '')],
-    [nb.rapports, 'Rapports non lus', 'rapports', nb.rapports ? 'wait' : '']
+    [nb.venir, 'Interventions à venir', 'prestations'],
+    [nb.devis, 'Devis à valider', 'devis'],
+    [factOuvertes, 'Factures à régler', 'factures'],
+    [nb.rapports, 'Rapports non lus', 'rapports']
   ];
-  document.getElementById('indicateurs').innerHTML = kpi.map(([n, libelle, onglet, t]) => `
+  document.getElementById('indicateurs').innerHTML = kpi.map(([n, libelle, onglet]) => `
     <div class="col-6 col-lg-3">
-      <button type="button" class="carte-espace indicateur kpi-${t || 'off'}" data-action="onglet:${onglet}">
+      <button type="button" class="carte-espace indicateur" data-action="onglet:${onglet}">
         <div class="chiffre">${n}</div>
         <div class="libelle">${libelle}</div>
       </button>
     </div>`).join('');
 
-  const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
-  const aFaire = [
-    [nb.retard, 'late', 'factures', `${pluriel(nb.retard, 'facture')} en retard de paiement`],
-    [nb.regler, 'wait', 'factures', `${pluriel(nb.regler, 'facture')} à régler`],
-    [nb.devis, 'wait', 'devis', `${nb.devis} devis à valider`],
-    [nb.rapports, 'plan', 'rapports', `${pluriel(nb.rapports, 'rapport')} à consulter`]
-  ].filter(([n]) => n > 0);
-  document.getElementById('blocAFaire').classList.toggle('d-none', !aFaire.length);
-  document.getElementById('listeAFaire').innerHTML = aFaire.map(([, t, onglet, texte]) => `
-    <button type="button" class="ligne-priorite al-${t}" data-action="onglet:${onglet}">
-      <span>${texte}</span><span class="ouvrir">Ouvrir <i class="bi bi-arrow-right"></i></span>
-    </button>`).join('');
+  const f = FORMULES[ABONNEMENT.formule], annuel = ABONNEMENT.mode === 'annuel';
+  document.getElementById('resumeFormule').innerHTML = `
+    <h2 class="titre-carte">Votre formule</h2>
+    <p class="texte-carte">${annuel ? 'Abonnement annuel, engagement 12 mois' : 'Abonnement mensuel, sans engagement'}.</p>
+    <p class="prix-client">${ABONNEMENT.formule} · ${euro(annuel ? f.mois : f.mensuel)} <small>HT / mois</small></p>
+    <div class="barre mb-2"><span style="width:${Math.min(100, Math.round(ABONNEMENT.heuresUtilisees / (f.heures * 12) * 100))}%"></span></div>
+    <p class="texte-carte">${ABONNEMENT.heuresUtilisees} h utilisées sur ${f.heures * 12} h incluses par an.</p>
+    <button type="button" class="bouton-principal mt-2" data-action="onglet:contrats">Voir le contrat</button>`;
 
   const prochaines = prestations.filter(i => ['en_cours', 'planifiee'].includes(i.status))
     .sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
@@ -399,13 +396,13 @@ function afficherPrestations() {
   const liste = chargerPrestations().filter(i => groupes[filtrePrestations].includes(i.status))
     .sort((a, b) => filtrePrestations === 'passees' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
   document.getElementById('listeHistorique').innerHTML = liste.length
-    ? liste.map(carteIntervention).join('')
+    ? grille(liste.map(carteIntervention))
     : vide('Aucune prestation dans cette catégorie.');
 }
 
 function afficherDevis() {
   const liste = chargerDevis().sort(parUrgence);
-  document.getElementById('listeDevis').innerHTML = liste.length ? liste.map(d => carte({
+  document.getElementById('listeDevis').innerHTML = liste.length ? grille(liste.map(d => carte({
     ton: ton(d.statut),
     tag: `${d.id} · émis le ${dateLongue(d.emis)}`,
     titre: d.titre,
@@ -414,7 +411,7 @@ function afficherDevis() {
     details: [`<i class="bi bi-calendar3"></i> Valable jusqu'au ${dateLongue(d.echeance)}`],
     note: d.resume,
     actions: d.statut === 'a_valider' ? `<button type="button" class="bouton-principal" data-action="valider:${d.id}">Accepter le devis</button>` : ''
-  })).join('') : vide('Aucun devis pour le moment.');
+  }))) : vide('Aucun devis pour le moment.');
 }
 
 function afficherContrats() {
@@ -463,7 +460,7 @@ function afficherFactures() {
       </div>
       ${total ? `<span class="info-reste">${retard.length ? `${retard.length} facture${retard.length > 1 ? 's' : ''} en retard` : `${ouvertes.length} facture${ouvertes.length > 1 ? 's' : ''} en attente`}</span>` : ''}
     </div>`;
-  document.getElementById('listeFactures').innerHTML = liste.length ? liste.map(f => carte({
+  document.getElementById('listeFactures').innerHTML = liste.length ? grille(liste.map(f => carte({
     ton: ton(f.statut),
     tag: f.id,
     titre: f.titre,
@@ -471,12 +468,12 @@ function afficherFactures() {
     prix: `${euro(f.montant)} <small>HT</small>`,
     details: [`<i class="bi bi-calendar3"></i> Émise le ${dateLongue(f.emis)} · échéance le ${dateLongue(f.echeance)}`],
     actions: f.statut === 'reglee' ? '' : `<button type="button" class="bouton-principal" data-action="regler:${f.id}">Régler la facture</button>`
-  })).join('') : vide('Aucune facture pour le moment.');
+  }))) : vide('Aucune facture pour le moment.');
 }
 
 function afficherRapports() {
   const liste = chargerRapports().sort(parUrgence);
-  document.getElementById('listeRapports').innerHTML = liste.length ? liste.map(r => carte({
+  document.getElementById('listeRapports').innerHTML = liste.length ? grille(liste.map(r => carte({
     ton: ton(r.statut),
     tag: `${r.id} · ${dateLongue(r.emis)}`,
     titre: r.titre,
@@ -484,7 +481,7 @@ function afficherRapports() {
     prix: `${r.score} <small>indice de conformité</small>`,
     note: r.resume,
     actions: r.statut === 'non_lu' ? `<button type="button" class="bouton-secondaire" data-action="lire:${r.id}">Marquer comme consulté</button>` : ''
-  })).join('') : vide('Aucun rapport pour le moment.');
+  }))) : vide('Aucun rapport pour le moment.');
 }
 
 function initialiserFormulaireDemande() {
