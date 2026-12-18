@@ -186,7 +186,7 @@ body.page-prestations .banniere-competences {
 
 /* Donne la priorité à la suite hôtelière (rendu W3C), repli sur bathroom.png */
 body.page-prestations .banniere-competences .fond {
-  background-image: url('../img/Suite_hôtel_luxe.png'), url('../img/bathroom.png');
+  background-image: url('../img/bathroom.png');
   background-size: cover;
   background-position: center;
 }
