@@ -64,10 +64,6 @@ body.page-prestations .nav-cta {
   padding: 0 1.2rem;
   border-radius: 15px !important;
   border: 1px solid var(--jade-wine);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
 }
 
 body.page-prestations .nav-cta:hover {
@@ -109,21 +105,9 @@ body.page-prestations .burger.ouvert span:nth-child(3) {
 }
 
 @media (min-width: 992px) {
-  body.page-prestations .navbar-principale .nav-center-links {
-    gap: 1.85rem !important;
-  }
-
+  /* Typo, espacement et soulignement hérités directement de css/global.css */
   body.page-prestations .navbar-principale .nav-link {
-    padding: 0.45rem 0;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: none;
     white-space: nowrap;
-  }
-
-  body.page-prestations .navbar-principale .nav-link::after {
-    bottom: -2px;
   }
 }
 
@@ -145,9 +129,6 @@ body.page-prestations .burger.ouvert span:nth-child(3) {
     height: 34px;
     padding: 0 1rem;
     border-radius: 999px !important;
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
   }
 
   body.page-prestations #menu-mobile {
@@ -169,10 +150,6 @@ body.page-prestations .burger.ouvert span:nth-child(3) {
     padding: 0 1.05rem !important;
     border: none !important;
     border-radius: 999px !important;
-    font-size: 0.62rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.14em !important;
-    text-transform: uppercase !important;
   }
 
   body.page-prestations #menu-mobile .bs-mobile-menu-close {
@@ -182,17 +159,11 @@ body.page-prestations .burger.ouvert span:nth-child(3) {
   }
 
   body.page-prestations #menu-mobile .titre {
-    font-size: 0.58rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
     padding-bottom: 0.9rem;
   }
 
   body.page-prestations #menu-mobile li a {
     padding: 1.05rem 0;
-    font-size: 1.65rem;
-    font-weight: 400;
-    line-height: 1.2;
   }
 
   :root[data-theme="light"] body.page-prestations #menu-mobile li.actif a,
@@ -229,9 +200,6 @@ body.page-prestations .banniere-competences .contenu {
 
 body.page-prestations .banniere-competences h1 {
   margin: 1.25rem 0 0;
-  font-size: clamp(3rem, 6.5vw, 5.2rem);
-  font-weight: 500;
-  line-height: 1;
   color: var(--jade-cream);
   text-align: left;
 }
@@ -239,8 +207,6 @@ body.page-prestations .banniere-competences h1 {
 body.page-prestations .banniere-competences .description {
   margin: 1.5rem 0 0;
   max-width: 36rem;
-  font-size: 15px;
-  line-height: 1.7;
   color: var(--jade-grey);
   text-align: left;
 }
@@ -850,7 +816,6 @@ body.page-prestations footer.site-footer-bs {
   background-color: var(--jade-ink);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding: 4.5rem 0 3rem;
-  font-family: var(--font-body);
   transition: background-color 0.3s ease;
 }
 
@@ -862,10 +827,7 @@ body.page-prestations.light-mode footer.site-footer-bs {
 body.page-prestations footer .footer-tagline {
   margin: 0 0 3.5rem;
   font-family: var(--font-heading);
-  font-style: italic;
   font-size: clamp(2.2rem, 4.4vw, 3.9rem);
-  font-weight: 400;
-  line-height: 1.1;
   color: var(--jade-cream);
 }
 
@@ -882,8 +844,6 @@ body.page-prestations footer .logo {
 
 body.page-prestations footer .footer-brand-desc {
   color: var(--jade-grey);
-  font-size: 14px;
-  line-height: 1.6;
   max-width: 400px;
   margin-bottom: 0;
 }
@@ -891,9 +851,6 @@ body.page-prestations footer .footer-brand-desc {
 body.page-prestations footer .footer-heading {
   display: block;
   margin-bottom: 1rem;
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.26em;
   color: var(--jade-rose);
   text-transform: uppercase;
 }
@@ -906,7 +863,6 @@ body.page-prestations footer .footer-nav-list {
 
 body.page-prestations footer .footer-link {
   padding: 0;
-  font-size: 0.85rem;
   color: var(--jade-grey);
 }
 
@@ -936,9 +892,6 @@ body.page-prestations footer .footer-bottom {
   padding-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   gap: 12px;
-  font-size: 0.6rem;
-  letter-spacing: 0.24em;
-  text-transform: none;
   color: rgba(245, 239, 230, 0.4);
 }
 
