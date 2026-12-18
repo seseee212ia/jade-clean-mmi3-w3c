@@ -3023,7 +3023,7 @@ body.light-mode .prestation-main-row:hover {
     font-family: var(--font-heading);
     font-style: italic;
     font-size: 1.2rem;
-    color: var(--jade-rose);
+    color: #c8717e;
 }
 
 @media (min-width: 768px) {
