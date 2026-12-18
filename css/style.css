@@ -6952,17 +6952,17 @@ body.light-mode .footer-bottom {
    ESPACE CLIENT : mêmes composants que l'espace interne + codes couleur de statut
    ========================================================================== */
 :root {
-    --st-late: #e0525f;
-    --st-wait: #e39a3b;
-    --st-ok: #4fae7f;
-    --st-plan: #7f97b2;
+    --st-late: #e07a86;
+    --st-wait: #d6aa7a;
+    --st-ok: #9cc3a6;
+    --st-plan: #a9a3c4;
 }
 
 body.light-mode {
-    --st-late: #c0303f;
-    --st-wait: #b8690f;
-    --st-ok: #23804f;
-    --st-plan: #4d6782;
+    --st-late: #a3303f;
+    --st-wait: #8f5a1c;
+    --st-ok: #3f7652;
+    --st-plan: #5b5482;
 }
 
 .client-hello span {
@@ -7011,17 +7011,16 @@ body.light-mode {
 }
 
 .admin-badge.st {
-    padding: 0.5rem 1.05rem;
-    font-size: 0.68rem;
-    border-width: 1.5px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.64rem;
     color: var(--st-c);
-    border-color: var(--st-c);
-    background-color: color-mix(in srgb, var(--st-c) 16%, transparent);
+    border-color: color-mix(in srgb, var(--st-c) 55%, transparent);
+    background-color: color-mix(in srgb, var(--st-c) 10%, transparent);
 }
 
 body.light-mode .admin-badge.st {
     color: var(--st-c);
-    background-color: color-mix(in srgb, var(--st-c) 12%, transparent);
+    background-color: color-mix(in srgb, var(--st-c) 8%, transparent);
 }
 
 .admin-badge.st::before {
@@ -7040,20 +7039,14 @@ body.light-mode .admin-badge.st {
 .st-off { --st-c: var(--jade-grey); }
 
 .admin-item-card.tone-late,
-.admin-item-card.tone-wait,
-.admin-item-card.tone-ok,
-.admin-item-card.tone-plan {
-    border-left: 4px solid var(--st-c);
+.admin-item-card.tone-wait {
+    border-left: 3px solid var(--st-c);
 }
 
 .tone-late { --st-c: var(--st-late); }
 .tone-wait { --st-c: var(--st-wait); }
 .tone-ok { --st-c: var(--st-ok); }
 .tone-plan { --st-c: var(--st-plan); }
-
-.admin-item-card.tone-late {
-    background-color: color-mix(in srgb, var(--st-late) 7%, var(--jade-surface));
-}
 
 .client-price {
     margin: 0 0 0.75rem;
@@ -7093,8 +7086,8 @@ body.light-mode .admin-badge.st {
     padding: 1rem 1.35rem;
     border-radius: 1rem;
     border: 1px solid var(--jade-line);
-    border-left: 4px solid var(--st-c);
-    background-color: color-mix(in srgb, var(--st-c) 10%, var(--jade-surface));
+    border-left: 3px solid var(--st-c);
+    background-color: var(--jade-surface);
     color: var(--jade-cream);
     font: inherit;
     font-size: 0.92rem;
@@ -7124,8 +7117,9 @@ body.light-mode .admin-badge.st {
     margin-bottom: 1.75rem;
     padding: 1.6rem 1.75rem;
     border-radius: 1.5rem;
-    border: 1.5px solid var(--st-c);
-    background-color: color-mix(in srgb, var(--st-c) 12%, var(--jade-surface));
+    border: 1px solid var(--jade-line);
+    border-left: 3px solid var(--st-c);
+    background-color: var(--jade-surface);
 }
 
 .client-due-label {
