@@ -57,19 +57,17 @@ button.indicateur {
   width: 100%;
   text-align: left;
   color: inherit;
-  border-top: 3px solid var(--jade-line);
   transition: transform .25s ease, border-color .25s ease;
 }
 
 button.indicateur:hover {
   transform: translateY(-3px);
+  border-color: var(--jade-rose);
 }
 
-.kpi-late { border-top-color: var(--st-late) !important; }
-.kpi-wait { border-top-color: var(--st-wait) !important; }
-.kpi-plan { border-top-color: var(--st-plan) !important; }
-.kpi-late .chiffre { color: var(--st-late); }
-.kpi-wait .chiffre { color: var(--st-wait); }
+.indicateur .libelle {
+  color: var(--jade-rose);
+}
 
 /* Badges de statut : plus grands et en couleur */
 .statut.st-late, .statut.st-wait, .statut.st-ok, .statut.st-plan, .statut.st-off {
@@ -112,6 +110,11 @@ button.indicateur:hover {
   background: color-mix(in srgb, var(--st-late) 7%, var(--jade-surface));
 }
 
+.row .carte-client {
+  height: 100%;
+  margin-bottom: 0;
+}
+
 .entete-carte {
   margin-bottom: .6rem;
 }
@@ -136,31 +139,6 @@ button.indicateur:hover {
 
 .carte-client .infos {
   margin-top: .4rem;
-}
-
-/* À faire en priorité */
-.ligne-priorite {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  padding: .9rem 1.2rem;
-  border-radius: 1rem;
-  border: 1px solid hsla(312, 20%, 24%, 0.6);
-  border-left: 4px solid var(--st-c);
-  background: color-mix(in srgb, var(--st-c) 10%, var(--jade-surface));
-  color: var(--jade-cream);
-  font-size: .92rem;
-  text-align: left;
-}
-
-.ligne-priorite .ouvrir {
-  flex-shrink: 0;
-  font-size: .62rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--st-c);
 }
 
 /* Montant restant à régler en tête des factures */
