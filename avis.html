@@ -54,8 +54,7 @@
                 <p class="description">Gouvernantes, directeurs et responsables d’étage partagent leur expérience avec nos équipes.</p>
             </div>
 
-            <!-- Icône de scroll animée -->
-            <a href="#avis-list-title" class="scroll-indicator" aria-label="Défiler vers les avis clients">
+            <a href="#avis-contenu" class="scroll-indicator" aria-label="Défiler vers les avis clients">
                 <span class="scroll-pill">
                     <span class="scroll-arrow" aria-hidden="true">↓</span>
                 </span>
@@ -63,13 +62,13 @@
         </section>
 
         <!-- Section 1 : Synthèse sticky à gauche + Liste des avis à droite -->
-        <section class="avis-band" aria-labelledby="avis-list-title">
+        <section class="avis-band" id="avis-contenu" aria-labelledby="avis-list-title">
             <div class="avis-container">
                 <div class="avis-layout">
 
                     <!-- Colonne gauche : Synthèse des notes -->
-                    <aside class="avis-sidebar reveal" aria-label="Note moyenne et répartition">
-                        <div class="avis-summary-box">
+                    <aside class="avis-sidebar" aria-label="Note moyenne et répartition">
+                        <div class="avis-summary-box reveal">
                             <span class="section-tag">Note moyenne</span>
                             <div class="avis-score-row">
                                 <span class="score" id="score">–</span>
@@ -83,12 +82,16 @@
                     </aside>
 
                     <!-- Colonne droite : En-tête, filtres et grille 2 colonnes -->
-                    <div class="avis-content reveal reveal-d1">
-                        <div class="avis-header">
+                    <div class="avis-content">
+                        <div class="avis-header reveal">
                             <p class="avis-eyebrow"><span class="avis-line" aria-hidden="true"></span>Avis vérifiés</p>
                             <h2 class="section-title" id="avis-list-title">Ce qu’ils <span>en disent</span>.</h2>
                             <p class="avis-notice">
-                                Les avis présentés servent d’exemples de démonstration pour le projet et reflètent les retours types des établissements partenaires.
+                                <svg class="avis-info-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                                    <circle cx="8" cy="8" r="6.8"></circle>
+                                    <path d="M8 7.2v3.6M8 5.2h.01" stroke-linecap="round"></path>
+                                </svg>
+                                Les avis marqués « Exemple » ont été rédigés pour la démonstration du projet. Ils seront remplacés par de vrais avis clients.
                             </p>
                         </div>
 
@@ -96,23 +99,37 @@
                         <p class="avis-count" id="avis-count" aria-live="polite"></p>
 
                         <div class="avis-list avis-grid-2" id="avis-list"></div>
-                        <button type="button" class="btn-pill ghost more-btn" id="more" hidden>Voir plus d’avis</button>
+                        <div class="avis-more-wrap">
+                            <button type="button" class="btn-pill ghost more-btn" id="more" hidden>Voir plus d’avis</button>
+                        </div>
                     </div>
 
                 </div>
             </div>
         </section>
 
-        <!-- Section 2 : Formulaire dans une bande contrastée centrée -->
+        <!-- Section 2 : Formulaire aligné sur Bootstrap + champs W3C conservés -->
         <section class="avis-form-band" id="laisser-avis" aria-labelledby="avis-form-title">
-            <div class="avis-container avis-form-container reveal">
-                <div class="form-card avis-form-card">
+            <div class="avis-container avis-form-container">
+                <div class="form-card avis-form-card reveal">
                     <span class="section-tag">Votre expérience</span>
                     <h2 class="section-title" id="avis-form-title">Laisser <span>un avis</span>.</h2>
-                    <p class="required-note">Les champs marqués d’un astérisque (*) sont obligatoires.</p>
+                    <p class="required-note" id="avis-required-note">Les champs marqués d’un astérisque (*) sont obligatoires.</p>
+
+                    <!-- État de confirmation (identique à Bootstrap) -->
+                    <div id="avis-succes" class="avis-succes" role="status" aria-live="polite" tabindex="-1" hidden>
+                        <div class="avis-succes-icone" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6 9 17l-5-5"></path>
+                            </svg>
+                        </div>
+                        <h3>Merci pour votre avis</h3>
+                        <p>Il est maintenant affiché dans la liste ci-dessus.</p>
+                        <button type="button" class="avis-btn-secondary" id="nouvel-avis">Écrire un autre avis</button>
+                    </div>
 
                     <form id="avis-form" novalidate>
-                        <!-- Champ anti-spam conservé pour script.js -->
+                        <!-- Champ anti-spam -->
                         <div class="hp-field" aria-hidden="true">
                             <label for="website">Site web</label>
                             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
@@ -155,21 +172,37 @@
                             <legend>Votre note *</legend>
                             <div class="stars-input">
                                 <input type="radio" id="note5" name="note" value="5" required data-required="Sélectionnez une note de 1 à 5 étoiles.">
-                                <label for="note5" title="5 étoiles">★<span class="visually-hidden">5 étoiles</span></label>
+                                <label for="note5" title="5 étoiles">
+                                    <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"></path></svg>
+                                    <span class="visually-hidden">5 étoiles</span>
+                                </label>
                                 <input type="radio" id="note4" name="note" value="4">
-                                <label for="note4" title="4 étoiles">★<span class="visually-hidden">4 étoiles</span></label>
+                                <label for="note4" title="4 étoiles">
+                                    <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"></path></svg>
+                                    <span class="visually-hidden">4 étoiles</span>
+                                </label>
                                 <input type="radio" id="note3" name="note" value="3">
-                                <label for="note3" title="3 étoiles">★<span class="visually-hidden">3 étoiles</span></label>
+                                <label for="note3" title="3 étoiles">
+                                    <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"></path></svg>
+                                    <span class="visually-hidden">3 étoiles</span>
+                                </label>
                                 <input type="radio" id="note2" name="note" value="2">
-                                <label for="note2" title="2 étoiles">★<span class="visually-hidden">2 étoiles</span></label>
+                                <label for="note2" title="2 étoiles">
+                                    <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"></path></svg>
+                                    <span class="visually-hidden">2 étoiles</span>
+                                </label>
                                 <input type="radio" id="note1" name="note" value="1">
-                                <label for="note1" title="1 étoile">★<span class="visually-hidden">1 étoile</span></label>
+                                <label for="note1" title="1 étoile">
+                                    <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"></path></svg>
+                                    <span class="visually-hidden">1 étoile</span>
+                                </label>
                             </div>
                         </fieldset>
 
                         <div class="form-group">
                             <label for="avis-commentaire">Votre avis * (20 caractères minimum)</label>
                             <textarea id="avis-commentaire" name="commentaire" rows="4" minlength="20" maxlength="600" placeholder="Qu’avez-vous pensé de l’intervention, de l’équipe, du suivi ?" required data-required="Rédigez votre avis." title="Votre avis doit contenir au moins 20 caractères."></textarea>
+                            <small class="avis-compteur"><span id="compteur-avis">0</span> / 600</small>
                         </div>
 
                         <div class="form-group consent">
@@ -179,14 +212,14 @@
 
                         <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
 
-                        <button type="submit" class="btn-submit avis-btn-submit">Publier mon avis</button>
+                        <button type="submit" class="avis-btn-submit">Publier mon avis</button>
                     </form>
                 </div>
             </div>
         </section>
     </main>
 
-     <footer class="site-footer">
+    <footer class="site-footer">
         <h2 class="footer-quote">et votre Espace <span>devient Beauté</span></h2>
         <div class="footer-divider-top"></div>
         <div class="footer-container">
