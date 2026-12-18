@@ -1495,3 +1495,67 @@ body:has(.page-connexion) .theme-toggle img.theme-icon-img {
   border-color: rgba(28, 18, 25, 0.18) !important;
   box-shadow: 0 6px 20px rgba(28, 18, 25, 0.12) !important;
 }
+
+/* ---------- Abonnements : bascule Annuel / Mensuel (accueil, compétences) ---------- */
+.bascule-abonnement {
+  display: flex;
+  width: max-content;
+  gap: .35rem;
+  margin: 1.5rem auto 0;
+  padding: .35rem;
+  border-radius: 999px;
+  border: 1px solid var(--jade-line);
+  background-color: var(--jade-surface);
+}
+
+.bascule-btn {
+  padding: .6rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--jade-grey);
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.bascule-btn span { margin-left: .3rem; color: var(--jade-rose); }
+.bascule-btn.active { background-color: var(--jade-wine); color: #f5efe6; }
+.bascule-btn.active span { color: #f5efe6; }
+
+.p-mensuel,
+.is-mensuel .p-annuel { display: none; }
+.is-mensuel .p-mensuel { display: block; }
+
+.note-prix {
+  margin: .4rem 0 0;
+  font-size: .74rem;
+  line-height: 1.45;
+  color: var(--jade-grey);
+}
+
+.vedette .note-prix,
+.mis-en-avant .note-prix { color: rgba(245, 239, 230, .78); }
+
+.prix .des {
+  font-family: var(--font-body);
+  font-size: .8rem;
+  opacity: .75;
+}
+
+body.page-prestations .carte-forfait .prix.p-annuel,
+body.page-prestations .carte-forfait .prix.p-mensuel {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+body.page-prestations .carte-forfait .note-prix {
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--jade-line);
+}
+
+body.page-prestations .carte-forfait.mis-en-avant .note-prix {
+  border-color: rgba(245, 239, 230, .2);
+}
