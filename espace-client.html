@@ -114,14 +114,17 @@
       <div class="tab-content">
         <div class="tab-pane fade show active" id="onglet-apercu" role="tabpanel" aria-labelledby="btn-apercu" tabindex="0">
           <div class="row g-3 g-lg-4" id="indicateurs"></div>
-          <div class="carte-espace mt-5 d-none" id="blocAFaire">
-            <h2 class="titre-carte mb-3">À faire en priorité</h2>
-            <div class="d-flex flex-column gap-2" id="listeAFaire"></div>
-          </div>
-          <div class="carte-espace mt-4">
-            <h2 class="titre-carte">Prochaines interventions</h2>
-            <p class="texte-carte mt-1">Prestations confirmées et programmées dans votre établissement.</p>
-            <div id="listeProchaines"></div>
+          <div class="row g-3 g-lg-4 mt-2">
+            <div class="col-lg-6">
+              <div class="carte-espace h-100">
+                <h2 class="titre-carte">Prochaines interventions</h2>
+                <div id="listeProchaines"></div>
+                <button type="button" class="bouton-principal mt-3" data-action="onglet:prestations">Voir les prestations</button>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="carte-espace h-100" id="resumeFormule"></div>
+            </div>
           </div>
         </div>
 
