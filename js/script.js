@@ -1244,38 +1244,35 @@ if (document.getElementById('view')) {
   const views = {
     'Aperçu'() {
       const n = pending();
-      const late = data.factures.filter(f => facStatus(f) === 'En retard').length;
       const kpis = [
-        [count('Planifiée') + count('En cours'), 'Interventions à venir', 'Prestations', 'plan'],
-        [n.Devis, 'Devis à valider', 'Devis', n.Devis ? 'wait' : ''],
-        [n.Factures, 'Factures à régler', 'Factures', late ? 'late' : (n.Factures ? 'wait' : '')],
-        [n.Rapports, 'Rapports non lus', 'Rapports', '']
+        [count('Planifiée') + count('En cours'), 'Interventions à venir', 'Prestations'],
+        [n.Devis, 'Devis à valider', 'Devis'],
+        [n.Factures, 'Factures à régler', 'Factures'],
+        [n.Rapports, 'Rapports non lus', 'Rapports']
       ];
-      const alerts = [
-        [late, 'late', 'Factures', late + ' facture' + (late > 1 ? 's' : '') + ' en retard de paiement'],
-        [n.Factures - late, 'wait', 'Factures', (n.Factures - late) + ' facture' + (n.Factures - late > 1 ? 's' : '') + ' à régler'],
-        [n.Devis, 'wait', 'Devis', n.Devis + ' devis à valider'],
-        [n.Rapports, 'plan', 'Rapports', n.Rapports + ' rapport' + (n.Rapports > 1 ? 's' : '') + ' à consulter']
-      ].filter(([v, , t]) => v > 0 && can(t));
       const next = data.prestations.filter(p => ['Planifiée', 'En cours'].includes(p.s)).sort(byDate).slice(0, 4);
-      const abo = data.abonnement ? aboCard(false) : (can('Contrats') ? cardHTML({ title: 'Aucun abonnement', note: 'Un abonnement inclut des heures de prestation chaque mois et un tarif préférentiel.', foot: [btn('tab:Contrats', 'Voir les formules')] }) : '');
-      return `<div class="kpi-grid">${kpis.map(([v, l, t, k]) => `<button type="button" class="kpi-card${k ? ' kpi-' + k : ''}"${can(t) ? ` data-a="tab:${t}"` : ' disabled'}><span class="kpi-number">${v}</span><span class="kpi-label">${l}</span></button>`).join('')}</div>
-${alerts.length ? `${title2('À faire en priorité')}<div class="client-alerts">${alerts.map(([, k, t, l]) => `<button type="button" class="client-alert al-${k}" data-a="tab:${t}"><span>${l}</span><span class="client-alert-go">Ouvrir →</span></button>`).join('')}</div>` : ''}
-${title2('Prochaines interventions')}<div class="admin-stack">${next.map(prestaCard).join('') || empty('Aucune intervention planifiée.' + (canOrder ? ' Utilisez « Demander une prestation » pour commencer.' : ''))}</div>
-${abo ? `${title2('Formule souscrite')}${abo}` : ''}`;
+      const a = data.abonnement, pl = a && (PLANS[a.plan] || PLANS.signature), annuel = a && a.mode !== 'mensuel';
+      const formule = a
+        ? `<p class="admin-subtitle">${annuel ? 'Abonnement annuel, engagement 12 mois' : 'Abonnement mensuel, sans engagement'}.</p><p class="client-price">${esc(pl.nom)} · ${euro(annuel ? pl.mois : pl.mensuel)} HT / mois</p><div class="client-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round(a.used / pl.h * 100))}%"></i></div><p class="admin-toolbar-text">${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an.</p>`
+        : '<p class="admin-subtitle">Un abonnement inclut des heures de prestation chaque mois et un tarif préférentiel.</p>';
+      return `<div class="kpi-grid">${kpis.map(([v, l, t]) => `<button type="button" class="kpi-card"${can(t) ? ` data-a="tab:${t}"` : ' disabled'}><span class="kpi-number">${v}</span><span class="kpi-label">${l}</span></button>`).join('')}</div>
+<div class="admin-overview-grid">
+<div class="admin-card"><h2>Prochaines interventions</h2><ul class="admin-feed-list">${next.map(p => `<li class="admin-feed-item"><strong>${esc(p.t)} — ${esc(p.z)}</strong><span>${esc(dLong(p.d))}</span></li>`).join('') || '<li class="admin-feed-item">Aucune intervention planifiée.</li>'}</ul>${can('Prestations') ? `<div class="admin-actions-row">${btn('tab:Prestations', 'Voir les prestations')}</div>` : ''}</div>
+${can('Contrats') ? `<div class="admin-card"><h2>Votre formule</h2>${formule}<div class="admin-actions-row">${btn('tab:Contrats', a ? 'Voir le contrat' : 'Voir les formules')}</div></div>` : ''}
+</div>`;
     },
     'Prestations'() {
       const list = data.prestations.filter(p => FILTERS[state.filter].includes(p.s)).sort((a, b) => state.filter === 'Terminées' ? byDate(b, a) : byDate(a, b));
-      return `<div class="admin-subfilters">${Object.keys(FILTERS).map(k => `<button type="button" class="subfilter-btn${k === state.filter ? ' active' : ''}" aria-pressed="${k === state.filter}" data-a="filt:${k}">${k}</button>`).join('')}</div><div class="admin-stack">${list.map(prestaCard).join('') || empty('Aucune prestation dans cette catégorie.')}</div>`;
+      return `<div class="admin-subfilters">${Object.keys(FILTERS).map(k => `<button type="button" class="subfilter-btn${k === state.filter ? ' active' : ''}" aria-pressed="${k === state.filter}" data-a="filt:${k}">${k}</button>`).join('')}</div><div class="admin-cards-grid">${list.map(prestaCard).join('') || empty('Aucune prestation dans cette catégorie.')}</div>`;
     },
-    'Devis'() { return `<p class="admin-toolbar-text">Vos demandes de chiffrage et propositions tarifaires, les plus urgentes en premier.</p><div class="admin-stack">${[...data.devis].sort(byTone(devStatus)).map(devisCard).join('') || empty('Aucun devis pour le moment. Une demande de prestation « sur devis » apparaîtra ici une fois chiffrée.')}</div>`; },
+    'Devis'() { return `<p class="admin-toolbar-text">Vos demandes de chiffrage et propositions tarifaires, les plus urgentes en premier.</p><div class="admin-cards-grid">${[...data.devis].sort(byTone(devStatus)).map(devisCard).join('') || empty('Aucun devis pour le moment. Une demande de prestation « sur devis » apparaîtra ici une fois chiffrée.')}</div>`; },
     'Contrats'() {
       const tag = { contrat: 'Inclus', grille: 'Grille', devis: 'Sur devis' };
       const gl = g => g.m === 'devis' ? 'Sur devis' : euro(g.p) + ' HT / ' + g.u;
-      return `${title2('Votre abonnement')}${data.abonnement ? aboCard(true) : `<p class="admin-toolbar-text">Vous n’avez pas encore d’abonnement. Mensuel sans engagement, ou annuel avec 10 % de remise :</p><div class="admin-stack">${Object.keys(PLANS).map(planCard).join('')}</div>`}
-${title2('Grille de prestations')}<div class="admin-stack">${GRILLE.map(g => cardHTML({ tag: tag[g.m], title: esc(g.t), details: [gl(g)] })).join('')}</div>
-${title2('Forfaits')}<div class="admin-stack">${FORFAITS.map(f => cardHTML({ tag: 'Prix ferme', title: esc(f.t), price: euro(f.p) + ' HT', foot: canOrder ? [btn('order:f:' + f.id, 'Commander')] : [] })).join('')}</div>
-${data.demandes.length ? `${title2('Vos demandes')}<div class="admin-stack">${data.demandes.map(r => cardHTML({ tag: esc(dFull(r.date)), title: esc(r.type), status: 'Enregistrée', details: ['Par ' + esc(r.par)] })).join('')}</div>` : ''}`;
+      return `${title2('Votre abonnement')}${data.abonnement ? aboCard(true) : `<p class="admin-toolbar-text">Vous n’avez pas encore d’abonnement. Mensuel sans engagement, ou annuel avec 10 % de remise :</p><div class="admin-cards-grid">${Object.keys(PLANS).map(planCard).join('')}</div>`}
+${title2('Grille de prestations')}<div class="admin-cards-grid">${GRILLE.map(g => cardHTML({ tag: tag[g.m], title: esc(g.t), details: [gl(g)] })).join('')}</div>
+${title2('Forfaits')}<div class="admin-cards-grid">${FORFAITS.map(f => cardHTML({ tag: 'Prix ferme', title: esc(f.t), price: euro(f.p) + ' HT', foot: canOrder ? [btn('order:f:' + f.id, 'Commander')] : [] })).join('')}</div>
+${data.demandes.length ? `${title2('Vos demandes')}<div class="admin-cards-grid">${data.demandes.map(r => cardHTML({ tag: esc(dFull(r.date)), title: esc(r.type), status: 'Enregistrée', details: ['Par ' + esc(r.par)] })).join('')}</div>` : ''}`;
     },
     'Factures'() {
       const open = data.factures.filter(f => f.s !== 'Payée');
@@ -1283,16 +1280,16 @@ ${data.demandes.length ? `${title2('Vos demandes')}<div class="admin-stack">${da
       const late = open.filter(f => facStatus(f) === 'En retard');
       const list = [...data.factures].sort(byTone(facStatus));
       return `${due ? `<div class="client-due ${late.length ? 'al-late' : 'al-wait'}"><div><span class="client-due-label">Montant restant à régler</span><strong>${euro(due)} HT</strong></div><span class="client-due-info">${late.length ? late.length + ' facture' + (late.length > 1 ? 's' : '') + ' en retard' : open.length + ' facture' + (open.length > 1 ? 's' : '') + ' en attente'}</span></div>` : `<div class="client-due al-ok"><div><span class="client-due-label">Situation</span><strong>Tout est réglé</strong></div></div>`}
-<div class="admin-stack">${list.map(f => { const s = facStatus(f); return cardHTML({ tag: esc(f.r), title: esc(f.t), status: s, price: euro(f.m) + ' HT', details: [`${ico('calendar')} Échéance : ${esc(dFull(f.x))}`] }); }).join('') || empty('Aucune facture pour le moment.')}</div>`;
+<div class="admin-cards-grid">${list.map(f => { const s = facStatus(f); return cardHTML({ tag: esc(f.r), title: esc(f.t), status: s, price: euro(f.m) + ' HT', details: [`${ico('calendar')} Échéance : ${esc(dFull(f.x))}`] }); }).join('') || empty('Aucune facture pour le moment.')}</div>`;
     },
     'Rapports'() {
       const list = [...data.rapports].sort((a, b) => (a.lu === b.lu ? 0 : a.lu ? 1 : -1));
-      return `<p class="admin-toolbar-text">Un rapport est publié après chaque intervention.</p><div class="admin-stack">${list.map(r => cardHTML({ tag: esc(dFull(r.d)), title: esc(r.t), status: r.lu ? '' : 'Nouveau', note: esc(r.n), foot: [r.lu ? '' : btn('lu:' + r.id, 'Marquer comme lu'), btn('req:signalement', 'Signaler un point', true)].filter(Boolean) })).join('') || empty('Aucun rapport pour le moment : ils apparaissent ici après chaque intervention.')}</div>`;
+      return `<p class="admin-toolbar-text">Un rapport est publié après chaque intervention.</p><div class="admin-cards-grid">${list.map(r => cardHTML({ tag: esc(dFull(r.d)), title: esc(r.t), status: r.lu ? '' : 'Nouveau', note: esc(r.n), foot: [r.lu ? '' : btn('lu:' + r.id, 'Marquer comme lu'), btn('req:signalement', 'Signaler un point', true)].filter(Boolean) })).join('') || empty('Aucun rapport pour le moment : ils apparaissent ici après chaque intervention.')}</div>`;
     },
     'Profil'() {
       const team = JCAuth.usersOf(hotel.id);
       return `${title2('Mon profil')}<div class="admin-card"><dl class="prof flush"><dt>Établissement</dt><dd>${esc(hotel.nom)}</dd><dt>Nom</dt><dd>${esc(user.nom)}</dd><dt>Rôle</dt><dd>${esc(user.role)}</dd><dt>E-mail</dt><dd>${esc(user.email)}</dd>${hotel.tel ? `<dt>Téléphone</dt><dd>${esc(hotel.tel)}</dd>` : ''}</dl></div>
-${title2('Équipe')}<div class="admin-stack">${team.map(u => cardHTML({ tag: esc(u.role), title: esc(u.nom), details: [esc(u.email)] })).join('')}</div>
+${title2('Équipe')}<div class="admin-cards-grid">${team.map(u => cardHTML({ tag: esc(u.role), title: esc(u.nom), details: [esc(u.email)] })).join('')}</div>
 ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id="collab-form" novalidate>
 <div class="form-group"><label for="c-nom">Nom et prénom *</label><input type="text" id="c-nom" autocomplete="off" required data-required="Indiquez le nom."></div>
 <div class="form-group"><label for="c-email">E-mail *</label><input type="email" id="c-email" autocomplete="off" required data-required="Indiquez l’adresse e-mail." title="Entrez une adresse e-mail valide."></div>
