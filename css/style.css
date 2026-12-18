@@ -4047,7 +4047,7 @@ body.light-mode .form_status.ko {
         height: auto;
         min-height: 480px;
         max-height: none;
-        padding: 124px 1.25rem 2.25rem;
+        padding: 124px 1.25rem 1.75rem;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
@@ -4091,8 +4091,20 @@ body.light-mode .form_status.ko {
         font-size: 0.92rem;
     }
 
-    body.page-contact .scroll-indicator {
-        display: none;
+    body.page-contact .hero_header .scroll-indicator {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        margin: 2rem auto 0;
+        display: flex;
+        justify-content: center;
+        align-self: center;
+    }
+
+    body.page-contact .hero_header .scroll-pill {
+        width: 30px;
+        height: 48px;
     }
 
     body.page-contact .contact-band {
