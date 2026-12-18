@@ -39,10 +39,10 @@ const TYPES_DOCUMENT = {
 
 // Couleur du badge selon le statut
 const CLASSES_STATUT = {
-  demandee: 'orange', planifiee: '', en_cours: 'plein', terminee: 'vert', annulee: 'gris',
+  demandee: 'orange', planifiee: 'bleu', en_cours: 'bleu', terminee: 'vert', annulee: 'gris',
   nouvelle: 'plein', planifiee_demande: 'vert', refusee: 'gris',
   'À payer': 'orange', 'Payée': 'vert', 'Actif': 'vert', 'Accepté': 'vert',
-  'Résilié': 'gris', 'Refusé': 'gris', 'En attente': '', 'À renouveler': ''
+  'Résilié': 'gris', 'Refusé': 'gris', 'En attente': 'orange', 'À renouveler': 'orange'
 };
 
 let donnees = null;
@@ -120,9 +120,9 @@ function donneesDeDepart() {
       { id: 1, ref: 'CTR-2026-004', type: 'contrat', client: CLIENTS[0], titre: 'Abonnement annuel : Forfait Signature', montant: 1690, emis: dateDans(-14), statut: 'À renouveler' },
       { id: 2, ref: 'CTR-2026-007', type: 'contrat', client: CLIENTS[1], titre: 'Abonnement mensuel : Forfait Prestige', montant: 2990, emis: dateDans(-60), statut: 'Actif' },
       { id: 3, ref: 'DEV-2026-018', type: 'devis', client: CLIENTS[0], titre: 'Remise à blanc — suites du 5e étage', montant: 1840, emis: dateDans(-10), statut: 'En attente' },
-      { id: 4, ref: 'FAC-2026-104', type: 'facture', client: CLIENTS[0], titre: 'Abonnement annuel Signature — mois en cours', montant: 1690, emis: dateDans(-2), statut: 'À payer' },
-      { id: 5, ref: 'FAC-2026-103', type: 'facture', client: CLIENTS[1], titre: 'Abonnement mensuel Prestige — mois en cours', montant: 2990, emis: dateDans(-2), statut: 'À payer' },
-      { id: 6, ref: 'FAC-2026-091', type: 'facture', client: CLIENTS[0], titre: 'Abonnement annuel Signature — mois précédent', montant: 1690, emis: dateDans(-32), statut: 'Payée' }
+      { id: 4, ref: 'FAC-2026-104', type: 'facture', client: CLIENTS[0], titre: 'Abonnement Signature annuel — échéance du mois (mois 3/12)', montant: 1690, emis: dateDans(-2), statut: 'À payer' },
+      { id: 5, ref: 'FAC-2026-103', type: 'facture', client: CLIENTS[1], titre: 'Abonnement Prestige mensuel — échéance du mois', montant: 2990, emis: dateDans(-2), statut: 'À payer' },
+      { id: 6, ref: 'FAC-2026-091', type: 'facture', client: CLIENTS[0], titre: 'Abonnement Signature annuel — échéance du mois (mois 2/12)', montant: 1690, emis: dateDans(-32), statut: 'Payée' }
     ]
   };
 }

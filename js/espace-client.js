@@ -87,6 +87,14 @@ function dateDans(jours) {
   return d.toISOString().split('T')[0];
 }
 
+/* Abonnement commencé il y a deux mois : on est au mois 3/12 de l'engagement */
+const DEBUT_ABONNEMENT = dateDans(-62);
+function moisEngagement(debut) {
+  const a = new Date(debut + 'T12:00:00'), b = new Date();
+  const n = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + (b.getDate() >= a.getDate() ? 1 : 0);
+  return Math.max(1, Math.min(12, n));
+}
+
 const DEVIS_DEFAUT = [
   {
     id: "DEV-2026-042",
@@ -123,7 +131,7 @@ const DEVIS_DEFAUT = [
 const FACTURES_DEFAUT = [
   {
     id: "FAC-2026-104",
-    titre: "Abonnement annuel Signature — mois en cours",
+    titre: `Abonnement Signature annuel — échéance du mois (mois ${moisEngagement(DEBUT_ABONNEMENT)}/12)`,
     montant: 1690,
     emis: dateDans(-3),
     echeance: dateDans(27),
@@ -131,7 +139,7 @@ const FACTURES_DEFAUT = [
   },
   {
     id: "FAC-2026-102",
-    titre: "Abonnement annuel Signature — mois précédent",
+    titre: `Abonnement Signature annuel — échéance du mois (mois ${moisEngagement(DEBUT_ABONNEMENT) - 1}/12)`,
     montant: 1690,
     emis: dateDans(-33),
     echeance: dateDans(-3),
@@ -172,7 +180,7 @@ const FORMULES = {
   Signature: { mois: 1690, mensuel: 1890, heures: 60, resume: "Essentiel + remises à blanc après départ, textiles délicats, interlocuteur dédié." },
   Prestige: { mois: 2690, mensuel: 2990, heures: 90, resume: "Signature + vitrerie, astreinte urgence 24h/24 et reporting mensuel." }
 };
-const ABONNEMENT = { ref: "CTR-2026-008", formule: "Signature", mode: "annuel", debut: "2026-01-01", fin: "2026-12-31", heuresUtilisees: 512 };
+const ABONNEMENT = { ref: "CTR-2026-008", formule: "Signature", mode: "annuel", debut: DEBUT_ABONNEMENT, fin: dateDans(302), heuresUtilisees: 130 };
 
 /* Couleur par statut : rouge = en retard, orange = en attente, vert = terminé/payé, bleu-gris = planifié/en cours */
 const STATUTS = {
@@ -225,7 +233,7 @@ const chargerPrestations = () => chargerListe('jadeInterventionsV3', DONNEES_DEF
 const enregistrerPrestations = liste => enregistrerListe('jadeInterventionsV3', liste);
 
 /* Statut calculé : une facture non réglée après l'échéance passe en retard, un devis non validé expire */
-const chargerFactures = () => chargerListe('jadeClientFacturesV3', FACTURES_DEFAUT)
+const chargerFactures = () => chargerListe('jadeClientFacturesV4', FACTURES_DEFAUT)
   .map(f => ({ ...f, statut: f.statut === 'a_regler' && f.echeance < dateDans(0) ? 'en_retard' : f.statut }));
 const chargerDevis = () => chargerListe('jadeClientDevisV3', DEVIS_DEFAUT)
   .map(d => ({ ...d, statut: d.statut === 'a_valider' && d.echeance < dateDans(0) ? 'expire' : d.statut }));
@@ -266,7 +274,7 @@ function initialiserActions() {
       majStatut('jadeClientDevisV3', DEVIS_DEFAUT, id, 'valide');
       afficherNotification(`Le devis ${id} a été accepté.`);
     } else if (action === 'regler') {
-      majStatut('jadeClientFacturesV3', FACTURES_DEFAUT, id, 'reglee');
+      majStatut('jadeClientFacturesV4', FACTURES_DEFAUT, id, 'reglee');
       afficherNotification(`La facture ${id} a été marquée comme réglée.`);
     } else if (action === 'lire') {
       majStatut('jadeClientRapportsV3', RAPPORTS_DEFAUT, id, 'lu');
@@ -349,7 +357,7 @@ function afficherApercu() {
   const f = FORMULES[ABONNEMENT.formule], annuel = ABONNEMENT.mode === 'annuel';
   document.getElementById('resumeFormule').innerHTML = `
     <h2 class="titre-carte">Votre formule</h2>
-    <p class="texte-carte">${annuel ? 'Abonnement annuel, engagement 12 mois' : 'Abonnement mensuel, sans engagement'}.</p>
+    <p class="texte-carte">${annuel ? `Abonnement annuel, mois ${moisEngagement(ABONNEMENT.debut)}/12 de l'engagement` : 'Abonnement mensuel, sans engagement'}.</p>
     <p class="prix-client">${ABONNEMENT.formule} · ${euro(annuel ? f.mois : f.mensuel)} <small>HT / mois</small></p>
     <div class="barre mb-2"><span style="width:${Math.min(100, Math.round(ABONNEMENT.heuresUtilisees / (f.heures * 12) * 100))}%"></span></div>
     <p class="texte-carte">${ABONNEMENT.heuresUtilisees} h utilisées sur ${f.heures * 12} h incluses par an.</p>
@@ -421,7 +429,7 @@ function afficherContrats() {
   const pct = Math.min(100, Math.round(ABONNEMENT.heuresUtilisees / heuresAn * 100));
   document.getElementById('listeContrats').innerHTML = carte({
     ton: 'ok',
-    tag: `${ABONNEMENT.ref} · ${annuel ? 'abonnement annuel, engagement 12 mois' : 'abonnement mensuel, sans engagement'}`,
+    tag: `${ABONNEMENT.ref} · ${annuel ? `abonnement annuel, mois ${moisEngagement(ABONNEMENT.debut)}/12 de l'engagement` : 'abonnement mensuel, sans engagement'}`,
     titre: `Forfait ${ABONNEMENT.formule}`,
     statut: 'valide',
     prix: `${euro(annuel ? f.mois : f.mensuel)} <small>HT / mois${annuel ? ` · soit ${euro(f.mois * 12)} HT / an` : ''}</small>`,
