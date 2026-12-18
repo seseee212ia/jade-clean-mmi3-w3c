@@ -91,7 +91,7 @@ function initMenuMobile() {
     closeBtn.type = 'button';
     closeBtn.className = 'bs-mobile-menu-close';
     closeBtn.setAttribute('aria-label', 'Fermer le menu');
-    closeBtn.innerHTML = '&times;';
+    closeBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
     closeBtn.addEventListener('click', fermer);
 
     actions.appendChild(loginBtn);
@@ -535,6 +535,12 @@ function monterMenuProfilNavbar(role, pageCourante, estSurEspacePrive) {
       });
       menuMobileList.appendChild(liLogout);
     }
+  }
+
+  const mobileLoginLink = document.querySelector('.bs-mobile-menu-login');
+  if (mobileLoginLink) {
+    mobileLoginLink.href = urlEspace;
+    mobileLoginLink.textContent = 'Mon espace';
   }
 }
 
