@@ -235,7 +235,7 @@
    Pour la mise en production avec de vrais utilisateurs, remplacez les fonctions de JCAuth
    (login, signup, addUser, session, saveHotel) par des appels à votre API sécurisée. */
 const JCAuth = (() => {
-  const K_USERS = 'jc-users', K_HOTELS = 'jc-hotels', K_SESSION = 'jc-session', K_TRY = 'jc-attempts', K_EXPIRED = 'jc-session-expired';
+  const K_USERS = 'jc-users-v2', K_HOTELS = 'jc-hotels-v2', K_SESSION = 'jc-session', K_TRY = 'jc-attempts', K_EXPIRED = 'jc-session-expired';
   const TTL = 25 * 60 * 1000; /* déconnexion automatique après 25 min d'inactivité (possibilité de mettre 30 min ) */
   const TTL_MINUTES = Math.round(TTL / 60000);
   const read = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -244,6 +244,14 @@ const JCAuth = (() => {
   const toISO = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const iso = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return toISO(d); };
   const norm = e => String(e).trim().toLowerCase();
+  /* Numéro du mois en cours dans l'engagement (1 à 12) */
+  const moisEngagement = (debut, ref = iso(0)) => {
+    const a = new Date(debut + 'T12:00:00'), b = new Date(ref + 'T12:00:00');
+    return Math.max(1, Math.min(12, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + (b.getDate() >= a.getDate() ? 1 : 0)));
+  };
+  const finEngagement = debut => { const d = new Date(debut + 'T12:00:00'); d.setFullYear(d.getFullYear() + 1); d.setDate(d.getDate() - 1); return toISO(d); };
+  const DEBUT_DEMO = iso(-62);
+  const echeance = (mois) => `Abonnement Prestige annuel — échéance du mois (mois ${mois}/12)`;
   const emptyData = () => ({ seq: { id: 100, dev: 1, fac: 1 }, prestations: [], devis: [], rapports: [], factures: [], abonnement: null, demandes: [] });
 
   /* Données de démonstration (dates calculées par rapport à aujourd'hui) */
@@ -268,11 +276,11 @@ const JCAuth = (() => {
       { id: 22, t: 'Nettoyage des vitres — façade', d: iso(-19), n: 'Façade intérieure et patio. Aucune anomalie.', lu: true }
     ],
     factures: [
-      { id: 31, r: 'FAC-2026-041', t: 'Abonnement annuel Prestige — mois en cours', m: 2690, x: iso(6), s: 'En attente' },
-      { id: 32, r: 'FAC-2026-036', t: 'Abonnement annuel Prestige — mois précédent', m: 2690, x: iso(-24), s: 'Payée' },
+      { id: 31, r: 'FAC-2026-041', t: echeance(moisEngagement(DEBUT_DEMO)), m: 2690, x: iso(6), s: 'En attente' },
+      { id: 32, r: 'FAC-2026-036', t: echeance(moisEngagement(DEBUT_DEMO) - 1), m: 2690, x: iso(-24), s: 'Payée' },
       { id: 33, r: 'FAC-2026-033', t: 'Remise à blanc — étage 3', m: 1500, x: iso(-14), s: 'En retard' }
     ],
-    abonnement: { plan: 'prestige', mode: 'annuel', debut: '2026-01-01', fin: '2026-12-31', used: 186 },
+    abonnement: { plan: 'prestige', mode: 'annuel', debut: DEBUT_DEMO, fin: finEngagement(DEBUT_DEMO), used: 186 },
     demandes: []
   });
 
@@ -429,7 +437,7 @@ const JCAuth = (() => {
     return { ok: true };
   }
 
-  return { login, loginClient, signup, addUser, session, logout, saveHotel, usersOf, iso, toISO, touch, changePassword, consumeExpired, isExpiredPending, TTL_MINUTES };
+  return { moisEngagement, login, loginClient, signup, addUser, session, logout, saveHotel, usersOf, iso, toISO, touch, changePassword, consumeExpired, isExpiredPending, TTL_MINUTES };
 })();
 
 /* ===== Menu du compte dans l'en-tête (toutes les pages, quand le client est connecté) ===== */
@@ -1233,7 +1241,7 @@ if (document.getElementById('view')) {
     const annuel = a.mode !== 'mensuel';
     const pct = Math.min(100, Math.round(a.used / pl.h * 100));
     const foot = full && isDir ? [btn('req:renouvellement', annuel ? 'Demander un renouvellement' : 'Passer en annuel (-10 %)'), btn('req:modification de formule', 'Demander une modification', true)] : [];
-    return cardHTML({ tag: annuel ? 'Abonnement annuel · engagement 12 mois' : 'Abonnement mensuel · sans engagement', title: esc(pl.nom), status: 'Actif', price: `${euro(annuel ? pl.mois : pl.mensuel)} HT / mois`, extra: `<div class="client-progress" aria-hidden="true"><i style="width:${pct}%"></i></div>`, details: [`${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an`, `${ico('calendar')} ${annuel ? `Du ${esc(dFull(a.debut))} au ${esc(dFull(a.fin))}` : `Depuis le ${esc(dFull(a.debut))}, résiliable chaque mois`}`], foot });
+    return cardHTML({ tag: annuel ? 'Abonnement annuel · engagement 12 mois' : 'Abonnement mensuel · sans engagement', title: esc(pl.nom), status: 'Actif', price: `${euro(annuel ? pl.mois : pl.mensuel)} HT / mois`, extra: `<div class="client-progress" aria-hidden="true"><i style="width:${pct}%"></i></div>`, details: [annuel ? `Mois ${JCAuth.moisEngagement(a.debut)}/12 de l’engagement` : 'Sans engagement', `${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an`, `${ico('calendar')} ${annuel ? `Du ${esc(dFull(a.debut))} au ${esc(dFull(a.fin))}` : `Depuis le ${esc(dFull(a.debut))}, résiliable chaque mois`}`], foot });
   }
   const planCard = id => {
     const p = PLANS[id];
@@ -1253,7 +1261,7 @@ if (document.getElementById('view')) {
       const next = data.prestations.filter(p => ['Planifiée', 'En cours'].includes(p.s)).sort(byDate).slice(0, 4);
       const a = data.abonnement, pl = a && (PLANS[a.plan] || PLANS.signature), annuel = a && a.mode !== 'mensuel';
       const formule = a
-        ? `<p class="admin-subtitle">${annuel ? 'Abonnement annuel, engagement 12 mois' : 'Abonnement mensuel, sans engagement'}.</p><p class="client-price">${esc(pl.nom)} · ${euro(annuel ? pl.mois : pl.mensuel)} HT / mois</p><div class="client-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round(a.used / pl.h * 100))}%"></i></div><p class="admin-toolbar-text">${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an.</p>`
+        ? `<p class="admin-subtitle">${annuel ? `Abonnement annuel, mois ${JCAuth.moisEngagement(a.debut)}/12 de l’engagement` : 'Abonnement mensuel, sans engagement'}.</p><p class="client-price">${esc(pl.nom)} · ${euro(annuel ? pl.mois : pl.mensuel)} HT / mois</p><div class="client-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round(a.used / pl.h * 100))}%"></i></div><p class="admin-toolbar-text">${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an.</p>`
         : '<p class="admin-subtitle">Un abonnement inclut des heures de prestation chaque mois et un tarif préférentiel.</p>';
       return `<div class="kpi-grid">${kpis.map(([v, l, t]) => `<button type="button" class="kpi-card"${can(t) ? ` data-a="tab:${t}"` : ' disabled'}><span class="kpi-number">${v}</span><span class="kpi-label">${l}</span></button>`).join('')}</div>
 <div class="admin-overview-grid">
@@ -1320,7 +1328,7 @@ ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id
     if (!window.confirm('Souscrire à la formule ' + pl.nom + ' ?\n' + (annuel ? 'Engagement 12 mois : ' + euro(prix) + ' HT par mois (soit ' + euro(prix * 12) + ' HT par an).' : 'Sans engagement : ' + euro(prix) + ' HT par mois, résiliable chaque mois.') + '\n' + pl.h / 12 + ' h de prestations incluses par mois.')) return;
     const fin = new Date(today() + 'T12:00:00'); fin.setFullYear(fin.getFullYear() + 1); fin.setDate(fin.getDate() - 1);
     data.abonnement = { plan: id, mode: annuel ? 'annuel' : 'mensuel', debut: today(), fin: JCAuth.toISO(fin), used: 0 };
-    data.factures.unshift({ id: uid(), r: 'FAC-' + new Date().getFullYear() + '-' + String(data.seq.fac++).padStart(3, '0'), t: 'Abonnement ' + (annuel ? 'annuel ' : 'mensuel ') + pl.nom + ' — premier mois', m: prix, x: JCAuth.iso(30), s: 'En attente' });
+    data.factures.unshift({ id: uid(), r: 'FAC-' + new Date().getFullYear() + '-' + String(data.seq.fac++).padStart(3, '0'), t: 'Abonnement ' + pl.nom + (annuel ? ' annuel — échéance du mois (mois 1/12)' : ' mensuel — échéance du mois'), m: prix, x: JCAuth.iso(30), s: 'En attente' });
     persist(); notify('abonnement', data.abonnement);
     toast('Abonnement ' + pl.nom + ' souscrit. Votre première facture est disponible.');
     render();

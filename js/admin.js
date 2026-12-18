@@ -1,8 +1,8 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-    const STORAGE_KEY = 'jadeCleanAdminUseCasesV3';
-    const JC_HOTELS_KEY = 'jc-hotels';
+    const STORAGE_KEY = 'jadeCleanAdminUseCasesV4';
+    const JC_HOTELS_KEY = 'jc-hotels-v2';
 
     const FORMULA_PRICES = {
         Essentiel: 890,
@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 id: 'FAC-2026-041',
                 clientId: 'h-prestige',
-                label: 'Abonnement annuel Prestige — mois en cours',
+                label: 'Abonnement Prestige annuel — échéance du mois (mois 3/12)',
                 dueDate: '30 déc. 2026',
                 amountHT: 2690,
                 status: 'en-attente',
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 id: 'FAC-2026-036',
                 clientId: 'CL-02',
-                label: 'Abonnement mensuel Signature — Octobre 2026',
+                label: 'Abonnement Signature mensuel — échéance d’octobre 2026',
                 dueDate: '30 nov. 2026',
                 amountHT: 1890,
                 status: 'payee',
@@ -370,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="admin-item-meta-tag">${escapeHtml(d.standing)} • ${escapeHtml(d.date)}</span>
                         <h3 class="admin-item-title">${escapeHtml(d.hotel)} — ${escapeHtml(d.formula)}</h3>
                     </div>
-                    <span class="admin-badge">${d.status === 'nouvelles' ? 'NOUVELLE DEMANDE' : escapeHtml(d.conversionType)}</span>
+                    <span class="admin-badge st ${d.status === 'nouvelles' ? 'st-wait' : 'st-ok'}">${d.status === 'nouvelles' ? 'NOUVELLE DEMANDE' : escapeHtml(d.conversionType)}</span>
                 </div>
                 <div class="admin-item-details">
                     <span>${escapeHtml(d.summary)}</span>
@@ -852,7 +852,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="admin-item-meta-tag">${escapeHtml(ag.specialty)}</span>
                         <h3 class="admin-item-title">${escapeHtml(ag.name)}</h3>
                     </div>
-                    <span class="admin-badge">${ag.available ? 'DISPONIBLE' : 'AFFECTÉ'}</span>
+                    <span class="admin-badge st ${ag.available ? 'st-ok' : 'st-plan'}">${ag.available ? 'DISPONIBLE' : 'AFFECTÉ'}</span>
                 </div>
                 <div class="admin-item-details"><span>Affectation : ${ag.assignedTo ? escapeHtml(ag.assignedTo) : 'Aucune mission en cours'}</span></div>
                 <div class="admin-item-footer">
@@ -905,7 +905,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="admin-item-meta-tag">${escapeHtml(ctr.id)} • Contrat d’abonnement</span>
                         <h3 class="admin-item-title">${escapeHtml(getClient(ctr.clientId).hotel)} — ${escapeHtml(ctr.formula)}</h3>
                     </div>
-                    <span class="admin-badge">ACTIF</span>
+                    <span class="admin-badge st st-ok">ACTIF</span>
                 </div>
                 <div class="admin-item-details">
                     <span>Mensualité : <strong>${formatHT(ctr.monthlyHT)}</strong>${/mensuel/.test(ctr.formula) ? ' (sans engagement)' : ' (engagement 12 mois)'}</span>
@@ -956,7 +956,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="admin-item-meta-tag">${escapeHtml(inv.id)} • ${escapeHtml(getClient(inv.clientId).hotel)}</span>
                         <h3 class="admin-item-title">${escapeHtml(inv.label)}</h3>
                     </div>
-                    <span class="admin-badge">${inv.status === 'payee' ? 'PAYÉE' : 'À PAYER'}</span>
+                    <span class="admin-badge st ${inv.status === 'payee' ? 'st-ok' : 'st-wait'}">${inv.status === 'payee' ? 'PAYÉE' : 'À PAYER'}</span>
                 </div>
                 <div class="admin-item-details">
                     <span>Montant : <strong>${formatHT(inv.amountHT)}</strong></span>

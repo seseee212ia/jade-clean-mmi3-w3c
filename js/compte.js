@@ -38,7 +38,7 @@
 /* Comptes, session et données
    Prototype sans serveur : comptes et données sont enregistrés dans le navigateur (localStorage). */
 const JCAuth = (() => {
-  const K_USERS = 'jc-users', K_HOTELS = 'jc-hotels', K_SESSION = 'jc-session', K_TRY = 'jc-attempts';
+  const K_USERS = 'jc-users-v2', K_HOTELS = 'jc-hotels-v2', K_SESSION = 'jc-session', K_TRY = 'jc-attempts';
   const TTL = 30 * 60 * 1000; /* déconnexion automatique après 30 min d'inactivité */
   const read = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
@@ -46,6 +46,14 @@ const JCAuth = (() => {
   const toISO = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const iso = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return toISO(d); };
   const norm = e => String(e).trim().toLowerCase();
+  /* Numéro du mois en cours dans l'engagement (1 à 12) */
+  const moisEngagement = (debut, ref = iso(0)) => {
+    const a = new Date(debut + 'T12:00:00'), b = new Date(ref + 'T12:00:00');
+    return Math.max(1, Math.min(12, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + (b.getDate() >= a.getDate() ? 1 : 0)));
+  };
+  const finEngagement = debut => { const d = new Date(debut + 'T12:00:00'); d.setFullYear(d.getFullYear() + 1); d.setDate(d.getDate() - 1); return toISO(d); };
+  const DEBUT_DEMO = iso(-62);
+  const echeance = (mois) => `Abonnement Prestige annuel — échéance du mois (mois ${mois}/12)`;
   const emptyData = () => ({ seq: { id: 100, dev: 1, fac: 1 }, prestations: [], devis: [], rapports: [], factures: [], abonnement: null, demandes: [] });
 
   /* Données de démonstration */
@@ -70,11 +78,11 @@ const JCAuth = (() => {
       { id: 22, t: 'Nettoyage des vitres — façade', d: iso(-19), n: 'Façade intérieure et patio. Aucune anomalie.', lu: true }
     ],
     factures: [
-      { id: 31, r: 'FAC-2026-041', t: 'Abonnement annuel Prestige — mois en cours', m: 2690, x: iso(6), s: 'En attente' },
-      { id: 32, r: 'FAC-2026-036', t: 'Abonnement annuel Prestige — mois précédent', m: 2690, x: iso(-24), s: 'Payée' },
+      { id: 31, r: 'FAC-2026-041', t: echeance(moisEngagement(DEBUT_DEMO)), m: 2690, x: iso(6), s: 'En attente' },
+      { id: 32, r: 'FAC-2026-036', t: echeance(moisEngagement(DEBUT_DEMO) - 1), m: 2690, x: iso(-24), s: 'Payée' },
       { id: 33, r: 'FAC-2026-033', t: 'Remise à blanc — étage 3', m: 1500, x: iso(-14), s: 'En retard' }
     ],
-    abonnement: { plan: 'prestige', mode: 'annuel', debut: '2026-01-01', fin: '2026-12-31', used: 186 },
+    abonnement: { plan: 'prestige', mode: 'annuel', debut: DEBUT_DEMO, fin: finEngagement(DEBUT_DEMO), used: 186 },
     demandes: []
   });
 
