@@ -140,31 +140,55 @@
         nav.insertBefore(topBar, nav.firstChild);
     }
 
-    /* ---------- Navbar au scroll + Barre de lecture ---------- */
+  /* ---------- Navbar au scroll + Barre de lecture (aligné sur Bootstrap) ---------- */
     var siteHeader = document.querySelector('.site-header');
-    var barreLecture = document.getElementById('barre-lecture');
-    var lastScrollY = window.scrollY;
+    var barreLecture = document.getElementById('barre-lecture') || document.querySelector('.barre-lecture');
+
+    if (siteHeader && !barreLecture) {
+        barreLecture = document.createElement('div');
+        barreLecture.id = 'barre-lecture';
+        barreLecture.className = 'barre-lecture';
+        barreLecture.setAttribute('aria-hidden', 'true');
+        body.insertBefore(barreLecture, body.firstChild);
+    }
+
+    function updateReadingBar() {
+        if (!barreLecture) return;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        barreLecture.style.width = pct + '%';
+    }
+
+    var lastScrollY = window.scrollY || 0;
+    var scrollThreshold = 10;
 
     window.addEventListener('scroll', function () {
-        var currentY = window.scrollY;
+        updateReadingBar();
 
-        if (siteHeader && (!nav || !nav.classList.contains('active'))) {
-            if (currentY > 110 && currentY > lastScrollY) {
-                siteHeader.classList.add('nav-hidden');
-            } else {
-                siteHeader.classList.remove('nav-hidden');
-            }
+        if (!siteHeader || (nav && nav.classList.contains('active'))) return;
+
+        var currentY = window.scrollY || document.documentElement.scrollTop;
+
+        if (currentY <= 20) {
+            siteHeader.classList.remove('nav-hidden');
+            lastScrollY = 0;
+            return;
+        }
+
+        if (Math.abs(currentY - lastScrollY) <= scrollThreshold) return;
+
+        if (currentY > lastScrollY) {
+            siteHeader.classList.add('nav-hidden');
+        } else {
+            siteHeader.classList.remove('nav-hidden');
         }
         lastScrollY = currentY;
-
-        if (barreLecture) {
-            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            var pct = docHeight > 0 ? Math.min(100, Math.max(0, (currentY / docHeight) * 100)) : 0;
-            barreLecture.style.width = pct + '%';
-        }
     }, { passive: true });
 
-    /* ---------- Animations d'apparition (.reveal) ---------- */
+    window.addEventListener('resize', updateReadingBar, { passive: true });
+    updateReadingBar();
+
+    /* ---------- Animations d'apparition (.reveal — identique à Bootstrap) ---------- */
     document.documentElement.classList.add('js');
     var reveals = document.querySelectorAll('.reveal');
     if (reveals.length && 'IntersectionObserver' in window) {
@@ -175,7 +199,7 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
         reveals.forEach(function (el) { observer.observe(el); });
     } else {
         reveals.forEach(function (el) { el.classList.add('visible'); });
@@ -810,7 +834,7 @@ if (document.getElementById('avis-form')) {
 if (document.getElementById('devis-form')) {
 (() => {
   const ENDPOINT = '';
-  const PHONE = '+33 1 45 00 00 00';
+  const PHONE = '+33 6 89 96 78 21';
 
   const form = document.getElementById('devis-form');
   const status = document.getElementById('form-status');
