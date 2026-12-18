@@ -235,8 +235,9 @@
    Pour la mise en production avec de vrais utilisateurs, remplacez les fonctions de JCAuth
    (login, signup, addUser, session, saveHotel) par des appels à votre API sécurisée. */
 const JCAuth = (() => {
-  const K_USERS = 'jc-users', K_HOTELS = 'jc-hotels', K_SESSION = 'jc-session', K_TRY = 'jc-attempts';
-  const TTL = 30 * 60 * 1000; /* déconnexion automatique après 30 min d'inactivité */
+  const K_USERS = 'jc-users', K_HOTELS = 'jc-hotels', K_SESSION = 'jc-session', K_TRY = 'jc-attempts', K_EXPIRED = 'jc-session-expired';
+  const TTL = 25 * 60 * 1000; /* déconnexion automatique après 25 min d'inactivité (possibilité de mettre 30 min ) */
+  const TTL_MINUTES = Math.round(TTL / 60000);
   const read = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
   const pad = n => String(n).padStart(2, '0');
@@ -336,9 +337,40 @@ const JCAuth = (() => {
     return write(K_USERS, users) ? { ok: true } : { ok: false, error: 'Enregistrement impossible.' };
   }
 
+  function markExpired() {
+    try { localStorage.removeItem(K_SESSION); } catch { /* ignore */ }
+    try { sessionStorage.setItem(K_EXPIRED, '1'); } catch { /* ignore */ }
+  }
+
+  function isExpiredPending() {
+    try { return sessionStorage.getItem(K_EXPIRED) === '1'; } catch { return false; }
+  }
+
+  function consumeExpired() {
+    let flag = false;
+    try {
+      if (sessionStorage.getItem(K_EXPIRED) === '1') {
+        sessionStorage.removeItem(K_EXPIRED);
+        flag = true;
+      }
+    } catch { /* ignore */ }
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('expired') === '1' || url.searchParams.get('session') === 'expiree') {
+      flag = true;
+      url.searchParams.delete('expired');
+      url.searchParams.delete('session');
+      try { window.history.replaceState({}, '', url.toString()); } catch { /* file:// */ }
+    }
+    return flag;
+  }
+
   function session() {
     const s = read(K_SESSION, null);
-    if (!s || s.exp < Date.now()) return null;
+    if (!s) return null;
+    if (s.exp < Date.now()) {
+      markExpired();
+      return null;
+    }
     const user = read(K_USERS, []).find(u => u.email === s.email);
     const hotel = user && read(K_HOTELS, {})[user.hotel];
     if (!hotel) return null;
@@ -347,7 +379,11 @@ const JCAuth = (() => {
     return { user, hotel };
   }
 
-  const logout = () => { try { localStorage.removeItem(K_SESSION); } catch { /* ignore */ } };
+  const logout = () => {
+    try { localStorage.removeItem(K_SESSION); } catch { /* ignore */ }
+    try { sessionStorage.removeItem(K_EXPIRED); } catch { /* ignore */ }
+  };
+    
   const saveHotel = h => { const all = read(K_HOTELS, {}); all[h.id] = h; return write(K_HOTELS, all); };
   const usersOf = hotelId => read(K_USERS, []).filter(u => u.hotel === hotelId);
 
@@ -393,7 +429,7 @@ const JCAuth = (() => {
     return { ok: true };
   }
 
-  return { login, loginClient, signup, addUser, session, logout, saveHotel, usersOf, iso, toISO, touch, changePassword };
+  return { login, loginClient, signup, addUser, session, logout, saveHotel, usersOf, iso, toISO, touch, changePassword, consumeExpired, isExpiredPending, TTL_MINUTES };
 })();
 
 /* ===== Menu du compte dans l'en-tête (toutes les pages, quand le client est connecté) ===== */
@@ -532,12 +568,15 @@ const JCAuth = (() => {
   }
   wrap.querySelector('#pw-open').addEventListener('click', () => { setOpen(false); pwDialog().showModal(); });
 
-  /* Déconnexion automatique après 30 minutes d'inactivité */
+  /* Déconnexion automatique après inactivité */
   ['click', 'keydown', 'pointerdown', 'touchstart', 'scroll'].forEach(ev => document.addEventListener(ev, JCAuth.touch, { passive: true }));
-  setInterval(() => {
+  function checkSessionExpiry() {
     if (JCAuth.session()) return;
-    if (onEspace) window.location.replace('connexion.html?expired=1'); else window.location.reload();
-  }, 15000);
+    if (onEspace) window.location.replace('connexion.html?expired=1');
+    else window.location.reload();
+  }
+  setInterval(checkSessionExpiry, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSessionExpiry(); }); 
 })();
 
 /* ===== connexion (uniquement sur connexion.html) ===== */
@@ -547,9 +586,9 @@ if (document.getElementById('login-form')) {
   const NEXT = 'espace_client.html';
   if (JCAuth.session()) { window.location.replace(NEXT); return; }
 
-  if (new URLSearchParams(window.location.search).get('expired')) {
+  if (new URLSearchParams(window.location.search).get('expired') || JCAuth.isExpiredPending()) {
     const st = $('login-form').querySelector('.form-status');
-    st.textContent = 'Votre session a expiré après 30 minutes d’inactivité. Reconnectez-vous.';
+    st.textContent = 'Votre session a expiré après ' + JCAuth.TTL_MINUTES + ' minutes d’inactivité. Reconnectez-vous.';
     st.className = 'form-status ko';
   }
 
@@ -1078,7 +1117,10 @@ if (document.getElementById('view')) {
 
   /* ---------- Session (voir JCAuth) ---------- */
   const sess = JCAuth.session();
-  if (!sess) { window.location.replace(LOGIN_URL + '?next=espace_client.html'); return; }
+  if (!sess) {
+    window.location.replace(LOGIN_URL + (JCAuth.isExpiredPending() ? '?expired=1' : '?next=espace_client.html'));
+    return;
+  }
   const { user, hotel } = sess;
   const data = hotel.data;
 
@@ -1346,3 +1388,68 @@ ${isDir ? `<h2 class="sec-top">Ajouter un collaborateur</h2><form class="card" i
   render();
 })();
 }
+
+    /* ===== Pop-up de session expirée (toutes les pages) ===== */
+(() => {
+  function showSessionExpiredToast(
+    title = 'Session expirée',
+    message = `Votre session a expiré après ${JCAuth.TTL_MINUTES} minutes d'inactivité.`
+  ) {
+    if (!document.body) return;
+
+    document.querySelectorAll('dialog[open]').forEach(dlg => {
+      if (typeof dlg.close === 'function') dlg.close();
+    });
+
+    const existing = document.querySelector('.jc-session-toast');
+    if (existing) existing.remove();
+
+    const toast = document.createElement('div');
+    toast.className = 'jc-session-toast';
+    toast.setAttribute('role', 'alert');
+    toast.setAttribute('aria-live', 'assertive');
+
+    const icon = document.createElement('span');
+    icon.className = 'jc-session-toast-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    const body = document.createElement('div');
+    body.className = 'jc-session-toast-body';
+
+    const titleEl = document.createElement('strong');
+    titleEl.className = 'jc-session-toast-title';
+    titleEl.textContent = title;
+
+    const textEl = document.createElement('span');
+    textEl.className = 'jc-session-toast-text';
+    textEl.textContent = message;
+
+    body.append(titleEl, textEl);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'jc-session-toast-close';
+    closeBtn.setAttribute('aria-label', 'Fermer la notification');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', () => {
+      toast.classList.remove('visible');
+      setTimeout(() => toast.remove(), 300);
+    });
+
+    toast.append(icon, body, closeBtn);
+    document.body.append(toast);
+
+    requestAnimationFrame(() => toast.classList.add('visible'));
+  }
+
+  window.jcShowSessionExpired = showSessionExpiredToast;
+
+  // Sur espace_client.html sans session valide, la redirection est en cours : ne pas consommer le drapeau ici
+  if (document.getElementById('view') && !JCAuth.session()) return;
+
+  if (JCAuth.consumeExpired()) {
+    showSessionExpiredToast();
+  }
+})();
