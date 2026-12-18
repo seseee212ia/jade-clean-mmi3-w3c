@@ -20,33 +20,70 @@
   height: 100%;
   background-image: url('../img/suite.png');
   background-size: cover;
-  background-position: 65% center;
+  background-position: 62% center;
   background-repeat: no-repeat;
-  z-index: 1;
+  opacity: 1;
+  filter: none;
+  z-index: 0;
 }
 
+/* Neutralise d'éventuels voiles hérités de .banniere .fond dans global.css */
+.banniere-avis .fond::before,
 .banniere-avis .fond::after {
+  content: none;
+  display: none;
+}
+
+/* Double voile progressif identique à la page d'accueil (index) */
+.banniere-avis::before {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 130%;
+  height: 100%;
   background: linear-gradient(
-    to top,
-    var(--jade-ink) 0%,
-    hsla(310, 22%, 9%, 0.72) 52%,
-    hsla(310, 22%, 9%, 0.25) 100%
+    180deg,
+    rgba(28, 18, 25, 0.82) 0%,
+    rgba(28, 18, 25, 0.52) 45%,
+    var(--jade-ink) 100%
   );
+  z-index: 2;
   pointer-events: none;
 }
 
-:root[data-theme="light"] .banniere-avis .fond::after {
+.banniere-avis::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background: linear-gradient(
     to top,
-    rgba(247, 244, 240, 1) 0%,
-    rgba(247, 244, 240, 0.78) 42%,
-    rgba(247, 244, 240, 0.18) 100%
+    var(--jade-ink) 0%,
+    rgba(28, 18, 25, 0.85) 26%,
+    transparent 60%,
+    rgba(28, 18, 25, 0.45) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+:root[data-theme="light"] .banniere-avis::before {
+  background: linear-gradient(
+    180deg,
+    rgba(247, 244, 240, 0.86) 0%,
+    rgba(247, 244, 240, 0.58) 45%,
+    var(--jade-ink) 100%
+  );
+}
+
+:root[data-theme="light"] .banniere-avis::after {
+  background: linear-gradient(
+    to top,
+    var(--jade-ink) 0%,
+    rgba(247, 244, 240, 0.85) 26%,
+    transparent 60%,
+    rgba(247, 244, 240, 0.42) 100%
   );
 }
 
@@ -173,13 +210,38 @@
     flex-direction: column;
     justify-content: flex-end;
     align-items: stretch;
+    border: none !important;
+    box-shadow: none !important;
   }
 
+.banniere-avis::after {
+    background: linear-gradient(
+      to top,
+      var(--jade-ink) 0%,
+      var(--jade-ink) 20%,
+      rgba(28, 18, 25, 0.88) 32%,
+      transparent 68%,
+      rgba(28, 18, 25, 0.55) 100%
+    );
+  }
+
+  :root[data-theme="light"] .banniere-avis::after {
+    background: linear-gradient(
+      to top,
+      var(--jade-ink) 0%,
+      var(--jade-ink) 20%,
+      rgba(247, 244, 240, 0.88) 32%,
+      transparent 68%,
+      rgba(247, 244, 240, 0.45) 100%
+    );
+  }
+   
   .banniere-avis .contenu {
     position: relative;
     inset: auto;
     width: 100%;
     padding: 0;
+    z-index: 10;
   }
 
   .banniere-avis h1 {
@@ -199,6 +261,7 @@
     bottom: auto;
     transform: none;
     margin: 2rem auto 0;
+    z-index: 10;
   }
 
   .banniere-avis .scroll-indicator:hover {
