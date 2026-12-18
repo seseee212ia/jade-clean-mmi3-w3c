@@ -70,11 +70,11 @@ const JCAuth = (() => {
       { id: 22, t: 'Nettoyage des vitres — façade', d: iso(-19), n: 'Façade intérieure et patio. Aucune anomalie.', lu: true }
     ],
     factures: [
-      { id: 31, r: 'FAC-2026-041', t: 'Abonnement annuel — mois en cours', m: 2450, x: iso(6), s: 'En attente' },
-      { id: 32, r: 'FAC-2026-036', t: 'Abonnement annuel — mois précédent', m: 2450, x: iso(-24), s: 'Payée' },
+      { id: 31, r: 'FAC-2026-041', t: 'Abonnement annuel Prestige — mois en cours', m: 2690, x: iso(6), s: 'En attente' },
+      { id: 32, r: 'FAC-2026-036', t: 'Abonnement annuel Prestige — mois précédent', m: 2690, x: iso(-24), s: 'Payée' },
       { id: 33, r: 'FAC-2026-033', t: 'Remise à blanc — étage 3', m: 1500, x: iso(-14), s: 'En retard' }
     ],
-    abonnement: { plan: 'prestige', debut: '2026-01-01', fin: '2026-12-31', used: 186 },
+    abonnement: { plan: 'prestige', mode: 'annuel', debut: '2026-01-01', fin: '2026-12-31', used: 186 },
     demandes: []
   });
 

@@ -1,13 +1,13 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-    const STORAGE_KEY = 'jadeCleanAdminUseCasesV2';
+    const STORAGE_KEY = 'jadeCleanAdminUseCasesV3';
     const JC_HOTELS_KEY = 'jc-hotels';
 
     const FORMULA_PRICES = {
-        Essentiel: 1890,
-        Signature: 3450,
-        Prestige: 5200,
+        Essentiel: 890,
+        Signature: 1690,
+        Prestige: 2690,
     };
 
     const INITIAL_STATE = {
@@ -130,8 +130,8 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 id: 'AB-2026-01',
                 clientId: 'h-prestige',
-                formula: 'Prestige',
-                monthlyHT: 2450,
+                formula: 'Prestige annuel',
+                monthlyHT: 2690,
                 startDate: '2026-01-01',
                 renewalDate: '2026-12-31',
                 status: 'actif',
@@ -139,8 +139,8 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 id: 'AB-2026-02',
                 clientId: 'CL-02',
-                formula: 'Signature',
-                monthlyHT: 3450,
+                formula: 'Signature mensuel',
+                monthlyHT: 1890,
                 startDate: '2026-03-01',
                 renewalDate: '2027-03-01',
                 status: 'actif',
@@ -150,17 +150,17 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 id: 'FAC-2026-041',
                 clientId: 'h-prestige',
-                label: 'Abonnement annuel — mois en cours',
+                label: 'Abonnement annuel Prestige — mois en cours',
                 dueDate: '30 déc. 2026',
-                amountHT: 2450,
+                amountHT: 2690,
                 status: 'en-attente',
             },
             {
                 id: 'FAC-2026-036',
                 clientId: 'CL-02',
-                label: 'Abonnement Signature — Octobre 2026',
+                label: 'Abonnement mensuel Signature — Octobre 2026',
                 dueDate: '30 nov. 2026',
-                amountHT: 3450,
+                amountHT: 1890,
                 status: 'payee',
             },
         ],
@@ -461,7 +461,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 state.contracts.unshift({
                     id: contractId,
                     clientId: client.id,
-                    formula: chosenFormula,
+                    formula: chosenFormula + ' annuel',
                     monthlyHT: FORMULA_PRICES[chosenFormula],
                     startDate: '2026-12-01',
                     renewalDate: '2027-12-01',
@@ -908,7 +908,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="admin-badge">ACTIF</span>
                 </div>
                 <div class="admin-item-details">
-                    <span>Mensualité : <strong>${formatHT(ctr.monthlyHT)}</strong></span>
+                    <span>Mensualité : <strong>${formatHT(ctr.monthlyHT)}</strong>${/mensuel/.test(ctr.formula) ? ' (sans engagement)' : ' (engagement 12 mois)'}</span>
                     <span>Début : ${escapeHtml(ctr.startDate)}</span>
                     <span>Échéance : ${escapeHtml(ctr.renewalDate)}</span>
                 </div>
@@ -1005,7 +1005,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const clientId = document.getElementById('ctrClientSelect')?.value;
         const [formula, price] = (
             document.getElementById('ctrFormulaSelect')?.value ||
-            'Signature|3450'
+            'Signature annuel|1690'
         ).split('|');
         const startDate =
             document.getElementById('ctrStartDate')?.value || '2026-12-01';
@@ -1018,7 +1018,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: contractId,
             clientId,
             formula,
-            monthlyHT: Number(price) || 3450,
+            monthlyHT: Number(price) || 1690,
             startDate,
             renewalDate,
             status: 'actif',

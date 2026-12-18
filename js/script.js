@@ -268,11 +268,11 @@ const JCAuth = (() => {
       { id: 22, t: 'Nettoyage des vitres — façade', d: iso(-19), n: 'Façade intérieure et patio. Aucune anomalie.', lu: true }
     ],
     factures: [
-      { id: 31, r: 'FAC-2026-041', t: 'Abonnement annuel — mois en cours', m: 2450, x: iso(6), s: 'En attente' },
-      { id: 32, r: 'FAC-2026-036', t: 'Abonnement annuel — mois précédent', m: 2450, x: iso(-24), s: 'Payée' },
+      { id: 31, r: 'FAC-2026-041', t: 'Abonnement annuel Prestige — mois en cours', m: 2690, x: iso(6), s: 'En attente' },
+      { id: 32, r: 'FAC-2026-036', t: 'Abonnement annuel Prestige — mois précédent', m: 2690, x: iso(-24), s: 'Payée' },
       { id: 33, r: 'FAC-2026-033', t: 'Remise à blanc — étage 3', m: 1500, x: iso(-14), s: 'En retard' }
     ],
-    abonnement: { plan: 'prestige', debut: '2026-01-01', fin: '2026-12-31', used: 186 },
+    abonnement: { plan: 'prestige', mode: 'annuel', debut: '2026-01-01', fin: '2026-12-31', used: 186 },
     demandes: []
   });
 
@@ -1134,7 +1134,7 @@ if (document.getElementById('view')) {
   const { user, hotel } = sess;
   const data = hotel.data;
 
-  /* ---------- Catalogue : grille de prestations, forfaits, abonnements annuels (tarifs HT) ---------- */
+  /* ---------- Catalogue : grille de prestations, forfaits, abonnements mensuels ou annuels (tarifs HT) ---------- */
   const ROLES = {
     Directeur: ['Aperçu', 'Prestations', 'Devis', 'Contrats', 'Factures', 'Rapports'],
     Gouvernante: ['Aperçu', 'Prestations', 'Devis', 'Rapports'],
@@ -1154,13 +1154,13 @@ if (document.getElementById('view')) {
     { id: 'vitrerie', t: 'Forfait vitrerie — façade et patio', p: 520 },
     { id: 'saison', t: 'Forfait remise en état avant saison', p: 2200 }
   ];
+  /* mois = tarif mensuel avec engagement 12 mois (-10 %), mensuel = sans engagement ; h = heures incluses par an */
   const PLANS = {
-    essentiel: { nom: 'Essentiel', mois: 950, h: 120, d: 'Nettoyage quotidien des chambres et rapport mensuel.' },
-    confort: { nom: 'Confort', mois: 1650, h: 200, d: 'Quotidien, parties communes et remises à blanc à tarif préférentiel.' },
-    prestige: { nom: 'Prestige', mois: 2450, h: 300, d: 'Toutes prestations courantes et intervention prioritaire.' }
+    essentiel: { nom: 'Essentiel', mois: 890, mensuel: 990, h: 360, d: 'Parties communes, couloirs et sanitaires, contrôle qualité mensuel.' },
+    signature: { nom: 'Signature', mois: 1690, mensuel: 1890, h: 720, d: 'Essentiel + remises à blanc après départ, textiles délicats et interlocuteur dédié.' },
+    prestige: { nom: 'Prestige', mois: 2690, mensuel: 2990, h: 1080, d: 'Signature + vitrerie, astreinte urgence 24h/24 et reporting mensuel.' }
   };
   const FILTERS = { 'À venir': ['Planifiée', 'Demandée'], 'En cours': ['En cours'], 'Terminées': ['Terminée', 'Annulée'] };
-  const BADGE = { 'Terminée': 'b-ok', 'Payée': 'b-ok', 'Accepté': 'b-ok', 'En retard': 'b-late', 'À valider': 'b-late', 'Nouveau': 'b-late', 'Expiré': 'b-late' };
   const UNITS = { chambre: 'Nombre de chambres', 'm²': 'Surface (m²)', heure: 'Nombre d’heures' };
 
   const state = { tab: ROLES[user.role][0], filter: 'À venir' };
@@ -1207,67 +1207,98 @@ if (document.getElementById('view')) {
   }
 
   /* ---------- Cartes ---------- */
-  const priceLine = p => (p.price === undefined || p.price === null) ? '' : `<span>${p.price === 0 ? 'Inclus à l’abonnement' : euro(p.price) + ' HT'}</span>`;
+  const TONE = { 'En retard': 'late', 'Expiré': 'late', 'En attente': 'wait', 'À valider': 'wait', 'Nouveau': 'wait', 'Demandée': 'wait', 'Payée': 'ok', 'Terminée': 'ok', 'Accepté': 'ok', 'Actif': 'ok', 'Planifiée': 'plan', 'En cours': 'plan', 'Enregistrée': 'plan', 'Annulée': 'off', 'Refusé': 'off' };
+  const RANK = { late: 0, wait: 1, plan: 2, ok: 3, off: 4 };
+  const tone = s => TONE[s] || 'off';
+  const byTone = get => (a, b) => RANK[tone(get(a))] - RANK[tone(get(b))];
+  const badge = s => `<span class="admin-badge st st-${tone(s)}">${esc(s)}</span>`;
+  const btn = (a, label, ghost) => `<button type="button" class="${ghost ? 'btn-admin-secondary' : 'btn-admin-primary'}" data-a="${a}">${label}</button>`;
+  const cardHTML = ({ tag = '', title, status = '', price = '', details = [], extra = '', note = '', foot = [] }) =>
+    `<article class="admin-item-card tone-${status ? tone(status) : 'off'}"><div class="admin-item-top"><div>${tag ? `<span class="admin-item-meta-tag">${tag}</span>` : ''}<h3 class="admin-item-title">${title}</h3></div>${status ? badge(status) : ''}</div>${price ? `<p class="client-price">${price}</p>` : ''}${extra}${details.length ? `<div class="admin-item-details">${details.map(d => `<span>${d}</span>`).join('')}</div>` : ''}${note ? `<p class="admin-item-note">${note}</p>` : ''}${foot.length ? `<div class="admin-item-footer"><div class="admin-actions-row compact">${foot.join('')}</div></div>` : ''}</article>`;
+  const empty = t => `<p class="admin-empty-card">${t}</p>`;
+  const title2 = t => `<h2 class="client-section-title">${t}</h2>`;
+  const priceLine = p => (p.price === undefined || p.price === null) ? '' : (p.price === 0 ? 'Inclus à l’abonnement' : euro(p.price) + ' HT');
   function prestaCard(p) {
-    const btns = [];
-    if (p.s === 'Terminée' && can('Rapports')) btns.push('<button type="button" class="mini" data-a="tab:Rapports">Voir le rapport</button>');
-    if (['Planifiée', 'Demandée'].includes(p.s) && canOrder) btns.push(`<button type="button" class="mini ghost2" data-a="cancel:${p.id}">Annuler</button>`);
-    return `<article class="card"><div class="row"><h3>${esc(p.t)}</h3><span class="badge ${BADGE[p.s] || ''}">${esc(p.s)}</span></div><div class="meta"><span>${ico('calendar')} ${esc(dLong(p.d))}</span><span>${ico('clock')} ${esc(p.h)}</span><span>${ico('group')} ${esc(p.z)}</span>${p.qte ? `<span>${esc(p.qte)}</span>` : ''}${priceLine(p)}</div>${p.n ? `<div class="note">${esc(p.n)}</div>` : ''}${btns.length ? `<div class="btnrow">${btns.join('')}</div>` : ''}</article>`;
+    const foot = [];
+    if (p.s === 'Terminée' && can('Rapports')) foot.push(btn('tab:Rapports', 'Voir le rapport'));
+    if (['Planifiée', 'Demandée'].includes(p.s) && canOrder) foot.push(btn('cancel:' + p.id, 'Annuler', true));
+    return cardHTML({ tag: esc(dLong(p.d)), title: esc(p.t), status: p.s, details: [`${ico('clock')} ${esc(p.h)}`, `${ico('group')} ${esc(p.z)}`, p.qte ? esc(p.qte) : '', priceLine(p)].filter(Boolean), note: p.n ? esc(p.n) : '', foot });
   }
   function devisCard(q) {
     const s = devStatus(q);
-    return `<article class="card"><div class="row"><div class="ref">${esc(q.r)}</div><span class="badge ${BADGE[s] || ''}">${esc(s)}</span></div><h3>${esc(q.t)} — ${esc(q.z)}</h3><div class="price">${euro(q.p)} HT</div><div class="meta stack">${ico('calendar')} Émis le ${esc(dFull(q.e))}<br>Échéance : ${esc(dFull(q.x))}</div><div class="note">${esc(q.n)}</div>${s === 'À valider' ? `<div class="btnrow"><button type="button" class="mini" data-a="ok:${q.id}">Accepter le devis</button><button type="button" class="mini ghost2" data-a="no:${q.id}">Refuser</button></div>` : ''}</article>`;
+    return cardHTML({ tag: `${esc(q.r)} · émis le ${esc(dFull(q.e))}`, title: `${esc(q.t)} — ${esc(q.z)}`, status: s, price: euro(q.p) + ' HT', details: [`${ico('calendar')} Échéance : ${esc(dFull(q.x))}`], note: esc(q.n), foot: s === 'À valider' ? [btn('ok:' + q.id, 'Accepter le devis'), btn('no:' + q.id, 'Refuser', true)] : [] });
   }
   function aboCard(full) {
-    const a = data.abonnement, pl = PLANS[a.plan];
+    const a = data.abonnement, pl = PLANS[a.plan] || PLANS.signature;
+    const annuel = a.mode !== 'mensuel';
     const pct = Math.min(100, Math.round(a.used / pl.h * 100));
-    return `<article class="card"><div class="row"><h3>Abonnement annuel — ${esc(pl.nom)}</h3><span class="badge b-ok">Actif</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>${Math.round(a.used)} h utilisées sur ${pl.h} h incluses</span><span>${euro(pl.mois)} HT / mois</span></div><div class="meta"><span>${ico('calendar')} Du ${esc(dFull(a.debut))} au ${esc(dFull(a.fin))}</span></div>${full && isDir ? '<div class="btnrow"><button type="button" class="mini" data-a="req:renouvellement">Demander un renouvellement</button><button type="button" class="mini ghost2" data-a="req:modification de formule">Demander une modification</button></div>' : ''}</article>`;
+    const foot = full && isDir ? [btn('req:renouvellement', annuel ? 'Demander un renouvellement' : 'Passer en annuel (-10 %)'), btn('req:modification de formule', 'Demander une modification', true)] : [];
+    return cardHTML({ tag: annuel ? 'Abonnement annuel · engagement 12 mois' : 'Abonnement mensuel · sans engagement', title: esc(pl.nom), status: 'Actif', price: `${euro(annuel ? pl.mois : pl.mensuel)} HT / mois`, extra: `<div class="client-progress" aria-hidden="true"><i style="width:${pct}%"></i></div>`, details: [`${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an`, `${ico('calendar')} ${annuel ? `Du ${esc(dFull(a.debut))} au ${esc(dFull(a.fin))}` : `Depuis le ${esc(dFull(a.debut))}, résiliable chaque mois`}`], foot });
   }
-  const planCard = id => { const p = PLANS[id]; return `<article class="card"><div class="row"><h3>${esc(p.nom)}</h3><span class="badge">${euro(p.mois)} HT / mois</span></div><div class="note">${esc(p.d)} ${p.h} h incluses par an, engagement de 12 mois.</div>${isDir ? `<div class="btnrow"><button type="button" class="mini" data-a="sub:${id}">Souscrire</button></div>` : ''}</article>`; };
+  const planCard = id => {
+    const p = PLANS[id];
+    return cardHTML({ tag: 'Formule', title: esc(p.nom), price: `${euro(p.mois)} HT / mois en annuel`, details: [`ou ${euro(p.mensuel)} HT / mois sans engagement`, `${p.h / 12} h de prestations incluses par mois`], note: esc(p.d), foot: isDir ? [btn(`sub:${id}:annuel`, 'Souscrire (annuel, -10 %)'), btn(`sub:${id}:mensuel`, 'Souscrire (mensuel)', true)] : [] });
+  };
 
   /* ---------- Vues ---------- */
   const views = {
     'Aperçu'() {
       const n = pending();
-      const alerts = [['Devis', n.Devis + ' devis à valider'], ['Rapports', n.Rapports + ' rapport' + (n.Rapports > 1 ? 's' : '') + ' à consulter'], ['Factures', n.Factures + ' facture' + (n.Factures > 1 ? 's' : '') + ' à régler']].filter(([t]) => n[t] && can(t));
-      const stats = [[count('Planifiée'), 'À venir'], [count('Demandée'), 'Demandes'], [count('En cours'), 'En cours'], [count('Terminée'), 'Terminées']];
-      const next = data.prestations.filter(p => ['Planifiée', 'En cours'].includes(p.s)).sort(byDate).slice(0, 5);
-      const abo = data.abonnement ? aboCard(false) : (can('Contrats') ? '<article class="card"><div class="row"><h3>Aucun abonnement</h3></div><div class="note">Un abonnement annuel inclut des heures de prestation et un tarif préférentiel.</div><div class="btnrow"><button type="button" class="mini" data-a="tab:Contrats">Voir les formules</button></div></article>' : '');
-      return `${alerts.length ? `<h2>À faire</h2>${alerts.map(([t, l]) => `<button type="button" class="alert" data-a="tab:${t}">${l}<span>Ouvrir</span></button>`).join('')}` : ''}
-<div class="stats gap-top">${stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
-<h2>Prochaines interventions</h2>${next.map(prestaCard).join('') || `<p class="empty">Aucune intervention planifiée.${canOrder ? ' Utilisez « Demander une prestation » pour commencer.' : ''}</p>`}
-${abo ? `<h2 class="sec-top">Formule souscrite</h2>${abo}` : ''}`;
+      const late = data.factures.filter(f => facStatus(f) === 'En retard').length;
+      const kpis = [
+        [count('Planifiée') + count('En cours'), 'Interventions à venir', 'Prestations', 'plan'],
+        [n.Devis, 'Devis à valider', 'Devis', n.Devis ? 'wait' : ''],
+        [n.Factures, 'Factures à régler', 'Factures', late ? 'late' : (n.Factures ? 'wait' : '')],
+        [n.Rapports, 'Rapports non lus', 'Rapports', '']
+      ];
+      const alerts = [
+        [late, 'late', 'Factures', late + ' facture' + (late > 1 ? 's' : '') + ' en retard de paiement'],
+        [n.Factures - late, 'wait', 'Factures', (n.Factures - late) + ' facture' + (n.Factures - late > 1 ? 's' : '') + ' à régler'],
+        [n.Devis, 'wait', 'Devis', n.Devis + ' devis à valider'],
+        [n.Rapports, 'plan', 'Rapports', n.Rapports + ' rapport' + (n.Rapports > 1 ? 's' : '') + ' à consulter']
+      ].filter(([v, , t]) => v > 0 && can(t));
+      const next = data.prestations.filter(p => ['Planifiée', 'En cours'].includes(p.s)).sort(byDate).slice(0, 4);
+      const abo = data.abonnement ? aboCard(false) : (can('Contrats') ? cardHTML({ title: 'Aucun abonnement', note: 'Un abonnement inclut des heures de prestation chaque mois et un tarif préférentiel.', foot: [btn('tab:Contrats', 'Voir les formules')] }) : '');
+      return `<div class="kpi-grid">${kpis.map(([v, l, t, k]) => `<button type="button" class="kpi-card${k ? ' kpi-' + k : ''}"${can(t) ? ` data-a="tab:${t}"` : ' disabled'}><span class="kpi-number">${v}</span><span class="kpi-label">${l}</span></button>`).join('')}</div>
+${alerts.length ? `${title2('À faire en priorité')}<div class="client-alerts">${alerts.map(([, k, t, l]) => `<button type="button" class="client-alert al-${k}" data-a="tab:${t}"><span>${l}</span><span class="client-alert-go">Ouvrir →</span></button>`).join('')}</div>` : ''}
+${title2('Prochaines interventions')}<div class="admin-stack">${next.map(prestaCard).join('') || empty('Aucune intervention planifiée.' + (canOrder ? ' Utilisez « Demander une prestation » pour commencer.' : ''))}</div>
+${abo ? `${title2('Formule souscrite')}${abo}` : ''}`;
     },
     'Prestations'() {
       const list = data.prestations.filter(p => FILTERS[state.filter].includes(p.s)).sort((a, b) => state.filter === 'Terminées' ? byDate(b, a) : byDate(a, b));
-      return `<div class="chips">${Object.keys(FILTERS).map(k => `<button type="button" class="chip ${k === state.filter ? 'on' : ''}" aria-pressed="${k === state.filter}" data-a="filt:${k}">${k}</button>`).join('')}</div>${list.map(prestaCard).join('') || '<p class="empty">Aucune prestation dans cette catégorie.</p>'}`;
+      return `<div class="admin-subfilters">${Object.keys(FILTERS).map(k => `<button type="button" class="subfilter-btn${k === state.filter ? ' active' : ''}" aria-pressed="${k === state.filter}" data-a="filt:${k}">${k}</button>`).join('')}</div><div class="admin-stack">${list.map(prestaCard).join('') || empty('Aucune prestation dans cette catégorie.')}</div>`;
     },
-    'Devis'() { return `<h2>Vos demandes de chiffrage et propositions tarifaires.</h2>${data.devis.map(devisCard).join('') || '<p class="empty">Aucun devis pour le moment. Une demande de prestation « sur devis » apparaîtra ici une fois chiffrée.</p>'}`; },
+    'Devis'() { return `<p class="admin-toolbar-text">Vos demandes de chiffrage et propositions tarifaires, les plus urgentes en premier.</p><div class="admin-stack">${[...data.devis].sort(byTone(devStatus)).map(devisCard).join('') || empty('Aucun devis pour le moment. Une demande de prestation « sur devis » apparaîtra ici une fois chiffrée.')}</div>`; },
     'Contrats'() {
       const tag = { contrat: 'Inclus', grille: 'Grille', devis: 'Sur devis' };
       const gl = g => g.m === 'devis' ? 'Sur devis' : euro(g.p) + ' HT / ' + g.u;
-      return `<h2>Votre abonnement annuel</h2>${data.abonnement ? aboCard(true) : `<p class="empty">Vous n’avez pas encore d’abonnement. Choisissez une formule :</p>${Object.keys(PLANS).map(planCard).join('')}`}
-<h2 class="sec-top">Grille de prestations</h2>${GRILLE.map(g => `<article class="card"><div class="row"><h3>${esc(g.t)}</h3><span class="badge">${tag[g.m]}</span></div><div class="meta"><span>${gl(g)}</span></div></article>`).join('')}
-<h2 class="sec-top">Forfaits</h2>${FORFAITS.map(f => `<article class="card"><div class="row"><h3>${esc(f.t)}</h3><span class="badge">${euro(f.p)} HT</span></div>${canOrder ? `<div class="btnrow"><button type="button" class="mini" data-a="order:f:${f.id}">Commander</button></div>` : ''}</article>`).join('')}
-${data.demandes.length ? `<h2 class="sec-top">Vos demandes</h2>${data.demandes.map(r => `<article class="card"><div class="row"><h3>${esc(r.type)}</h3><span class="badge">Enregistrée</span></div><div class="meta"><span>${ico('calendar')} ${esc(dFull(r.date))}</span><span>${esc(r.par)}</span></div></article>`).join('')}` : ''}`;
+      return `${title2('Votre abonnement')}${data.abonnement ? aboCard(true) : `<p class="admin-toolbar-text">Vous n’avez pas encore d’abonnement. Mensuel sans engagement, ou annuel avec 10 % de remise :</p><div class="admin-stack">${Object.keys(PLANS).map(planCard).join('')}</div>`}
+${title2('Grille de prestations')}<div class="admin-stack">${GRILLE.map(g => cardHTML({ tag: tag[g.m], title: esc(g.t), details: [gl(g)] })).join('')}</div>
+${title2('Forfaits')}<div class="admin-stack">${FORFAITS.map(f => cardHTML({ tag: 'Prix ferme', title: esc(f.t), price: euro(f.p) + ' HT', foot: canOrder ? [btn('order:f:' + f.id, 'Commander')] : [] })).join('')}</div>
+${data.demandes.length ? `${title2('Vos demandes')}<div class="admin-stack">${data.demandes.map(r => cardHTML({ tag: esc(dFull(r.date)), title: esc(r.type), status: 'Enregistrée', details: ['Par ' + esc(r.par)] })).join('')}</div>` : ''}`;
     },
     'Factures'() {
-      const due = data.factures.filter(f => f.s !== 'Payée').reduce((s, f) => s + f.m, 0);
-      return `<h2>Vos factures</h2>${due ? `<p class="note">Montant restant à régler : <strong>${euro(due)} HT</strong></p>` : ''}${data.factures.map(f => { const s = facStatus(f); return `<article class="card"><div class="row"><div class="ref">${esc(f.r)}</div><span class="badge ${BADGE[s] || ''}">${esc(s)}</span></div><h3>${esc(f.t)}</h3><div class="price">${euro(f.m)} HT</div><div class="meta"><span>${ico('calendar')} Échéance : ${esc(dFull(f.x))}</span></div></article>`; }).join('') || '<p class="empty">Aucune facture pour le moment.</p>'}`;
+      const open = data.factures.filter(f => f.s !== 'Payée');
+      const due = open.reduce((s, f) => s + f.m, 0);
+      const late = open.filter(f => facStatus(f) === 'En retard');
+      const list = [...data.factures].sort(byTone(facStatus));
+      return `${due ? `<div class="client-due ${late.length ? 'al-late' : 'al-wait'}"><div><span class="client-due-label">Montant restant à régler</span><strong>${euro(due)} HT</strong></div><span class="client-due-info">${late.length ? late.length + ' facture' + (late.length > 1 ? 's' : '') + ' en retard' : open.length + ' facture' + (open.length > 1 ? 's' : '') + ' en attente'}</span></div>` : `<div class="client-due al-ok"><div><span class="client-due-label">Situation</span><strong>Tout est réglé</strong></div></div>`}
+<div class="admin-stack">${list.map(f => { const s = facStatus(f); return cardHTML({ tag: esc(f.r), title: esc(f.t), status: s, price: euro(f.m) + ' HT', details: [`${ico('calendar')} Échéance : ${esc(dFull(f.x))}`] }); }).join('') || empty('Aucune facture pour le moment.')}</div>`;
     },
     'Rapports'() {
-      return `<h2>Rapports d’intervention</h2>${data.rapports.map(r => `<article class="card"><div class="row"><h3>${esc(r.t)}</h3>${r.lu ? '' : '<span class="badge b-late">Nouveau</span>'}</div><div class="meta"><span>${ico('calendar')} ${esc(dFull(r.d))}</span></div><div class="note">${esc(r.n)}</div><div class="btnrow">${r.lu ? '' : `<button type="button" class="mini" data-a="lu:${r.id}">Marquer comme lu</button>`}<button type="button" class="mini ghost2" data-a="req:signalement">Signaler un point</button></div></article>`).join('') || '<p class="empty">Aucun rapport pour le moment : ils apparaissent ici après chaque intervention.</p>'}`;
+      const list = [...data.rapports].sort((a, b) => (a.lu === b.lu ? 0 : a.lu ? 1 : -1));
+      return `<p class="admin-toolbar-text">Un rapport est publié après chaque intervention.</p><div class="admin-stack">${list.map(r => cardHTML({ tag: esc(dFull(r.d)), title: esc(r.t), status: r.lu ? '' : 'Nouveau', note: esc(r.n), foot: [r.lu ? '' : btn('lu:' + r.id, 'Marquer comme lu'), btn('req:signalement', 'Signaler un point', true)].filter(Boolean) })).join('') || empty('Aucun rapport pour le moment : ils apparaissent ici après chaque intervention.')}</div>`;
     },
     'Profil'() {
       const team = JCAuth.usersOf(hotel.id);
-      return `<h2>Mon profil</h2><article class="card"><dl class="prof flush"><dt>Établissement</dt><dd>${esc(hotel.nom)}</dd><dt>Nom</dt><dd>${esc(user.nom)}</dd><dt>Rôle</dt><dd>${esc(user.role)}</dd><dt>E-mail</dt><dd>${esc(user.email)}</dd>${hotel.tel ? `<dt>Téléphone</dt><dd>${esc(hotel.tel)}</dd>` : ''}</dl></article>
-<h2 class="sec-top">Équipe</h2>${team.map(u => `<article class="card"><div class="row"><h3>${esc(u.nom)}</h3><span class="badge">${esc(u.role)}</span></div><div class="meta"><span>${esc(u.email)}</span></div></article>`).join('')}
-${isDir ? `<h2 class="sec-top">Ajouter un collaborateur</h2><form class="card" id="collab-form" novalidate>
+      return `${title2('Mon profil')}<div class="admin-card"><dl class="prof flush"><dt>Établissement</dt><dd>${esc(hotel.nom)}</dd><dt>Nom</dt><dd>${esc(user.nom)}</dd><dt>Rôle</dt><dd>${esc(user.role)}</dd><dt>E-mail</dt><dd>${esc(user.email)}</dd>${hotel.tel ? `<dt>Téléphone</dt><dd>${esc(hotel.tel)}</dd>` : ''}</dl></div>
+${title2('Équipe')}<div class="admin-stack">${team.map(u => cardHTML({ tag: esc(u.role), title: esc(u.nom), details: [esc(u.email)] })).join('')}</div>
+${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id="collab-form" novalidate>
 <div class="form-group"><label for="c-nom">Nom et prénom *</label><input type="text" id="c-nom" autocomplete="off" required data-required="Indiquez le nom."></div>
 <div class="form-group"><label for="c-email">E-mail *</label><input type="email" id="c-email" autocomplete="off" required data-required="Indiquez l’adresse e-mail." title="Entrez une adresse e-mail valide."></div>
 <div class="form-group"><label for="c-role">Rôle</label><select id="c-role"><option>Gouvernante</option><option>Comptabilité</option><option>Directeur</option></select></div>
 <div class="form-group"><label for="c-pw">Mot de passe provisoire * (8 caractères minimum)</label><input type="password" id="c-pw" minlength="8" autocomplete="new-password" required data-required="Choisissez un mot de passe." title="8 caractères minimum."></div>
-<button type="submit" class="btn-pill">Ajouter</button></form>` : ''}`;
+<button type="submit" class="btn-admin-primary">Ajouter</button></form>` : ''}`;
     }
   };
 
@@ -1276,7 +1307,7 @@ ${isDir ? `<h2 class="sec-top">Ajouter un collaborateur</h2><form class="card" i
     const allowed = ROLES[user.role];
     if (!allowed.includes(state.tab) && state.tab !== 'Profil') state.tab = allowed[0];
     const n = pending();
-    $('tabs').innerHTML = allowed.map(t => `<button type="button" class="${t === state.tab ? 'on' : ''}" data-tab="${t}"${t === state.tab ? ' aria-current="true"' : ''}>${t}${n[t] ? `<span class="cnt" aria-label="${n[t]} en attente">${n[t]}</span>` : ''}</button>`).join('');
+    $('tabs').innerHTML = allowed.map(t => `<button type="button" class="admin-tab${t === state.tab ? ' active' : ''}" data-tab="${t}"${t === state.tab ? ' aria-current="true"' : ''}>${t}${n[t] ? `<span class="cnt" aria-label="${n[t]} en attente">${n[t]}</span>` : ''}</button>`).join('');
     $('view').innerHTML = views[state.tab]();
     $('ask').style.display = canOrder ? 'flex' : 'none';
     $('client-name').textContent = hotel.nom;
@@ -1285,13 +1316,14 @@ ${isDir ? `<h2 class="sec-top">Ajouter un collaborateur</h2><form class="card" i
   function goTab(t) { state.tab = t; render(); window.scrollTo(0, 0); }
 
   /* ---------- Actions ---------- */
-  function subscribe(id) {
-    const pl = PLANS[id];
+  function subscribe(v) {
+    const [id, mode] = v.split(':'), pl = PLANS[id], annuel = mode !== 'mensuel';
     if (!isDir || data.abonnement || !pl) return;
-    if (!window.confirm('Souscrire à la formule ' + pl.nom + ' ?\nEngagement de 12 mois : ' + euro(pl.mois) + ' HT par mois, ' + pl.h + ' h incluses.')) return;
+    const prix = annuel ? pl.mois : pl.mensuel;
+    if (!window.confirm('Souscrire à la formule ' + pl.nom + ' ?\n' + (annuel ? 'Engagement 12 mois : ' + euro(prix) + ' HT par mois (soit ' + euro(prix * 12) + ' HT par an).' : 'Sans engagement : ' + euro(prix) + ' HT par mois, résiliable chaque mois.') + '\n' + pl.h / 12 + ' h de prestations incluses par mois.')) return;
     const fin = new Date(today() + 'T12:00:00'); fin.setFullYear(fin.getFullYear() + 1); fin.setDate(fin.getDate() - 1);
-    data.abonnement = { plan: id, debut: today(), fin: JCAuth.toISO(fin), used: 0 };
-    data.factures.unshift({ id: uid(), r: 'FAC-' + new Date().getFullYear() + '-' + String(data.seq.fac++).padStart(3, '0'), t: 'Abonnement annuel ' + pl.nom + ' — premier mois', m: pl.mois, x: JCAuth.iso(30), s: 'En attente' });
+    data.abonnement = { plan: id, mode: annuel ? 'annuel' : 'mensuel', debut: today(), fin: JCAuth.toISO(fin), used: 0 };
+    data.factures.unshift({ id: uid(), r: 'FAC-' + new Date().getFullYear() + '-' + String(data.seq.fac++).padStart(3, '0'), t: 'Abonnement ' + (annuel ? 'annuel ' : 'mensuel ') + pl.nom + ' — premier mois', m: prix, x: JCAuth.iso(30), s: 'En attente' });
     persist(); notify('abonnement', data.abonnement);
     toast('Abonnement ' + pl.nom + ' souscrit. Votre première facture est disponible.');
     render();
@@ -1351,7 +1383,7 @@ ${isDir ? `<h2 class="sec-top">Ajouter un collaborateur</h2><form class="card" i
   function quote(it, q) {
     if (it.kind === 'f') return { price: it.p, note: 'Forfait à prix ferme : ' + euro(it.p) + ' HT.' };
     if (it.m === 'devis') return { price: undefined, note: 'Sur devis : vous recevrez une proposition à valider.' };
-    if (it.m === 'contrat' && data.abonnement) return { price: 0, note: 'Inclus à votre abonnement annuel (décompté de vos heures).' };
+    if (it.m === 'contrat' && data.abonnement) return { price: 0, note: 'Inclus à votre abonnement (décompté de vos heures).' };
     const total = it.p * q;
     return { price: total, note: 'Tarif de la grille : ' + euro(it.p) + ' HT / ' + it.u + '. Estimation : ' + euro(total) + ' HT.' + (it.m === 'contrat' ? ' Inclus si vous souscrivez un abonnement.' : '') };
   }
