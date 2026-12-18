@@ -1388,15 +1388,13 @@ body.page-accueil .hero-image-wrapper {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     padding: 1.75rem max(1rem, calc((100vw - 1140px) / 2));
-    border-bottom: 1px solid hsla(312, 20%, 24%, 0.65);
     background: var(--jade-ink);
     transition: background-color 0.3s ease;
 }
-
 body.light-mode .stats-bar {
     background: #ffffff;
-    border-bottom-color: rgba(28, 18, 25, 0.14);
 }
+
 
 .stat-item {
     padding: 1.25rem 1rem;
@@ -6949,3 +6947,320 @@ body.light-mode .footer-bottom {
 }
 
 
+
+/* ==========================================================================
+   ESPACE CLIENT : mêmes composants que l'espace interne + codes couleur de statut
+   ========================================================================== */
+:root {
+    --st-late: #e0525f;
+    --st-wait: #e39a3b;
+    --st-ok: #4fae7f;
+    --st-plan: #7f97b2;
+}
+
+body.light-mode {
+    --st-late: #c0303f;
+    --st-wait: #b8690f;
+    --st-ok: #23804f;
+    --st-plan: #4d6782;
+}
+
+.client-hello span {
+    white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+    .client-hello span {
+        display: block;
+    }
+}
+
+.client-section-title {
+    margin: 2.25rem 0 1rem;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--jade-cream);
+}
+
+.client-view > .client-section-title:first-child {
+    margin-top: 0;
+}
+
+.client-view .admin-toolbar-text {
+    margin-bottom: 1.25rem;
+}
+
+.admin-tab .cnt {
+    margin-left: 0.5rem;
+}
+
+.client-view button.kpi-card {
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    border-top: 3px solid var(--jade-line);
+}
+
+.client-view button.kpi-card:disabled {
+    cursor: default;
+}
+
+.kpi-card.kpi-late { border-top-color: var(--st-late); }
+.kpi-card.kpi-wait { border-top-color: var(--st-wait); }
+.kpi-card.kpi-plan { border-top-color: var(--st-plan); }
+.kpi-card.kpi-late .kpi-number { color: var(--st-late); }
+.kpi-card.kpi-wait .kpi-number { color: var(--st-wait); }
+
+.admin-badge.st {
+    padding: 0.5rem 1.05rem;
+    font-size: 0.68rem;
+    border-width: 1.5px;
+    color: var(--st-c);
+    border-color: var(--st-c);
+    background-color: color-mix(in srgb, var(--st-c) 16%, transparent);
+}
+
+body.light-mode .admin-badge.st {
+    color: var(--st-c);
+    background-color: color-mix(in srgb, var(--st-c) 12%, transparent);
+}
+
+.admin-badge.st::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--st-c);
+}
+
+.st-late { --st-c: var(--st-late); }
+.st-wait { --st-c: var(--st-wait); }
+.st-ok { --st-c: var(--st-ok); }
+.st-plan { --st-c: var(--st-plan); }
+.st-off { --st-c: var(--jade-grey); }
+
+.admin-item-card.tone-late,
+.admin-item-card.tone-wait,
+.admin-item-card.tone-ok,
+.admin-item-card.tone-plan {
+    border-left: 4px solid var(--st-c);
+}
+
+.tone-late { --st-c: var(--st-late); }
+.tone-wait { --st-c: var(--st-wait); }
+.tone-ok { --st-c: var(--st-ok); }
+.tone-plan { --st-c: var(--st-plan); }
+
+.admin-item-card.tone-late {
+    background-color: color-mix(in srgb, var(--st-late) 7%, var(--jade-surface));
+}
+
+.client-price {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--jade-cream);
+}
+
+.tone-late .client-price { color: var(--st-late); }
+
+.client-progress {
+    height: 6px;
+    margin: 0 0 0.9rem;
+    border-radius: 999px;
+    background-color: var(--jade-line);
+    overflow: hidden;
+}
+
+.client-progress i {
+    display: block;
+    height: 100%;
+    background-color: var(--jade-rose);
+}
+
+.client-alerts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.client-alert {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem 1.35rem;
+    border-radius: 1rem;
+    border: 1px solid var(--jade-line);
+    border-left: 4px solid var(--st-c);
+    background-color: color-mix(in srgb, var(--st-c) 10%, var(--jade-surface));
+    color: var(--jade-cream);
+    font: inherit;
+    font-size: 0.92rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.client-alert-go {
+    flex-shrink: 0;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--st-c);
+}
+
+.al-late { --st-c: var(--st-late); }
+.al-wait { --st-c: var(--st-wait); }
+.al-ok { --st-c: var(--st-ok); }
+.al-plan { --st-c: var(--st-plan); }
+
+.client-due {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.75rem;
+    padding: 1.6rem 1.75rem;
+    border-radius: 1.5rem;
+    border: 1.5px solid var(--st-c);
+    background-color: color-mix(in srgb, var(--st-c) 12%, var(--jade-surface));
+}
+
+.client-due-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--st-c);
+}
+
+.client-due strong {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--jade-cream);
+}
+
+.client-due-info {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--st-c);
+}
+
+.client-view .admin-card .prof {
+    margin: 0;
+}
+
+.client-view .admin-form-card .btn-admin-primary {
+    margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   ABONNEMENTS : bascule Annuel / Mensuel
+   ========================================================================== */
+.billing-toggle {
+    display: inline-flex;
+    gap: 0.35rem;
+    margin: 1.5rem auto 0;
+    padding: 0.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--jade-line);
+    background-color: var(--jade-surface);
+}
+
+.pricing-section .billing-toggle,
+.forfaits-header .billing-toggle {
+    display: flex;
+    width: max-content;
+}
+
+.billing-btn {
+    padding: 0.6rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--jade-grey);
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.billing-btn span {
+    margin-left: 0.3rem;
+    color: var(--jade-rose);
+}
+
+.billing-btn.active {
+    background-color: var(--jade-wine);
+    color: #f5efe6;
+}
+
+.billing-btn.active span {
+    color: #f5efe6;
+}
+
+.p-mensuel,
+.is-mensuel .p-annuel {
+    display: none;
+}
+
+.is-mensuel .p-mensuel {
+    display: block;
+}
+
+.pricing-card .price small,
+.forfait-amount small {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: inherit;
+    opacity: 0.75;
+}
+
+.price-note {
+    margin: 0.4rem 0 0;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--jade-grey);
+}
+
+.pricing-card.featured .price-note,
+.forfait-card.featured .price-note {
+    color: rgba(245, 239, 230, 0.78);
+}
+
+.forfait-amount.p-annuel,
+.forfait-amount.p-mensuel {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.forfait-card .price-note {
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--jade-line);
+}
+
+.forfait-card.featured .price-note {
+    border-color: rgba(245, 239, 230, 0.2);
+}
+
+@media (max-width: 575.98px) {
+    .client-view .admin-item-top {
+        flex-direction: column-reverse;
+        gap: 0.6rem;
+    }
+
+    .client-view .admin-item-card {
+        padding: 1.4rem 1.35rem;
+    }
+}
