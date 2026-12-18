@@ -101,7 +101,7 @@
     if (s && s.exp > now) write(K_ADMIN_SESSION, { ...s, exp: now + TTL });
   }
 
-  /* 1. Interception de la connexion INTERNE sur connexion.html */
+  /* Interception de la connexion INTERNE sur connexion.html */
   const loginForm = document.getElementById('loginForm');
   const btnInterne = document.getElementById('btnInterne');
   if (loginForm && btnInterne) {
@@ -127,7 +127,7 @@
     });
   }
 
-  /* 2. Protection de la page espace-interne.html */
+  /* Protection de la page espace-interne.html */
   const sess = getSession();
   if (onInterne && !sess) {
     window.location.replace('connexion.html?next=espace-interne.html');
@@ -135,7 +135,7 @@
   }
   if (!sess) return;
 
-  /* 3. Ligne rose "Connecté · <nom> (Administration)" comme en Bootstrap */
+  /* Ligne rose "Connecté · <nom> (Administration)" comme en Bootstrap */
   function updateAdminStatusLine(currentSess) {
     if (!onInterne) return;
     let statusEl = document.getElementById('infoUtilisateurInterne');
@@ -154,7 +154,7 @@
   }
   updateAdminStatusLine(sess);
 
-  /* 4. Fenêtres de dialogue : Mon profil, Mot de passe, Déconnexion */
+  /* Fenêtres de dialogue : Mon profil, Mot de passe, Déconnexion */
   function attachBackdropClose(dialog) {
     dialog.addEventListener('click', (e) => {
       const r = dialog.getBoundingClientRect();
@@ -350,7 +350,7 @@
     return d;
   }
 
-  /* 5. Icône profil et menu identiques à Bootstrap */
+  /* Icône profil et menu identiques à Bootstrap */
   const actions = document.querySelector('.header-right-actions');
   const loginBtn = actions && actions.querySelector('a.btn-login');
   if (loginBtn && !document.getElementById('account-btn')) {
@@ -397,7 +397,7 @@
     });
   }
 
-  /* 6. Ajout du lien « Espace interne » dans le header sur toutes les pages */
+  /* Ajout du lien « Espace interne » dans le header sur toutes les pages */
   const nav = document.querySelector('.main-nav');
   if (nav) {
     let internalLink = nav.querySelector('a[href="espace-interne.html"]');
@@ -447,7 +447,7 @@
     menuBtn.addEventListener('click', () => setTimeout(syncMobileMenuAdmin, 0));
   }
 
-  /* 8. Expiration automatique après 30 minutes d'inactivité */
+  /* Expiration automatique après 30 minutes d'inactivité */
   ['click', 'keydown', 'pointerdown', 'touchstart', 'scroll'].forEach((ev) =>
     document.addEventListener(ev, touch, { passive: true })
   );
