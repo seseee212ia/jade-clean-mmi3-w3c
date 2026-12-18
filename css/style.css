@@ -7000,18 +7000,15 @@ body.light-mode {
     text-align: left;
     color: inherit;
     cursor: pointer;
-    border-top: 3px solid var(--jade-line);
 }
 
 .client-view button.kpi-card:disabled {
     cursor: default;
 }
 
-.kpi-card.kpi-late { border-top-color: var(--st-late); }
-.kpi-card.kpi-wait { border-top-color: var(--st-wait); }
-.kpi-card.kpi-plan { border-top-color: var(--st-plan); }
-.kpi-card.kpi-late .kpi-number { color: var(--st-late); }
-.kpi-card.kpi-wait .kpi-number { color: var(--st-wait); }
+.client-view .admin-overview-grid .admin-actions-row {
+    margin-top: 1.25rem;
+}
 
 .admin-badge.st {
     padding: 0.5rem 1.05rem;
