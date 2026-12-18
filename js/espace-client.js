@@ -182,6 +182,11 @@ document.addEventListener('DOMContentLoaded', () => {
 function verifierConnexion() {
   const nom = (typeof lireDonneeSession === 'function') ? lireDonneeSession('jadeUserName') : localStorage.getItem('jadeUserName');
   const infoEl = document.getElementById('infoUtilisateur');
+  const clientNameEl = document.getElementById('client-name-bs');
+  if (clientNameEl) {
+    clientNameEl.textContent = "Hôtel Le Prestige";
+  }
+  
   if (infoEl && nom) {
     infoEl.textContent = `Connecté · ${nom} (Directeur)`;
   }
