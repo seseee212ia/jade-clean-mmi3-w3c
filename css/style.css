@@ -510,7 +510,8 @@ body.light-mode .w3c-menu-logo img {
     .burger-menu,
     .w3c-mobile-menu-header,
     .w3c-mobile-menu-label,
-    .menu-user {
+    .menu-user,
+    .main-nav .mobile-logout-link {
         display: none;
     }
 
@@ -742,6 +743,16 @@ body.light-mode .w3c-menu-logo img {
         order: 5;
     }
 
+   .site-header .main-nav > a.mobile-logout-link {
+        display: block;
+        color: var(--jade-rose);
+        order: 7;
+    }
+
+    body.light-mode .site-header .main-nav > a.mobile-logout-link {
+        color: var(--jade-wine);
+    }
+
     .site-header .main-nav ul a,
     .site-header .main-nav > a {
         display: block;
@@ -864,6 +875,7 @@ body.light-mode .account-panel {
     background: var(--input-bg);
 }
 
+.account-panel a.active,
 .account-panel a[aria-current="page"] {
     background: var(--input-bg);
     color: var(--jade-rose);
@@ -4751,11 +4763,11 @@ body.light-mode .field-error {
     color: #e5877f;
 }
 
-body.light-mode .form_status.ok {
+body.light-mode .form-status.ok {
     color: #1e7a3c;
 }
 
-body.light-mode .form_status.ko {
+body.light-mode .form-status.ko {
     color: #b3261e;
 }
 
@@ -5538,6 +5550,14 @@ main.admin-main {
     max-width: 40rem;
 }
 
+.admin-session-status {
+    margin: 0.45rem 0 0;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--jade-rose);
+    letter-spacing: 0.02em;
+}
+
 .admin-notice {
     margin-bottom: 1.75rem;
     padding: 1rem 1.35rem;
@@ -5706,14 +5726,14 @@ body.light-mode .btn-admin-secondary:hover {
 
 .kpi-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
     margin-bottom: 1.75rem;
 }
 
 @media (min-width: 576px) {
     .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
     }
 }
 
@@ -6029,13 +6049,99 @@ body.light-mode .admin-badge {
 
 @media (max-width: 991.98px) {
     main.admin-main {
-        padding: 6.75rem 0 4.5rem;
+        padding: 5.5rem 0 5.5rem;
+    }
+
+    .admin-container {
+        padding: 0 1rem;
     }
 
     .admin-item-card,
     .admin-card,
     .admin-form-card {
         padding: 1.4rem 1.25rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .admin-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .admin-header .subtitle_wrapper {
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-header .subtitle_wrapper .number,
+    .admin-header .subtitle_wrapper .line {
+        display: none;
+    }
+
+    .admin-title {
+        margin: 0.35rem 0 0.55rem;
+        font-size: clamp(2rem, 8.2vw, 2.5rem);
+        line-height: 1.08;
+    }
+
+    .admin-subtitle {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+
+    /* Onglets soulignés façon Bootstrap, défilables sans coupure */
+    .admin-tabs {
+        gap: 1.25rem;
+        padding: 0 0.25rem 0 0;
+        margin: 1.35rem 0 1.4rem;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-tab {
+        white-space: nowrap;
+        border: none;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        padding: 0.55rem 0 0.7rem;
+        font-size: 0.66rem;
+        letter-spacing: 0.12em;
+    }
+
+    .admin-tab.active {
+        background-color: transparent;
+        border-bottom-color: var(--jade-rose);
+        color: var(--jade-cream);
+    }
+
+    .kpi-grid {
+        margin-bottom: 1.25rem;
+    }
+
+    .kpi-card {
+        min-width: 0;
+        padding: 1.15rem 1rem;
+        border-radius: 1.15rem;
+    }
+
+    .kpi-number {
+        font-size: clamp(1.6rem, 6.2vw, 2.05rem);
+        line-height: 1.1;
+    }
+
+    .kpi-label {
+        font-size: 0.58rem;
+        letter-spacing: 0.12em;
+        line-height: 1.35;
+        overflow-wrap: break-word;
+    }
+
+    .admin-overview-grid {
+        gap: 1rem;
+    }
+
+    .admin-card {
+        padding: 1.35rem 1.2rem;
+        border-radius: 1.25rem;
     }
 }
 
@@ -6491,6 +6597,56 @@ dialog h2 {
     margin-top: 8px;
 }
 
+dialog input[readonly] {
+    opacity: 0.72;
+    cursor: not-allowed;
+}
+
+/* Notification toast espace interne (distincte de .toast utilisée côté client) */
+.jc-admin-toast {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    max-width: min(360px, calc(100vw - 2rem));
+    padding: 0.9rem 1.15rem;
+    border-radius: 0.95rem;
+    border: 1px solid var(--jade-rose);
+    background: var(--jade-surface);
+    color: var(--jade-cream);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.jc-admin-toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.jc-admin-toast strong {
+    color: var(--jade-rose);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+body.light-mode .jc-admin-toast {
+    box-shadow: 0 12px 32px rgba(28, 18, 25, 0.15);
+}
+
+@media (max-width: 991.98px) {
+    .jc-admin-toast {
+        bottom: 4.5rem;
+    }
+}
+
 /* ==========================================================================
 15. FOOTER UNIFIÉ (TOUTES PAGES)
    ========================================================================== */
@@ -6688,3 +6844,5 @@ body.light-mode .footer-bottom {
         text-align: left;
     }
 }
+
+
