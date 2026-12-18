@@ -2813,7 +2813,7 @@ body.light-mode .feature-card {
 .hero-prestations-bg {
     position: absolute;
     inset: 0;
-    background-image: url('../images/bathroom.png'), url('../images/Suite_hôtel_luxe.png');
+    background-image: url('../images/bathroom.png'), url('../images/bathroom.png');
     background-size: cover;
     background-position: center;
 }
