@@ -604,17 +604,10 @@ if (document.getElementById('login-form')) {
 /* ===== avis (uniquement sur sa page) ===== */
 if (document.getElementById('avis-form')) {
 (() => {
-  /* ----------------------------------------------------------------
-     CONFIGURATION
-     ENDPOINT : adresse qui reçoit les nouveaux avis (votre API).
-     Tant qu'elle est vide, le formulaire fonctionne en mode démonstration
-     (validation et confirmation, sans envoi réel).
-     AVIS : exemples fictifs à remplacer par les avis validés, issus de
-     votre base de données.
-     ---------------------------------------------------------------- */
   const ENDPOINT = '';
+  const STORAGE_KEY = 'jadeclean-avis-w3c';
   const PAGE_SIZE = window.matchMedia('(min-width: 1100px)').matches ? 6 : 4;
-  const AVIS = [
+  const AVIS_EXEMPLES = [
     { n: 'Claire M.', r: 'Gouvernante générale', h: 'Palace parisien', d: '2026-09-18', note: 5, type: 'Remise à blanc', t: 'Des équipes ponctuelles et discrètes. Vingt-quatre chambres remises à blanc en une journée, sans aucune remarque de nos clients.' },
     { n: 'Thomas B.', r: 'Directeur d’exploitation', h: 'Hôtel 5 étoiles, Côte d’Azur', d: '2026-09-02', note: 5, type: 'Abonnement annuel', t: 'Le suivi depuis l’espace client nous fait gagner un temps précieux. Les rapports après chaque intervention sont clairs et précis.' },
     { n: 'Sophie L.', r: 'Gouvernante', h: 'Hôtel de luxe, Lyon', d: '2026-08-21', note: 4, type: 'Nettoyage quotidien', t: 'Un travail soigné au quotidien. Nous avons simplement ajusté les créneaux au début, et l’équipe s’est adaptée très rapidement.' },
@@ -629,22 +622,41 @@ if (document.getElementById('avis-form')) {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
   const fmtNum = n => n.toFixed(1).replace('.', ',');
-  const starSvg = filled => filled
-    ? '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>'
-    : '<svg class="off" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>';
+  const todayISO = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const starSvg = (filled, size = 15, cls = '') => filled
+    ? `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>`
+    : `<svg class="off ${cls}" width="${size}" height="${size}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>`;
   const stars = n => `<span class="stars" role="img" aria-label="Note : ${n} sur 5">${Array.from({ length: 5 }, (_, i) => starSvg(i < n)).join('')}</span>`;
 
-  /* ---------- Note moyenne ---------- */
-  const average = AVIS.reduce((s, a) => s + a.note, 0) / AVIS.length;
-  $('score').textContent = fmtNum(average);
-  $('score-stars').innerHTML = stars(Math.round(average));
-  $('score-count').textContent = 'Basé sur ' + AVIS.length + ' avis vérifiés';
-  $('bars').innerHTML = [5, 4, 3, 2, 1].map(n => {
-    const c = AVIS.filter(a => a.note === n).length;
-    return `<li><span>${n} ★</span><span class="bar"><i style="width:${Math.round(c / AVIS.length * 100)}%"></i></span><span>${c}</span></li>`;
-  }).join('');
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; }
+  }
+  function saveList(list) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch { /* stockage indisponible */ }
+  }
 
-  /* ---------- Liste filtrable (par note, identique à la version Bootstrap) ---------- */
+  let avisAjoutes = loadSaved();
+  const allAvis = () => avisAjoutes.concat(AVIS_EXEMPLES);
+
+  /* ---------- Note moyenne et répartition ---------- */
+  function renderSummary() {
+    const list = allAvis();
+    const total = list.length;
+    const average = total ? list.reduce((s, a) => s + a.note, 0) / total : 0;
+    $('score').textContent = fmtNum(average);
+    $('score-stars').innerHTML = stars(Math.round(average));
+    $('score-count').textContent = total + ' avis';
+    $('bars').innerHTML = [5, 4, 3, 2, 1].map(n => {
+      const c = list.filter(a => a.note === n).length;
+      const pct = total ? Math.round((c / total) * 100) : 0;
+      return `<li><span>${n} ${starSvg(true, 11, 'bar-star')}</span><span class="bar"><i style="width:${pct}%"></i></span><span>${c}</span></li>`;
+    }).join('');
+  }
+
+  /* ---------- Liste filtrable ---------- */
   const NOTE_FILTERS = [
     { id: 'toutes', label: 'Tous', test: () => true },
     { id: '5', label: '5 étoiles', test: a => a.note === 5 },
@@ -669,10 +681,10 @@ if (document.getElementById('avis-form')) {
 
   function renderList() {
     const active = NOTE_FILTERS.find(f => f.id === filter) || NOTE_FILTERS[0];
-    const list = AVIS.filter(active.test);
+    const list = allAvis().filter(active.test);
     $('avis-list').innerHTML = list.length
       ? list.slice(0, shown).map(card).join('')
-      : '<p class="aucun-avis">Aucun avis dans cette catégorie pour le moment.</p>';
+      : '<p class="aucun-avis">Aucun avis pour cette note.</p>';
     $('avis-count').textContent = list.length + ' avis' + (filter === 'toutes' ? '' : ' · ' + active.label);
     $('more').hidden = shown >= list.length;
   }
@@ -704,14 +716,26 @@ if (document.getElementById('avis-form')) {
     }
   });
 
+  renderSummary();
   renderFilters();
   renderList();
 
   /* ---------- Formulaire d'avis ---------- */
   const form = $('avis-form');
   const status = $('form-status');
-  const submitBtn = form.querySelector('.btn-submit');
+  const succes = $('avis-succes');
+  const requiredNote = $('avis-required-note');
+  const nouvelAvisBtn = $('nouvel-avis');
+  const commentaire = $('avis-commentaire');
+  const compteur = $('compteur-avis');
+  const submitBtn = form.querySelector('.avis-btn-submit, .btn-submit');
   const fields = [...form.querySelectorAll('input, select, textarea')].filter(f => f.id !== 'website');
+
+  if (commentaire && compteur) {
+    commentaire.addEventListener('input', () => {
+      compteur.textContent = commentaire.value.length;
+    });
+  }
 
   function errorBox(field) {
     const id = 'err-' + (field.type === 'radio' ? 'note' : field.id);
@@ -730,11 +754,12 @@ if (document.getElementById('avis-form')) {
     const group = field.closest('.form-group');
     const isRadio = field.type === 'radio';
     const target = isRadio ? form.querySelector('input[name="note"]') : field;
+    const checkedNote = isRadio ? form.querySelector('input[name="note"]:checked') : null;
     const trimmed = isRadio ? '' : field.value.trim();
     const meetsMin = !(field.minLength > 0 && trimmed.length < field.minLength);
-    const valid = target.validity.valid && (liveTyping ? true : meetsMin);
+    const valid = isRadio ? Boolean(checkedNote) : (target.validity.valid && (liveTyping ? true : meetsMin));
     const box = errorBox(target);
-    const hasValue = isRadio ? Boolean(form.querySelector('input[name="note"]:checked')) : (field.type === 'checkbox' ? field.checked : trimmed !== '');
+    const hasValue = isRadio ? Boolean(checkedNote) : (field.type === 'checkbox' ? field.checked : trimmed !== '');
 
     group.classList.toggle('has-error', !valid);
     group.classList.toggle('is-valid', valid && meetsMin && hasValue && !isRadio && field.type !== 'checkbox');
@@ -744,7 +769,7 @@ if (document.getElementById('avis-form')) {
       if (isRadio) form.querySelectorAll('input[name="note"]').forEach(r => r.removeAttribute('aria-invalid'));
       else field.removeAttribute('aria-invalid');
     } else {
-      box.textContent = target.validity.valueMissing
+      box.textContent = (isRadio || target.validity.valueMissing)
         ? (target.dataset.required || 'Veuillez remplir ce champ obligatoire.')
         : (target.title || 'Format invalide.');
       if (isRadio) form.querySelectorAll('input[name="note"]').forEach(r => r.setAttribute('aria-invalid', 'true'));
@@ -758,7 +783,6 @@ if (document.getElementById('avis-form')) {
     status.className = 'form-status' + (type ? ' ' + type : '');
   }
 
-  /* Contrôle en temps réel lors de la saisie et à la sortie du champ */
   form.addEventListener('focusout', e => {
     if (fields.includes(e.target) && e.target.type !== 'radio' && (e.target.required || e.target.value !== '' || e.target.closest('.has-error'))) {
       check(e.target, false);
@@ -778,7 +802,7 @@ if (document.getElementById('avis-form')) {
   });
 
   async function send(data) {
-    if (!ENDPOINT) { await new Promise(resolve => setTimeout(resolve, 800)); return; }
+    if (!ENDPOINT) { await new Promise(resolve => setTimeout(resolve, 600)); return; }
     const res = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -791,7 +815,6 @@ if (document.getElementById('avis-form')) {
     e.preventDefault();
     setStatus('', '');
 
-    /* Vérifie tous les champs obligatoires (note, identité, e-mail, avis >= 20 car., case cochée) */
     const results = fields.filter(f => f.type !== 'radio' || f.id === 'note5').map(f => [f, check(f, false)]);
     const invalid = results.filter(r => !r[1]).map(r => r[0]);
     if (invalid.length) {
@@ -812,21 +835,56 @@ if (document.getElementById('avis-form')) {
     submitBtn.textContent = 'ENVOI EN COURS…';
     form.setAttribute('aria-busy', 'true');
     try {
-      if (!isBot) await send(data);
+      if (!isBot) {
+        await send(data);
+        avisAjoutes.unshift({
+          n: data.nom.trim(),
+          r: data.fonction.trim(),
+          h: data.etablissement.trim(),
+          d: todayISO(),
+          note: Number(data.note),
+          type: data.prestation,
+          t: data.commentaire.trim(),
+          nouveau: true
+        });
+        saveList(avisAjoutes);
+        filter = 'toutes';
+        shown = Math.max(shown, PAGE_SIZE);
+        renderSummary();
+        renderFilters();
+        renderList();
+      }
       form.reset();
+      if (compteur) compteur.textContent = '0';
       form.querySelectorAll('.has-error, .is-valid').forEach(g => g.classList.remove('has-error', 'is-valid'));
       form.querySelectorAll('.field-error').forEach(b => { b.textContent = ''; });
-      setStatus('Merci pour votre avis !', 'ok');
+      form.hidden = true;
+      if (requiredNote) requiredNote.hidden = true;
+      if (succes) {
+        succes.hidden = false;
+        succes.focus();
+        succes.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     } catch {
       setStatus('L’envoi a échoué. Réessayez dans un instant ou contactez-nous depuis la page Contact.', 'ko');
+      status.focus();
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = label;
       form.removeAttribute('aria-busy');
-      status.focus();
-      status.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   });
+
+  if (nouvelAvisBtn) {
+    nouvelAvisBtn.addEventListener('click', () => {
+      if (succes) succes.hidden = true;
+      if (requiredNote) requiredNote.hidden = false;
+      form.hidden = false;
+      setStatus('', '');
+      const firstInput = $('avis-nom');
+      if (firstInput) firstInput.focus();
+    });
+  }
 })();
 }
 
