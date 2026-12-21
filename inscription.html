@@ -68,7 +68,7 @@
               <label for="email">Email professionnel</label>
               <div class="champ-icone">
                 <i class="bi bi-envelope"></i>
-                <input type="email" id="email" placeholder="nom@hotel.com" autocomplete="email" required>
+                <input type="email" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Saisissez une adresse e-mail valide, par exemple nom@hotel.com." id="email" placeholder="nom@hotel.com" autocomplete="email" required>
               </div>
             </div>
 
