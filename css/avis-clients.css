@@ -524,6 +524,7 @@ form label,
 }
 
 form input[type="text"],
+form input[type="email"],
 form select,
 form textarea {
   width: 100%;
@@ -733,4 +734,98 @@ form select {
   .bloc-formulaire {
     padding: 1.5rem;
   }
+}
+
+/* Alignement sur la version W3C */
+.note-obligatoire {
+  margin: -1.25rem 0 1.75rem;
+  font-size: 0.8rem;
+  color: var(--jade-grey);
+}
+
+.consentement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.consentement input {
+  margin-top: 0.2rem;
+  accent-color: var(--jade-wine);
+}
+
+.consentement label {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+/* Mêmes largeurs que la version W3C sur grand écran */
+@media (min-width: 992px) {
+  #avis-contenu > .container {
+    max-width: 1200px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #avis-contenu > .container > .row {
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+
+  #avis-contenu > .container > .row > .col-lg-4 {
+    flex: 0 0 340px;
+    width: 340px;
+    margin-top: 0;
+    padding: 0;
+  }
+
+  #avis-contenu > .container > .row > .col-lg-8 {
+    flex: 1 1 auto;
+    width: auto;
+    margin-top: 0;
+    padding: 0 0 0 44px;
+  }
+
+  #laisserAvis {
+    padding-top: 80px;
+  }
+
+  #listeAvis {
+    --bs-gutter-x: 18px;
+    --bs-gutter-y: 18px;
+  }
+
+  #laisserAvis .col-lg-8 {
+    flex: 0 0 780px;
+    width: 780px;
+    padding: 0;
+  }
+}
+
+/* Cartes d'avis : mêmes tailles que la version W3C */
+#listeAvis .carte-avis .card-body {
+  padding: 26px 26px 24px;
+}
+
+#listeAvis .citation {
+  margin-top: 18px;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+#listeAvis .auteur {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+#listeAvis .etablissement {
+  font-size: 0.78rem;
+}
+
+#listeAvis .etiquette {
+  padding: 4px 12px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
 }

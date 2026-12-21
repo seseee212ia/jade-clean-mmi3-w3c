@@ -1575,3 +1575,95 @@ body.page-prestations .carte-forfait.mis-en-avant .note-prix {
   --st-ok: #3f7652;
   --st-plan: #5b5482;
 }
+
+/* ---------- Barre de navigation identique sur toutes les pages (comme W3C) ---------- */
+body .navbar-principale {
+  min-height: 80px;
+  padding: 0 1.75rem;
+}
+
+body .navbar-principale .logo {
+  height: 60px;
+  width: auto;
+}
+
+body .navbar-principale .nav-center-links {
+  gap: 1.85rem !important;
+}
+
+body .navbar-principale .nav-right-actions {
+  gap: 1rem !important;
+}
+
+body .navbar-principale .nav-link {
+  padding: 0.45rem 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  white-space: nowrap;
+  color: rgba(245, 239, 230, 0.62);
+}
+
+body .navbar-principale .nav-link:hover,
+body .navbar-principale .nav-link.active,
+body .navbar-principale .nav-link[aria-current="page"] {
+  color: var(--jade-cream);
+}
+
+body .navbar-principale .nav-link::after {
+  bottom: -2px;
+}
+
+:root[data-theme="light"] body .navbar-principale .nav-link {
+  color: rgba(28, 18, 25, 0.72);
+}
+
+:root[data-theme="light"] body .navbar-principale .nav-link:hover,
+:root[data-theme="light"] body .navbar-principale .nav-link.active,
+:root[data-theme="light"] body .navbar-principale .nav-link[aria-current="page"] {
+  color: #1c1219;
+}
+
+body .navbar-principale .nav-cta {
+  height: 38px;
+  padding: 0 1.2rem;
+  border-radius: 15px !important;
+  border: 1px solid var(--jade-wine);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+body .navbar-principale .nav-cta:hover {
+  border-color: var(--jade-action);
+}
+
+
+/* Titres : même interligne par défaut que la version W3C (Bootstrap impose 1.2) */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.5;
+}
+
+/* Pied de page : même largeur et mêmes colonnes que la version W3C */
+body footer .container {
+  max-width: calc(1140px + 3rem) !important;
+}
+
+@media (min-width: 992px) {
+  footer .footer-grid > .row {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 40px;
+    margin: 0;
+  }
+
+  footer .footer-grid > .row > * {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}

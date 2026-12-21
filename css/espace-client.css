@@ -31,7 +31,7 @@
   margin-left: .4rem;
   padding: 0 6px;
   border-radius: 10px;
-  background: var(--st-c, var(--jade-rose));
+  background: var(--jade-rose);
   color: #1c1219;
   font-size: .68rem;
   font-weight: 700;
@@ -48,10 +48,6 @@ button.indicateur {
 button.indicateur:hover {
   transform: translateY(-3px);
   border-color: var(--jade-rose);
-}
-
-.indicateur .libelle {
-  color: var(--jade-rose);
 }
 
 /* Badges de statut : plus grands et en couleur */
@@ -253,4 +249,50 @@ button.indicateur:hover {
 :root[data-theme="light"] .badge-onglet,
 :root[data-theme="light"] .btn-demande-flottant {
   color: #ffffff;
+}
+
+/* Liste des prochaines interventions (comme le fil de l'espace interne W3C) */
+.fil-interventions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fil-interventions li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid hsla(312, 20%, 24%, 0.6);
+  font-size: .84rem;
+  color: var(--jade-grey);
+}
+
+.fil-interventions li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fil-interventions strong {
+  font-weight: 500;
+  color: var(--jade-cream);
+}
+
+.fil-interventions span {
+  flex-shrink: 0;
+  font-size: .72rem;
+  color: var(--jade-rose);
+}
+
+#resumeFormule .titre-carte,
+.page-client .row .carte-espace > .titre-carte {
+  margin-bottom: 1rem;
+  font-size: 1.85rem;
+}
+
+.btn-demande-flottant {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: .82rem;
 }

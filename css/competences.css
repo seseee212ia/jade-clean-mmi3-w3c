@@ -453,8 +453,8 @@ body.page-prestations .grille-tarifs .tarif {
   white-space: nowrap;
   font-family: var(--font-heading);
   font-style: italic;
-  font-size: 1.2rem;
-  color: var(--jade-rose);
+  font-size: 0.8rem;
+  color: var(--jade-grey);
 }
 
 /* Panneau de détail dépliable (conserve display: table-cell sur tous les écrans) */

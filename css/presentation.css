@@ -75,7 +75,7 @@ body.page-presentation .hero-presentation {
 body.page-presentation .hero-presentation .hero-content {
   flex: 0 0 auto;
   width: 100%;
-  max-width: 1000px;
+  max-width: 1140px;
   margin: auto auto 0 auto;
   text-align: left;
   z-index: 2;
@@ -84,17 +84,18 @@ body.page-presentation .hero-presentation .hero-content {
 body.page-presentation .subtitle_wrapper {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-  font-size: 11px;
-  letter-spacing: 2px;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
   color: #C2707E;
   text-transform: uppercase;
 }
 
 body.page-presentation .subtitle_wrapper .line {
   height: 1px;
-  width: 45px;
+  width: 32px;
   background-color: #C2707E;
 }
 
@@ -262,22 +263,24 @@ body.page-presentation .feature-card p {
 
 /* ---------- 4. Section Clients / Confiance ("Pour qui") ---------- */
 body.page-presentation .section-tag {
-  display: block;
-  font-size: 0.75rem;
-  letter-spacing: 2.5px;
-  color: #C2707E;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.34em;
+  color: var(--jade-rose);
   text-transform: uppercase;
-  margin-bottom: 15px;
   font-weight: 500;
 }
 
 body.page-presentation .section-title {
+  margin: 1rem 0 20px;
   font-family: var(--font-heading);
-  font-size: 2.4rem;
-  line-height: 1.25;
-  font-weight: 400;
-  color: var(--text-white);
-  margin-bottom: 20px;
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  line-height: 1.05;
+  font-weight: 500;
+  color: var(--jade-cream);
 }
 
 body.page-presentation .section-title span {

@@ -6,7 +6,7 @@
 section .container,
 #forfaits .container,
 .banniere-contact-accueil .container {
-  max-width: 1140px;
+  max-width: calc(1140px + 3rem);
   padding-left: 1.5rem;
   padding-right: 1.5rem;
 }
@@ -62,10 +62,11 @@ section .container,
   margin-top: 1rem;
   margin-bottom: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.7rem, 4.6vw, 4.35rem);
+  font-size: clamp(2.55rem, 4.4vw, 4.2rem);
   line-height: 0.98;
   color: var(--jade-cream);
   font-weight: 500;
+  max-width: 480px;
 }
 
 .header h1 span {
@@ -1046,5 +1047,12 @@ section .container,
       transparent 55%,
       rgba(247, 244, 240, 0.42) 100%
     );
+  }
+}
+
+
+@media (min-width: 992px) {
+  #services > .container {
+    padding-bottom: 6rem !important;
   }
 }

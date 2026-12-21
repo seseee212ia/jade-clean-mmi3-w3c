@@ -7,25 +7,41 @@
 
 /* --- En-tête de l'espace --- */
 .sur-titre-espace {
-  margin: 0;
-  font-size: .85rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 1.15rem;
+  font-size: .6rem;
+  font-weight: 500;
+  letter-spacing: .34em;
   text-transform: uppercase;
-  letter-spacing: .03em;
   color: var(--jade-rose);
 }
 
+.sur-titre-espace .trait {
+  width: 32px;
+  height: 1px;
+  background-color: hsla(350, 40%, 60%, 0.6);
+}
+
 .entete-espace h1 {
-  margin: .3rem 0 .4rem;
+  margin: 1rem 0 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.6rem, 4vw, 3.5rem);
+  font-size: clamp(2.6rem, 5.2vw, 4.1rem);
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.05;
   color: var(--jade-cream);
 }
 
+.entete-espace h1 em {
+  font-style: italic;
+  color: var(--jade-rose);
+}
+
 .entete-espace .bonjour {
-  margin: 0;
-  font-size: .95rem;
+  margin: .85rem 0 0;
+  font-size: .94rem;
+  line-height: 1.65;
   color: var(--jade-grey);
 }
 
@@ -33,8 +49,9 @@
 .onglets {
   display: flex;
   flex-wrap: nowrap;
-  gap: 2rem;
-  margin: 2rem 0 2.25rem;
+  gap: .55rem;
+  margin: 2.25rem 0 2rem;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid hsla(312, 20%, 24%, 0.6);
   overflow-x: auto;
   scrollbar-width: none;
@@ -45,26 +62,35 @@
 }
 
 .onglets .nav-link {
-  padding: 0 0 1.1rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
+  padding: .65rem 1.2rem;
+  border: 1px solid hsla(312, 20%, 24%, 0.6);
+  border-radius: 999px;
   background: none;
   font-family: var(--font-body);
-  font-size: .85rem;
-  letter-spacing: .03em;
+  font-size: .6rem;
+  font-weight: 500;
+  letter-spacing: .2em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--jade-grey);
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
 }
 
 .onglets .nav-link:hover {
+  border-color: var(--jade-rose);
   color: var(--jade-cream);
 }
 
 .onglets .nav-link.active {
-  color: var(--jade-rose);
-  border-bottom-color: var(--jade-rose);
+  background-color: var(--jade-wine);
+  border-color: var(--jade-wine);
+  color: #f5efe6;
+}
+
+@media (min-width: 992px) {
+  .onglets {
+    flex-wrap: wrap;
+  }
 }
 
 /* --- Cartes --- */
@@ -96,19 +122,26 @@
   height: 100%;
 }
 
+.indicateur {
+  padding: 1.75rem 1.65rem;
+  border-radius: 1.5rem;
+}
+
 .indicateur .chiffre {
   font-family: var(--font-heading);
-  font-size: 2.5rem;
+  font-size: 2.75rem;
+  font-weight: 500;
   line-height: 1;
   color: var(--jade-cream);
 }
 
 .indicateur .libelle {
-  margin-top: .75rem;
-  font-size: .75rem;
-  letter-spacing: .03em;
+  margin-top: .45rem;
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  color: var(--jade-grey);
+  color: var(--jade-rose);
 }
 
 .client-nom {
@@ -463,6 +496,10 @@
 
 
 /* ---------- Adaptation Thème Clair (Espace Interne) ---------- */
+:root[data-theme="light"] .onglets .nav-link.active {
+  color: #ffffff;
+}
+
 :root[data-theme="light"] .onglets,
 :root[data-theme="light"] .mission,
 :root[data-theme="light"] .modal-header,
@@ -507,4 +544,77 @@
   letter-spacing: 0.06em;
   color: var(--jade-rose);
   font-weight: 500;
+}
+
+/* Mobile : même rendu que la version W3C (onglets soulignés, en-tête compact) */
+@media (max-width: 767.98px) {
+  .entete-espace {
+    margin-bottom: 1.5rem;
+  }
+
+  .sur-titre-espace {
+    margin-bottom: .5rem;
+  }
+
+  .sur-titre-espace span:first-child,
+  .sur-titre-espace .trait {
+    display: none;
+  }
+
+  .entete-espace h1 {
+    margin: .35rem 0 .55rem;
+    font-size: clamp(2rem, 8.2vw, 2.5rem);
+    line-height: 1.08;
+  }
+
+  .entete-espace .bonjour {
+    margin: 0;
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+
+  .onglets {
+    gap: 1.25rem;
+    margin: 1.35rem 0 1.4rem;
+    padding: 0 .25rem 0 0;
+    overflow-x: auto;
+  }
+
+  .onglets .nav-link {
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: .55rem 0 .7rem;
+    font-size: .66rem;
+    letter-spacing: .12em;
+  }
+
+  .onglets .nav-link.active {
+    background-color: transparent;
+    border-bottom-color: var(--jade-rose);
+    color: var(--jade-cream);
+  }
+
+  .indicateur {
+    padding: 1.15rem 1rem;
+    border-radius: 1.15rem;
+  }
+
+  .indicateur .chiffre {
+    font-size: clamp(1.6rem, 6.2vw, 2.05rem);
+    line-height: 1.1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .indicateur .libelle {
+    font-size: .58rem;
+    letter-spacing: .12em;
+    line-height: 1.35;
+  }
+
+  .page-interne .carte-espace {
+    padding: 1.35rem 1.2rem;
+    border-radius: 1.25rem;
+  }
 }
