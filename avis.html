@@ -85,7 +85,7 @@
                     <!-- Colonne droite : En-tête, filtres et grille 2 colonnes -->
                     <div class="avis-content">
                         <div class="avis-header reveal">
-                            <p class="avis-eyebrow"><span class="avis-line" aria-hidden="true"></span>Avis vérifiés</p>
+                            <p class="avis-eyebrow"><span class="avis-line" aria-hidden="true"></span>Retours clients</p>
                             <h2 class="section-title" id="avis-list-title">Ce qu’ils <span>en disent</span>.</h2>
                             <p class="avis-notice">
                                 <svg class="avis-info-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -154,7 +154,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="avis-email">E-mail professionnel *</label>
-                                <input type="email" id="avis-email" name="email" autocomplete="email" placeholder="nom@hotel.com" required data-required="Indiquez votre adresse e-mail." title="Saisissez une adresse e-mail valide.">
+                                <input type="email" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" id="avis-email" name="email" autocomplete="email" placeholder="nom@hotel.com" required data-required="Indiquez votre adresse e-mail." title="Saisissez une adresse e-mail valide.">
                             </div>
                         </div>
 
@@ -258,7 +258,7 @@
         </div>
         <div class="footer-bottom">
             <span>© 2026 JADE CLEAN</span>
-            <p class="footer-right-tag">PARTENAIRE HOTELLERIE DE LUXE</p>
+            <p class="footer-right-tag">PARTENAIRE HÔTELLERIE DE LUXE</p>
         </div>
     </footer>
 
