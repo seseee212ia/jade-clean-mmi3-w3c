@@ -1,12 +1,12 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-    const STORAGE_KEY = 'jadeCleanAdminUseCasesV4';
-    const JC_HOTELS_KEY = 'jc-hotels-v2';
+    const STORAGE_KEY = 'jadeCleanAdminUseCasesV5';
+    const JC_HOTELS_KEY = 'jc-hotels-v3';
 
     const FORMULA_PRICES = {
         Essentiel: 890,
-        Signature: 1690,
+        Signature: 1700,
         Prestige: 2690,
     };
 
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 slot: 'Matin (7h - 12h)',
                 zone: 'Étages 1 à 4',
                 status: 'confirmee',
-                amountHT: 350,
+                amountHT: 0,
                 invoiced: false,
             },
             {
@@ -110,19 +110,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 slot: 'Après-midi (12h - 18h)',
                 zone: 'Suites panoramiques',
                 status: 'a-confirmer',
-                amountHT: 380,
+                amountHT: 0,
                 invoiced: false,
             },
             {
                 id: 'IN-03',
                 clientId: 'h-prestige',
                 agentId: 'AG-01',
-                service: 'Remise à blanc',
+                service: 'Remise en état après événement',
                 date: '2026-11-21',
                 slot: 'Matin (7h - 12h)',
-                zone: 'Étage 5 (8 chambres)',
+                zone: 'Salle de bal',
                 status: 'terminee',
-                amountHT: 450,
+                amountHT: 1180,
                 invoiced: true,
             },
         ],
@@ -227,9 +227,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     r: payload.id,
                     t: payload.label,
                     m: payload.amountHT,
-                    x: new Date(Date.now() + 30 * 86400000)
-                        .toISOString()
-                        .slice(0, 10),
+                    x: (() => {
+                        const d = new Date(Date.now() + 30 * 86400000);
+                        const fin = new Date(d.getFullYear(), d.getMonth() + 1, 0, 12);
+                        return fin.toISOString().slice(0, 10);
+                    })(),
                     s: 'En attente',
                 });
             }
@@ -689,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="admin-item-meta-tag">${escapeHtml(client.hotel)}</span>
                         <h3 class="admin-item-title">${escapeHtml(item.service)}</h3>
                     </div>
-                    <span class="admin-badge">${formatHT(item.amountHT)}</span>
+                    <span class="admin-badge">${item.amountHT ? formatHT(item.amountHT) : 'INCLUS'}</span>
                 </div>
                 <div class="admin-item-details">
                     <span>${escapeHtml(item.date)}</span>
@@ -1005,7 +1007,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const clientId = document.getElementById('ctrClientSelect')?.value;
         const [formula, price] = (
             document.getElementById('ctrFormulaSelect')?.value ||
-            'Signature annuel|1690'
+            'Signature annuel|1700'
         ).split('|');
         const startDate =
             document.getElementById('ctrStartDate')?.value || '2026-12-01';
@@ -1018,7 +1020,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: contractId,
             clientId,
             formula,
-            monthlyHT: Number(price) || 1690,
+            monthlyHT: Number(price) || 1700,
             startDate,
             renewalDate,
             status: 'actif',

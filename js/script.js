@@ -235,7 +235,7 @@
    Pour la mise en production avec de vrais utilisateurs, remplacez les fonctions de JCAuth
    (login, signup, addUser, session, saveHotel) par des appels à votre API sécurisée. */
 const JCAuth = (() => {
-  const K_USERS = 'jc-users-v2', K_HOTELS = 'jc-hotels-v2', K_SESSION = 'jc-session', K_TRY = 'jc-attempts', K_EXPIRED = 'jc-session-expired';
+  const K_USERS = 'jc-users-v3', K_HOTELS = 'jc-hotels-v3', K_SESSION = 'jc-session', K_TRY = 'jc-attempts', K_EXPIRED = 'jc-session-expired';
   const TTL = 25 * 60 * 1000; /* déconnexion automatique après 25 min d'inactivité (possibilité de mettre 30 min ) */
   const TTL_MINUTES = Math.round(TTL / 60000);
   const read = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -251,6 +251,8 @@ const JCAuth = (() => {
   };
   const finEngagement = debut => { const d = new Date(debut + 'T12:00:00'); d.setFullYear(d.getFullYear() + 1); d.setDate(d.getDate() - 1); return toISO(d); };
   const DEBUT_DEMO = iso(-62);
+  /* Paiement à 30 jours fin de mois (CGV, article 4) */
+  const echeanceCGV = emis => { const d = new Date(emis + 'T12:00:00'); d.setDate(d.getDate() + 30); return toISO(new Date(d.getFullYear(), d.getMonth() + 1, 0, 12)); };
   const echeance = (mois) => `Abonnement Prestige annuel — échéance du mois (mois ${mois}/12)`;
   const emptyData = () => ({ seq: { id: 100, dev: 1, fac: 1 }, prestations: [], devis: [], rapports: [], factures: [], abonnement: null, demandes: [] });
 
@@ -258,27 +260,27 @@ const JCAuth = (() => {
   const seedData = () => ({
     seq: { id: 200, dev: 19, fac: 42 },
     prestations: [
-      { id: 1, t: 'Nettoyage quotidien', d: iso(3), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'Planifiée', qte: '48 chambres', price: 0, hrs: 24 },
+      { id: 1, t: 'Nettoyage quotidien', d: iso(3), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'Planifiée', qte: '24 heures', price: 0, hrs: 24 },
       { id: 2, t: 'Rangements', d: iso(4), h: 'Après-midi (12h - 18h)', z: 'Dressings, étage 5', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6 },
-      { id: 3, t: 'Remise à blanc', d: iso(7), h: 'Matin (7h - 12h)', z: '24 chambres, étage 2', s: 'Planifiée', qte: '24 chambres', price: 1800 },
-      { id: 4, t: 'Nettoyage des vitres', d: iso(11), h: 'Après-midi (12h - 18h)', z: 'Façade intérieure, patio', s: 'Planifiée', qte: '120 m²', price: 480 },
-      { id: 5, t: 'Nettoyage quotidien', d: iso(0), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'En cours', qte: '48 chambres', price: 0, hrs: 24 },
-      { id: 6, t: 'Traitement des textiles', d: iso(9), h: 'À confirmer', z: 'Rideaux et voilages', s: 'Demandée' },
-      { id: 7, t: 'Remise à blanc', d: iso(-23), h: 'Matin (7h - 12h)', z: '20 chambres, étage 3', s: 'Terminée', qte: '20 chambres', price: 1500 },
-      { id: 8, t: 'Nettoyage des vitres', d: iso(-19), h: 'Après-midi (12h - 18h)', z: 'Façade, patio', s: 'Terminée', qte: '100 m²', price: 400 }
+      { id: 3, t: 'Remise à blanc', d: iso(7), h: 'Matin (7h - 12h)', z: '24 chambres, étage 2', s: 'Planifiée', qte: '24 chambres', price: 0, hrs: 18 },
+      { id: 4, t: 'Nettoyage des vitres', d: iso(11), h: 'Après-midi (12h - 18h)', z: 'Façade intérieure, patio', s: 'Planifiée', qte: '4 heures', price: 0, hrs: 4 },
+      { id: 5, t: 'Nettoyage quotidien', d: iso(0), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'En cours', qte: '24 heures', price: 0, hrs: 24 },
+      { id: 6, t: 'Traitement des textiles', d: iso(9), h: 'Matin (7h - 12h)', z: 'Rideaux et voilages', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6 },
+      { id: 7, t: 'Remise à blanc', d: iso(-23), h: 'Matin (7h - 12h)', z: '20 chambres, étage 3', s: 'Terminée', qte: '20 chambres', price: 0, hrs: 15 },
+      { id: 8, t: 'Nettoyage des vitres', d: iso(-19), h: 'Après-midi (12h - 18h)', z: 'Façade, patio', s: 'Terminée', qte: '3 heures', price: 0, hrs: 3 }
     ],
     devis: [
-      { id: 11, r: 'DEV-2026-018', t: 'Remise à blanc', z: 'suites du 5e étage', p: 1840, e: iso(-19), x: iso(11), n: 'Proposition valable 30 jours. 24 chambres, linge et produits inclus.', s: 'À valider' },
-      { id: 12, r: 'DEV-2026-014', t: 'Traitement des textiles', z: 'rideaux et voilages', p: 960, e: iso(-8), x: iso(22), n: 'Prestation réalisée sur deux jours, produits respectueux des fibres délicates.', s: 'À valider' }
+      { id: 11, r: 'DEV-2026-014', t: 'Remise en état après événement', z: 'salons de réception', p: 1240, e: iso(-19), x: iso(11), n: 'Prestation hors forfait. Proposition valable 30 jours, produits et matériel inclus.', s: 'À valider' },
+      { id: 12, r: 'DEV-2026-018', t: 'Shampouinage des moquettes', z: 'couloirs des étages 1 à 3', p: 860, e: iso(-8), x: iso(22), n: 'Prestation hors forfait, réalisée de nuit pour ne pas gêner la clientèle.', s: 'À valider' }
     ],
     rapports: [
       { id: 21, t: 'Remise à blanc — étage 3', d: iso(-23), n: '20 chambres traitées. Deux matelas signalés à remplacer.', lu: false },
       { id: 22, t: 'Nettoyage des vitres — façade', d: iso(-19), n: 'Façade intérieure et patio. Aucune anomalie.', lu: true }
     ],
     factures: [
-      { id: 31, r: 'FAC-2026-041', t: echeance(moisEngagement(DEBUT_DEMO)), m: 2690, x: iso(6), s: 'En attente' },
-      { id: 32, r: 'FAC-2026-036', t: echeance(moisEngagement(DEBUT_DEMO) - 1), m: 2690, x: iso(-24), s: 'Payée' },
-      { id: 33, r: 'FAC-2026-033', t: 'Remise à blanc — étage 3', m: 1500, x: iso(-14), s: 'En retard' }
+      { id: 31, r: 'FAC-2026-041', t: echeance(moisEngagement(DEBUT_DEMO)), m: 2690, x: echeanceCGV(iso(-3)), s: 'En attente' },
+      { id: 32, r: 'FAC-2026-036', t: echeance(moisEngagement(DEBUT_DEMO) - 1), m: 2690, x: echeanceCGV(iso(-33)), s: 'Payée' },
+      { id: 33, r: 'FAC-2026-033', t: 'Remise en état après événement — salle de bal', m: 1180, x: echeanceCGV(iso(-55)), s: 'En attente' }
     ],
     abonnement: { plan: 'prestige', mode: 'annuel', debut: DEBUT_DEMO, fin: finEngagement(DEBUT_DEMO), used: 186 },
     demandes: []
@@ -437,7 +439,7 @@ const JCAuth = (() => {
     return { ok: true };
   }
 
-  return { moisEngagement, login, loginClient, signup, addUser, session, logout, saveHotel, usersOf, iso, toISO, touch, changePassword, consumeExpired, isExpiredPending, TTL_MINUTES };
+  return { echeanceCGV, moisEngagement, login, loginClient, signup, addUser, session, logout, saveHotel, usersOf, iso, toISO, touch, changePassword, consumeExpired, isExpiredPending, TTL_MINUTES };
 })();
 
 /* ===== Menu du compte dans l'en-tête (toutes les pages, quand le client est connecté) ===== */
@@ -670,7 +672,7 @@ if (document.getElementById('avis-form')) {
     { n: 'Sophie L.', r: 'Gouvernante', h: 'Hôtel de luxe, Lyon', d: '2026-08-21', note: 4, type: 'Nettoyage quotidien', t: 'Un travail soigné au quotidien. Nous avons simplement ajusté les créneaux au début, et l’équipe s’est adaptée très rapidement.' },
     { n: 'Marc D.', r: 'Directeur', h: 'Boutique-hôtel, Bordeaux', d: '2026-08-05', note: 5, type: 'Vitrerie', t: 'Façade et patio impeccables. Les devis sont détaillés et les délais annoncés ont toujours été tenus.' },
     { n: 'Isabelle R.', r: 'Responsable des achats', h: 'Groupe hôtelier', d: '2026-07-19', note: 5, type: 'Abonnement annuel', t: 'La grille de prestations et la facturation sont lisibles. Un partenaire fiable pour plusieurs de nos établissements.' },
-    { n: 'Julien P.', r: 'Gouverneur général', h: 'Hôtel 4 étoiles, Strasbourg', d: '2026-07-03', note: 4, type: 'Traitement des textiles', t: 'Rideaux et voilages traités avec beaucoup de soin. Prestation en deux jours, sans gêne pour la clientèle.' },
+    { n: 'Julien P.', r: 'Gouvernant général', h: 'Hôtel 4 étoiles, Strasbourg', d: '2026-07-03', note: 4, type: 'Traitement des textiles', t: 'Rideaux et voilages traités avec beaucoup de soin. Prestation en deux jours, sans gêne pour la clientèle.' },
     { n: 'Nadia K.', r: 'Gouvernante générale', h: 'Palace, Paris', d: '2026-06-14', note: 5, type: 'Nettoyage quotidien', t: 'Réactivité exemplaire lors d’une demande urgente un week-end. L’équipe est intervenue en moins de deux heures.' },
     { n: 'Paul V.', r: 'Directeur', h: 'Hôtel de charme, Annecy', d: '2026-05-28', note: 5, type: 'Remise à blanc', t: 'Une remise à blanc avant la haute saison réalisée avec rigueur. Nous renouvelons notre abonnement.' }
   ];
@@ -1002,19 +1004,39 @@ if (document.getElementById('devis-form')) {
 
   let besoin = params.get('besoin') || '';
   let projet = params.get('projet') || '';
+  let forfait = params.get('forfait') || '';
+  let mode = params.get('mode') || '';
 
-  if (!besoin && !projet) {
+  if (!besoin && !projet && !forfait) {
     try {
       const raw = sessionStorage.getItem(PREFILL_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         besoin = parsed.besoin || '';
         projet = parsed.projet || '';
+        forfait = parsed.forfait || '';
+        mode = parsed.mode || '';
         sessionStorage.removeItem(PREFILL_STORAGE_KEY);
       }
     } catch {
       // Ignore storage errors
     }
+  }
+
+  /* Forfait choisi sur l'accueil ou la page Prestations */
+  if (forfait) {
+    forfait = forfait.replace(/^Forfait\s+/i, '');
+    mode = mode === 'mensuel' ? 'mensuel' : 'annuel';
+    besoin = besoin || 'abonnement';
+    if (!projet) projet = `Bonjour, je souhaite obtenir un devis pour le forfait ${forfait} en abonnement ${mode}.`;
+    const badge = document.getElementById('forfaitBadge');
+    if (badge) {
+      document.getElementById('forfaitBadgeText').textContent = `${forfait} · abonnement ${mode}`;
+      badge.hidden = false;
+    }
+    const hidden = document.createElement('input');
+    hidden.type = 'hidden'; hidden.name = 'forfait'; hidden.value = `${forfait} (${mode})`;
+    form.append(hidden);
   }
 
   const needField = document.getElementById('besoin') || document.querySelector('[name="besoin"]');
@@ -1150,22 +1172,30 @@ if (document.getElementById('view')) {
   };
   if (!ROLES[user.role]) { JCAuth.logout(); window.location.replace(LOGIN_URL); return; }
   const GRILLE = [
-    { id: 'quotidien', t: 'Nettoyage quotidien', m: 'contrat', u: 'chambre', p: 18, hpu: 0.5 },
-    { id: 'rangements', t: 'Rangements', m: 'contrat', u: 'heure', p: 45, hpu: 1 },
-    { id: 'blanc', t: 'Remise à blanc', m: 'grille', u: 'chambre', p: 75 },
-    { id: 'vitres', t: 'Nettoyage des vitres', m: 'grille', u: 'm²', p: 4 },
-    { id: 'textiles', t: 'Traitement des textiles', m: 'devis', u: 'lot' }
+    { id: 'quotidien', t: 'Nettoyage quotidien', m: 'grille', u: 'heure', p: 32, hpu: 1 },
+    { id: 'sanitaire', t: 'Entretien sanitaire', m: 'grille', u: 'heure', p: 34, hpu: 1 },
+    { id: 'blanc', t: 'Remise à blanc', m: 'grille', u: 'chambre', p: 38, hpu: 0.75 },
+    { id: 'rangements', t: 'Rangements', m: 'grille', u: 'heure', p: 30, hpu: 1 },
+    { id: 'vitres', t: 'Nettoyage des vitres', m: 'grille', u: 'heure', p: 42, hpu: 1 },
+    { id: 'textiles', t: 'Traitement des textiles', m: 'devis', u: 'heure', hpu: 1 }
   ];
+  /* Prestations comprises dans chaque formule (mêmes listes que la page Prestations) */
+  const INCLUS = {
+    essentiel: ['quotidien', 'sanitaire'],
+    signature: ['quotidien', 'sanitaire', 'blanc', 'rangements', 'textiles'],
+    prestige: ['quotidien', 'sanitaire', 'blanc', 'rangements', 'textiles', 'vitres']
+  };
+  const inclus = id => !!(data.abonnement && (INCLUS[data.abonnement.plan] || []).includes(id));
   const FORFAITS = [
-    { id: 'blanc10', t: 'Forfait remise à blanc — 10 chambres', p: 690 },
-    { id: 'blanc24', t: 'Forfait remise à blanc — 24 chambres', p: 1650 },
+    { id: 'blanc10', t: 'Forfait remise à blanc — 10 chambres', p: 380 },
+    { id: 'blanc24', t: 'Forfait remise à blanc — 24 chambres', p: 910 },
     { id: 'vitrerie', t: 'Forfait vitrerie — façade et patio', p: 520 },
     { id: 'saison', t: 'Forfait remise en état avant saison', p: 2200 }
   ];
   /* mois = tarif mensuel avec engagement 12 mois (-10 %), mensuel = sans engagement ; h = heures incluses par an */
   const PLANS = {
     essentiel: { nom: 'Essentiel', mois: 890, mensuel: 990, h: 360, d: 'Parties communes, couloirs et sanitaires, contrôle qualité mensuel.' },
-    signature: { nom: 'Signature', mois: 1690, mensuel: 1890, h: 720, d: 'Essentiel + remises à blanc après départ, textiles délicats et interlocuteur dédié.' },
+    signature: { nom: 'Signature', mois: 1700, mensuel: 1890, h: 720, d: 'Essentiel + remises à blanc après départ, textiles délicats et interlocuteur dédié.' },
     prestige: { nom: 'Prestige', mois: 2690, mensuel: 2990, h: 1080, d: 'Signature + vitrerie, astreinte urgence 24h/24 et reporting mensuel.' }
   };
   const FILTERS = { 'À venir': ['Planifiée', 'Demandée'], 'En cours': ['En cours'], 'Terminées': ['Terminée', 'Annulée'] };
@@ -1180,8 +1210,8 @@ if (document.getElementById('view')) {
   const today = () => JCAuth.iso(0);
   const uid = () => (data.seq.id += 1);
   const euro = n => Number(n).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
-  const dLong = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : 'À planifier';
-  const dFull = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const dLong = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ') : 'À planifier';
+  const dFull = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ');
   const byDate = (a, b) => (a.d || '9').localeCompare(b.d || '9');
   const devStatus = q => (q.s === 'À valider' && q.x < today()) ? 'Expiré' : q.s;
   const facStatus = f => (f.s === 'En attente' && f.x < today()) ? 'En retard' : f.s;
@@ -1240,8 +1270,10 @@ if (document.getElementById('view')) {
     const a = data.abonnement, pl = PLANS[a.plan] || PLANS.signature;
     const annuel = a.mode !== 'mensuel';
     const pct = Math.min(100, Math.round(a.used / pl.h * 100));
-    const foot = full && isDir ? [btn('req:renouvellement', annuel ? 'Demander un renouvellement' : 'Passer en annuel (-10 %)'), btn('req:modification de formule', 'Demander une modification', true)] : [];
-    return cardHTML({ tag: annuel ? 'Abonnement annuel · engagement 12 mois' : 'Abonnement mensuel · sans engagement', title: esc(pl.nom), status: 'Actif', price: `${euro(annuel ? pl.mois : pl.mensuel)} HT / mois`, extra: `<div class="client-progress" aria-hidden="true"><i style="width:${pct}%"></i></div>`, details: [annuel ? `Mois ${JCAuth.moisEngagement(a.debut)}/12 de l’engagement` : 'Sans engagement', `${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an`, `${ico('calendar')} ${annuel ? `Du ${esc(dFull(a.debut))} au ${esc(dFull(a.fin))}` : `Depuis le ${esc(dFull(a.debut))}, résiliable chaque mois`}`], foot });
+    const foot = full && isDir ? (annuel
+      ? [btn('req:changement de formule', 'Changer de formule'), btn('req:résiliation', 'Demander la résiliation', true)]
+      : [btn('req:passage en annuel', 'Passer en annuel (-10 %)'), btn('req:changement de formule', 'Changer de formule', true)]) : [];
+    return cardHTML({ tag: annuel ? 'Abonnement annuel · engagement 12 mois' : 'Abonnement mensuel · sans engagement', title: esc(pl.nom), status: 'Actif', price: `${euro(annuel ? pl.mois : pl.mensuel)} HT / mois`, extra: `<div class="client-progress" aria-hidden="true"><i style="width:${pct}%"></i></div>`, details: [annuel ? `Mois ${JCAuth.moisEngagement(a.debut)}/12 de l’engagement` : 'Sans engagement', `${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an`, `${ico('calendar')} ${annuel ? `Du ${esc(dFull(a.debut))} au ${esc(dFull(a.fin))}, reconduit automatiquement (préavis de 3 mois)` : `Depuis le ${esc(dFull(a.debut))}, résiliable chaque mois`}`], foot });
   }
   const planCard = id => {
     const p = PLANS[id];
@@ -1261,7 +1293,7 @@ if (document.getElementById('view')) {
       const next = data.prestations.filter(p => ['Planifiée', 'En cours'].includes(p.s)).sort(byDate).slice(0, 4);
       const a = data.abonnement, pl = a && (PLANS[a.plan] || PLANS.signature), annuel = a && a.mode !== 'mensuel';
       const formule = a
-        ? `<p class="admin-subtitle">${annuel ? `Abonnement annuel, mois ${JCAuth.moisEngagement(a.debut)}/12 de l’engagement` : 'Abonnement mensuel, sans engagement'}.</p><p class="client-price">${esc(pl.nom)} · ${euro(annuel ? pl.mois : pl.mensuel)} HT / mois</p><div class="client-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round(a.used / pl.h * 100))}%"></i></div><p class="admin-toolbar-text">${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an.</p>`
+        ? `<p class="admin-subtitle">${annuel ? `Abonnement annuel, mois ${JCAuth.moisEngagement(a.debut)}/12 de l’engagement` : 'Abonnement mensuel, sans engagement'}.</p><p class="client-price">${esc(pl.nom)} · ${euro(annuel ? pl.mois : pl.mensuel)} <small>HT / mois</small></p><div class="client-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round(a.used / pl.h * 100))}%"></i></div><p class="admin-toolbar-text">${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an.</p>`
         : '<p class="admin-subtitle">Un abonnement inclut des heures de prestation chaque mois et un tarif préférentiel.</p>';
       return `<div class="kpi-grid">${kpis.map(([v, l, t]) => `<button type="button" class="kpi-card"${can(t) ? ` data-a="tab:${t}"` : ' disabled'}><span class="kpi-number">${v}</span><span class="kpi-label">${l}</span></button>`).join('')}</div>
 <div class="admin-overview-grid">
@@ -1275,10 +1307,10 @@ ${can('Contrats') ? `<div class="admin-card"><h2>Votre formule</h2>${formule}<di
     },
     'Devis'() { return `<p class="admin-toolbar-text">Vos demandes de chiffrage et propositions tarifaires, les plus urgentes en premier.</p><div class="admin-cards-grid">${[...data.devis].sort(byTone(devStatus)).map(devisCard).join('') || empty('Aucun devis pour le moment. Une demande de prestation « sur devis » apparaîtra ici une fois chiffrée.')}</div>`; },
     'Contrats'() {
-      const tag = { contrat: 'Inclus', grille: 'Grille', devis: 'Sur devis' };
-      const gl = g => g.m === 'devis' ? 'Sur devis' : euro(g.p) + ' HT / ' + g.u;
+      const tag = g => inclus(g.id) ? 'Inclus dans votre formule' : (g.m === 'devis' ? 'Sur devis' : 'Grille');
+      const gl = g => inclus(g.id) ? 'Décompté de vos heures incluses' : (g.m === 'devis' ? 'Sur devis' : euro(g.p) + ' HT / ' + g.u);
       return `${title2('Votre abonnement')}${data.abonnement ? aboCard(true) : `<p class="admin-toolbar-text">Vous n’avez pas encore d’abonnement. Mensuel sans engagement, ou annuel avec 10 % de remise :</p><div class="admin-cards-grid">${Object.keys(PLANS).map(planCard).join('')}</div>`}
-${title2('Grille de prestations')}<div class="admin-cards-grid">${GRILLE.map(g => cardHTML({ tag: tag[g.m], title: esc(g.t), details: [gl(g)] })).join('')}</div>
+${title2('Grille de prestations')}<div class="admin-cards-grid">${GRILLE.map(g => cardHTML({ tag: tag(g), title: esc(g.t), details: [gl(g)] })).join('')}</div>
 ${title2('Forfaits')}<div class="admin-cards-grid">${FORFAITS.map(f => cardHTML({ tag: 'Prix ferme', title: esc(f.t), price: euro(f.p) + ' HT', foot: canOrder ? [btn('order:f:' + f.id, 'Commander')] : [] })).join('')}</div>
 ${data.demandes.length ? `${title2('Vos demandes')}<div class="admin-cards-grid">${data.demandes.map(r => cardHTML({ tag: esc(dFull(r.date)), title: esc(r.type), status: 'Enregistrée', details: ['Par ' + esc(r.par)] })).join('')}</div>` : ''}`;
     },
@@ -1300,7 +1332,7 @@ ${data.demandes.length ? `${title2('Vos demandes')}<div class="admin-cards-grid"
 ${title2('Équipe')}<div class="admin-cards-grid">${team.map(u => cardHTML({ tag: esc(u.role), title: esc(u.nom), details: [esc(u.email)] })).join('')}</div>
 ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id="collab-form" novalidate>
 <div class="form-group"><label for="c-nom">Nom et prénom *</label><input type="text" id="c-nom" autocomplete="off" required data-required="Indiquez le nom."></div>
-<div class="form-group"><label for="c-email">E-mail *</label><input type="email" id="c-email" autocomplete="off" required data-required="Indiquez l’adresse e-mail." title="Entrez une adresse e-mail valide."></div>
+<div class="form-group"><label for="c-email">E-mail *</label><input type="email" pattern="[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}" id="c-email" autocomplete="off" required data-required="Indiquez l’adresse e-mail." title="Entrez une adresse e-mail valide."></div>
 <div class="form-group"><label for="c-role">Rôle</label><select id="c-role"><option>Gouvernante</option><option>Comptabilité</option><option>Directeur</option></select></div>
 <div class="form-group"><label for="c-pw">Mot de passe provisoire * (8 caractères minimum)</label><input type="password" id="c-pw" minlength="8" autocomplete="new-password" required data-required="Choisissez un mot de passe." title="8 caractères minimum."></div>
 <button type="submit" class="btn-admin-primary">Ajouter</button></form>` : ''}`;
@@ -1328,7 +1360,7 @@ ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id
     if (!window.confirm('Souscrire à la formule ' + pl.nom + ' ?\n' + (annuel ? 'Engagement 12 mois : ' + euro(prix) + ' HT par mois (soit ' + euro(prix * 12) + ' HT par an).' : 'Sans engagement : ' + euro(prix) + ' HT par mois, résiliable chaque mois.') + '\n' + pl.h / 12 + ' h de prestations incluses par mois.')) return;
     const fin = new Date(today() + 'T12:00:00'); fin.setFullYear(fin.getFullYear() + 1); fin.setDate(fin.getDate() - 1);
     data.abonnement = { plan: id, mode: annuel ? 'annuel' : 'mensuel', debut: today(), fin: JCAuth.toISO(fin), used: 0 };
-    data.factures.unshift({ id: uid(), r: 'FAC-' + new Date().getFullYear() + '-' + String(data.seq.fac++).padStart(3, '0'), t: 'Abonnement ' + pl.nom + (annuel ? ' annuel — échéance du mois (mois 1/12)' : ' mensuel — échéance du mois'), m: prix, x: JCAuth.iso(30), s: 'En attente' });
+    data.factures.unshift({ id: uid(), r: 'FAC-' + new Date().getFullYear() + '-' + String(data.seq.fac++).padStart(3, '0'), t: 'Abonnement ' + pl.nom + (annuel ? ' annuel — échéance du mois (mois 1/12)' : ' mensuel — échéance du mois'), m: prix, x: JCAuth.echeanceCGV(today()), s: 'En attente' });
     persist(); notify('abonnement', data.abonnement);
     toast('Abonnement ' + pl.nom + ' souscrit. Votre première facture est disponible.');
     render();
@@ -1387,13 +1419,13 @@ ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id
   const item = () => { const [k, id] = sel.value.split(':'); return k === 'f' ? Object.assign({ kind: 'f' }, FORFAITS.find(x => x.id === id)) : Object.assign({ kind: 'g' }, GRILLE.find(x => x.id === id)); };
   function quote(it, q) {
     if (it.kind === 'f') return { price: it.p, note: 'Forfait à prix ferme : ' + euro(it.p) + ' HT.' };
+    if (inclus(it.id)) return { price: 0, note: 'Inclus dans votre formule (décompté de vos heures).' };
     if (it.m === 'devis') return { price: undefined, note: 'Sur devis : vous recevrez une proposition à valider.' };
-    if (it.m === 'contrat' && data.abonnement) return { price: 0, note: 'Inclus à votre abonnement (décompté de vos heures).' };
     const total = it.p * q;
-    return { price: total, note: 'Tarif de la grille : ' + euro(it.p) + ' HT / ' + it.u + '. Estimation : ' + euro(total) + ' HT.' + (it.m === 'contrat' ? ' Inclus si vous souscrivez un abonnement.' : '') };
+    return { price: total, note: 'Tarif de la grille : ' + euro(it.p) + ' HT / ' + it.u + '. Estimation : ' + euro(total) + ' HT.' };
   }
   function updateForm() {
-    const it = item(), noQty = it.kind === 'f' || it.m === 'devis';
+    const it = item(), noQty = it.kind === 'f' || (it.m === 'devis' && !inclus(it.id));
     $('o-qg').hidden = noQty; qty.disabled = noQty;
     if (!noQty) $('o-ql').textContent = UNITS[it.u] || 'Quantité';
     $('o-h').textContent = quote(it, Math.max(1, parseInt(qty.value, 10) || 1)).note;
@@ -1416,11 +1448,12 @@ ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id
     const f = e.target;
     if (!f.checkValidity()) { f.reportValidity(); return; }
     const it = item(), q = Math.max(1, parseInt(qty.value, 10) || 1), qt = quote(it, q);
-    const counted = it.kind === 'g' && it.m !== 'devis';
-    const p = { id: uid(), t: it.t, d: $('o-d').value, h: $('o-c').value, z: $('o-z').value.trim(), s: (it.kind === 'g' && it.m === 'devis') ? 'Demandée' : 'Planifiée', n: $('o-m').value.trim(), par: user.nom };
+    const surDevis = it.kind === 'g' && it.m === 'devis' && !inclus(it.id);
+    const counted = it.kind === 'g' && !surDevis;
+    const p = { id: uid(), t: it.t, d: $('o-d').value, h: $('o-c').value, z: $('o-z').value.trim(), s: surDevis ? 'Demandée' : 'Planifiée', n: $('o-m').value.trim(), par: user.nom };
     if (counted) p.qte = q + ' ' + (it.u === 'm²' ? 'm²' : it.u + (q > 1 ? 's' : ''));
     if (qt.price !== undefined) p.price = qt.price;
-    if (it.m === 'contrat' && data.abonnement) { p.hrs = q * it.hpu; data.abonnement.used += p.hrs; }
+    if (it.kind === 'g' && inclus(it.id)) { p.hrs = q * it.hpu; data.abonnement.used += p.hrs; }
     data.prestations.push(p);
     persist(); notify('prestation', p);
     toast(p.s === 'Demandée' ? 'Demande de chiffrage enregistrée : un devis vous sera transmis.' : 'Prestation ajoutée au planning.');

@@ -183,7 +183,7 @@
         </div>
         <div class="form-group">
           <label for="admin-profil-email">Email *</label>
-          <input type="email" id="admin-profil-email" required autocomplete="email">
+          <input type="email" pattern="[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}" id="admin-profil-email" required autocomplete="email">
         </div>
         <p class="form-status" id="admin-profile-status" role="status" aria-live="polite"></p>
         <div class="actions">

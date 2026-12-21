@@ -6,6 +6,9 @@ document.querySelectorAll('.billing-toggle').forEach(toggle => {
     const btn = e.target.closest('[data-billing]');
     if (!btn) return;
     zone.classList.toggle('is-mensuel', btn.dataset.billing === 'mensuel');
+    zone.querySelectorAll('a[href*="forfait="]').forEach(a => {
+      a.href = a.getAttribute('href').replace(/mode=\w+/, 'mode=' + btn.dataset.billing);
+    });
     toggle.querySelectorAll('[data-billing]').forEach(b => {
       b.classList.toggle('active', b === btn);
       b.setAttribute('aria-pressed', b === btn);

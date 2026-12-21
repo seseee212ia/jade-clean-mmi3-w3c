@@ -235,7 +235,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                     <polyline points="22,6 12,13 2,6"></polyline>
                                 </svg>
-                                <input type="email" id="su-email" required placeholder="nom@hotel.com">
+                                <input type="email" pattern="[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}" id="su-email" required placeholder="nom@hotel.com">
                             </div>
                         </div>
                         <div class="input-field input-field-last">
