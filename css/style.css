@@ -7010,6 +7010,11 @@ body.light-mode {
     margin-top: 1.25rem;
 }
 
+.client-view .admin-card .client-price {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 1.6rem;
+}
+
 .admin-badge.st {
     padding: 0.45rem 0.95rem;
     font-size: 0.64rem;
@@ -7056,6 +7061,12 @@ body.light-mode .admin-badge.st {
 }
 
 .tone-late .client-price { color: var(--st-late); }
+
+.client-price small {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    color: var(--jade-grey);
+}
 
 .client-progress {
     height: 6px;
@@ -7254,4 +7265,20 @@ body.light-mode .admin-badge.st {
     .client-view .admin-item-card {
         padding: 1.4rem 1.35rem;
     }
+}
+
+.badge-forfait {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    background-color: var(--jade-wine);
+    color: #f5efe6;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.badge-forfait[hidden] {
+    display: none;
 }
