@@ -117,12 +117,12 @@ function donneesDeDepart() {
       intervention(12, CLIENTS[3], -1, 'Remise à blanc', 0, '8 chambres, étage 1', 'terminee')
     ],
     documents: [
-      { id: 1, ref: 'CTR-2026-004', type: 'contrat', client: CLIENTS[0], titre: 'Abonnement annuel : Forfait Signature', montant: 1690, emis: dateDans(-14), statut: 'À renouveler' },
+      { id: 1, ref: 'CTR-2026-004', type: 'contrat', client: CLIENTS[0], titre: 'Abonnement annuel : Forfait Signature', montant: 1700, emis: dateDans(-14), statut: 'Actif' },
       { id: 2, ref: 'CTR-2026-007', type: 'contrat', client: CLIENTS[1], titre: 'Abonnement mensuel : Forfait Prestige', montant: 2990, emis: dateDans(-60), statut: 'Actif' },
-      { id: 3, ref: 'DEV-2026-018', type: 'devis', client: CLIENTS[0], titre: 'Remise à blanc — suites du 5e étage', montant: 1840, emis: dateDans(-10), statut: 'En attente' },
-      { id: 4, ref: 'FAC-2026-104', type: 'facture', client: CLIENTS[0], titre: 'Abonnement Signature annuel — échéance du mois (mois 3/12)', montant: 1690, emis: dateDans(-2), statut: 'À payer' },
+      { id: 3, ref: 'DEV-2026-018', type: 'devis', client: CLIENTS[0], titre: 'Remise en état après événement — salons', montant: 1240, emis: dateDans(-10), statut: 'En attente' },
+      { id: 4, ref: 'FAC-2026-104', type: 'facture', client: CLIENTS[0], titre: 'Abonnement Signature annuel — échéance du mois (mois 3/12)', montant: 1700, emis: dateDans(-2), statut: 'À payer' },
       { id: 5, ref: 'FAC-2026-103', type: 'facture', client: CLIENTS[1], titre: 'Abonnement Prestige mensuel — échéance du mois', montant: 2990, emis: dateDans(-2), statut: 'À payer' },
-      { id: 6, ref: 'FAC-2026-091', type: 'facture', client: CLIENTS[0], titre: 'Abonnement Signature annuel — échéance du mois (mois 2/12)', montant: 1690, emis: dateDans(-32), statut: 'Payée' }
+      { id: 6, ref: 'FAC-2026-091', type: 'facture', client: CLIENTS[0], titre: 'Abonnement Signature annuel — échéance du mois (mois 2/12)', montant: 1700, emis: dateDans(-32), statut: 'Payée' }
     ]
   };
 }

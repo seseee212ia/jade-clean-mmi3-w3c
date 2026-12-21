@@ -57,31 +57,41 @@ function initContactPage() {
   const PREFILL_STORAGE_KEY = 'jadeCleanDevisPrefill';
   const params = new URLSearchParams(window.location.search);
 
-  const forfaitParam = params.get('forfait') || '';
   let besoin = params.get('besoin') || '';
   let projet = params.get('projet') || '';
+  let forfait = params.get('forfait') || '';
+  let mode = params.get('mode') || '';
 
-  if (forfaitParam) {
-    const badge = document.getElementById('forfaitBadge');
-    const badgeText = document.getElementById('forfaitBadgeText');
-    if (badge && badgeText) {
-      badgeText.textContent = forfaitParam;
-      badge.classList.remove('d-none');
-    }
-  }
-
-  if (!besoin && !projet) {
+  if (!besoin && !projet && !forfait) {
     try {
       const raw = sessionStorage.getItem(PREFILL_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         besoin = parsed.besoin || '';
         projet = parsed.projet || '';
+        forfait = parsed.forfait || '';
+        mode = parsed.mode || '';
         sessionStorage.removeItem(PREFILL_STORAGE_KEY);
       }
     } catch {
       // Ignore les erreurs de stockage
     }
+  }
+
+  /* Forfait choisi sur l'accueil ou la page Prestations */
+  if (forfait) {
+    forfait = forfait.replace(/^Forfait\s+/i, '');
+    mode = mode === 'mensuel' ? 'mensuel' : 'annuel';
+    besoin = besoin || 'abonnement';
+    if (!projet) projet = `Bonjour, je souhaite obtenir un devis pour le forfait ${forfait} en abonnement ${mode}.`;
+    const badge = document.getElementById('forfaitBadge');
+    if (badge) {
+      document.getElementById('forfaitBadgeText').textContent = `${forfait} · abonnement ${mode}`;
+      badge.classList.remove('d-none');
+    }
+    const hidden = document.createElement('input');
+    hidden.type = 'hidden'; hidden.name = 'forfait'; hidden.value = `${forfait} (${mode})`;
+    form.append(hidden);
   }
 
   const needField = document.getElementById('besoin');

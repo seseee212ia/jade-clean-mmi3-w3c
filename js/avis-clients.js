@@ -8,15 +8,27 @@ document.addEventListener('DOMContentLoaded', () => {
    vrais avis clients (ou par ceux d'une base de données).
    ========================================================= */
 const AVIS_EXEMPLES = [
-  { id: 'ex1', note: 5, fonction: 'Gouvernante générale', etablissement: 'Palace, Paris', prestation: 'Abonnement Prestige', date: '2026-09-18',
-    commentaire: 'Des équipes ponctuelles et d\'une discrétion remarquable. Nos clients ne les croisent jamais, mais ils voient la différence.' },
-  { id: 'ex2', note: 5, fonction: 'Directeur d\'hébergement', etablissement: 'Hôtel 5 étoiles, Côte d\'Azur', prestation: 'Abonnement Signature', date: '2026-09-02',
-    commentaire: 'La remise à blanc après chaque départ est irréprochable. Le contrôle qualité documenté nous fait gagner un temps précieux.' },
-  { id: 'ex3', note: 4, fonction: 'Responsable d\'étage', etablissement: 'Maison de caractère, Provence', prestation: 'Prestation ponctuelle', date: '2026-08-21',
-    commentaire: 'Très bon traitement des textiles anciens. Un petit délai pour obtenir le devis, mais un résultat à la hauteur.' },
-  { id: 'ex4', note: 5, fonction: 'Gérante', etablissement: 'Conciergerie, Marseille', prestation: 'Intervention d\'urgence', date: '2026-07-30',
-    commentaire: 'Appel à 10 h, équipe sur place avant midi, appartement prêt pour l\'arrivée des clients. Exactement ce qu\'on attendait.' }
+  { id: 'ex1', note: 5, fonction: 'Gouvernante générale', etablissement: 'Palace parisien', prestation: 'Remise à blanc', date: '2026-09-18',
+    commentaire: 'Des équipes ponctuelles et discrètes. Vingt-quatre chambres remises à blanc en une journée, sans aucune remarque de nos clients.' },
+  { id: 'ex2', note: 5, fonction: 'Directeur d’exploitation', etablissement: 'Hôtel 5 étoiles, Côte d’Azur', prestation: 'Abonnement annuel', date: '2026-09-02',
+    commentaire: 'Le suivi depuis l’espace client nous fait gagner un temps précieux. Les rapports après chaque intervention sont clairs et précis.' },
+  { id: 'ex3', note: 4, fonction: 'Gouvernante', etablissement: 'Hôtel de luxe, Lyon', prestation: 'Nettoyage quotidien', date: '2026-08-21',
+    commentaire: 'Un travail soigné au quotidien. Nous avons simplement ajusté les créneaux au début, et l’équipe s’est adaptée très rapidement.' },
+  { id: 'ex4', note: 5, fonction: 'Directeur', etablissement: 'Boutique-hôtel, Bordeaux', prestation: 'Vitrerie', date: '2026-08-05',
+    commentaire: 'Façade et patio impeccables. Les devis sont détaillés et les délais annoncés ont toujours été tenus.' },
+  { id: 'ex5', note: 5, fonction: 'Responsable des achats', etablissement: 'Groupe hôtelier', prestation: 'Abonnement annuel', date: '2026-07-19',
+    commentaire: 'La grille de prestations et la facturation sont lisibles. Un partenaire fiable pour plusieurs de nos établissements.' },
+  { id: 'ex6', note: 4, fonction: 'Gouvernant général', etablissement: 'Hôtel 4 étoiles, Strasbourg', prestation: 'Traitement des textiles', date: '2026-07-03',
+    commentaire: 'Rideaux et voilages traités avec beaucoup de soin. Prestation en deux jours, sans gêne pour la clientèle.' },
+  { id: 'ex7', note: 5, fonction: 'Gouvernante générale', etablissement: 'Palace, Paris', prestation: 'Nettoyage quotidien', date: '2026-06-14',
+    commentaire: 'Réactivité exemplaire lors d’une demande urgente un week-end. L’équipe est intervenue en moins de deux heures.' },
+  { id: 'ex8', note: 5, fonction: 'Directeur', etablissement: 'Hôtel de charme, Annecy', prestation: 'Remise à blanc', date: '2026-05-28',
+    commentaire: 'Une remise à blanc avant la haute saison réalisée avec rigueur. Nous renouvelons notre abonnement.' }
 ];
+
+/* 6 avis affichés sur grand écran, 4 sur mobile, puis « Voir plus d'avis » */
+const TAILLE_PAGE = window.matchMedia('(min-width: 1100px)').matches ? 6 : 4;
+let nbAffiches = TAILLE_PAGE;
 
 const CLE_AVIS = 'jadeclean-avis';
 
@@ -78,6 +90,12 @@ function initAvisClients() {
     if (!bouton) return;
     document.querySelectorAll('#filtreNotes .toggle-btn').forEach(b => b.classList.remove('active'));
     bouton.classList.add('active');
+    nbAffiches = TAILLE_PAGE;
+    afficherAvis();
+  });
+
+  document.getElementById('plusAvis').addEventListener('click', () => {
+    nbAffiches += TAILLE_PAGE;
     afficherAvis();
   });
 
@@ -92,12 +110,26 @@ function initAvisClients() {
 
     const erreur = document.getElementById('avisErreur');
     const noteChoisie = form.querySelector('input[name="note"]:checked');
+    const nom = document.getElementById('avis_nom').value.trim();
     const etablissement = document.getElementById('avis_etablissement').value.trim();
     const fonction = document.getElementById('avis_fonction').value.trim();
+    const email = document.getElementById('avis_email');
     const texte = commentaire.value.trim();
 
-    if (!etablissement || !fonction || !noteChoisie) {
-      erreur.textContent = 'Champs manquants : indiquez votre établissement, votre fonction et une note.';
+    if (!nom || !etablissement || !fonction || !noteChoisie) {
+      erreur.textContent = 'Champs manquants : indiquez votre nom, votre fonction, votre établissement et une note.';
+      erreur.style.display = 'block';
+      return;
+    }
+
+    if (!email.value.trim() || !email.checkValidity()) {
+      erreur.textContent = 'Saisissez une adresse e-mail valide, par exemple nom@hotel.com.';
+      erreur.style.display = 'block';
+      return;
+    }
+
+    if (!document.getElementById('avis_consent').checked) {
+      erreur.textContent = 'Veuillez accepter la publication de votre avis.';
       erreur.style.display = 'block';
       return;
     }
@@ -176,11 +208,14 @@ function afficherAvis() {
   const conteneur = document.getElementById('listeAvis');
 
   if (!liste.length) {
+    document.getElementById('plusAvis').hidden = true;
     conteneur.innerHTML = '<div class="col-12"><p class="aucun-avis">Aucun avis pour cette note.</p></div>';
     return;
   }
 
-  conteneur.innerHTML = liste.map(a => {
+  const plus = document.getElementById('plusAvis');
+  plus.hidden = liste.length <= nbAffiches;
+  conteneur.innerHTML = liste.slice(0, nbAffiches).map(a => {
     const etiquette = a.nouveau
       ? '<span class="etiquette nouveau">Nouveau</span>'
       : (String(a.id).startsWith('ex') ? '<span class="etiquette">Exemple</span>' : '');

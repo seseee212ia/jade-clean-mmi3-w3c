@@ -95,6 +95,14 @@ function moisEngagement(debut) {
   return Math.max(1, Math.min(12, n));
 }
 
+/* Paiement à 30 jours fin de mois (CGV, article 4) */
+function echeanceCGV(emis) {
+  const d = new Date(emis + 'T12:00:00');
+  d.setDate(d.getDate() + 30);
+  const fin = new Date(d.getFullYear(), d.getMonth() + 1, 0, 12);
+  return fin.toISOString().split('T')[0];
+}
+
 const DEVIS_DEFAUT = [
   {
     id: "DEV-2026-042",
@@ -108,12 +116,12 @@ const DEVIS_DEFAUT = [
   },
   {
     id: "DEV-2026-045",
-    titre: "Remise à blanc — Suites Présidentielles",
-    montant: 1280,
+    titre: "Remise en état après événement — salons de réception",
+    montant: 1240,
     periode: "HT · prestation ponctuelle",
     emis: dateDans(-2),
     echeance: dateDans(28),
-    resume: "Intervention complète après événement VIP : lustrage marbres, vapeur textiles et contrôle qualité.",
+    resume: "Prestation hors forfait : nettoyage complet des salons après une soirée privée, lustrage des marbres et contrôle qualité.",
     statut: "a_valider"
   },
   {
@@ -132,26 +140,26 @@ const FACTURES_DEFAUT = [
   {
     id: "FAC-2026-104",
     titre: `Abonnement Signature annuel — échéance du mois (mois ${moisEngagement(DEBUT_ABONNEMENT)}/12)`,
-    montant: 1690,
+    montant: 1700,
     emis: dateDans(-3),
-    echeance: dateDans(27),
+    echeance: echeanceCGV(dateDans(-3)),
     statut: "a_regler"
   },
   {
     id: "FAC-2026-102",
     titre: `Abonnement Signature annuel — échéance du mois (mois ${moisEngagement(DEBUT_ABONNEMENT) - 1}/12)`,
-    montant: 1690,
+    montant: 1700,
     emis: dateDans(-33),
-    echeance: dateDans(-3),
-    statut: "a_regler"
+    echeance: echeanceCGV(dateDans(-33)),
+    statut: "reglee"
   },
   {
     id: "FAC-2026-097",
-    titre: "Remise à blanc — Suite Royale",
-    montant: 1280,
+    titre: "Remise en état après événement — salle de bal",
+    montant: 1180,
     emis: dateDans(-60),
-    echeance: dateDans(-30),
-    statut: "reglee"
+    echeance: echeanceCGV(dateDans(-60)),
+    statut: "a_regler"
   }
 ];
 
@@ -177,7 +185,7 @@ const RAPPORTS_DEFAUT = [
 /* Abonnement du client : mois = annuel (engagement 12 mois), mensuel = sans engagement */
 const FORMULES = {
   Essentiel: { mois: 890, mensuel: 990, heures: 30, resume: "Parties communes, couloirs et sanitaires, contrôle qualité mensuel." },
-  Signature: { mois: 1690, mensuel: 1890, heures: 60, resume: "Essentiel + remises à blanc après départ, textiles délicats, interlocuteur dédié." },
+  Signature: { mois: 1700, mensuel: 1890, heures: 60, resume: "Essentiel + remises à blanc après départ, textiles délicats, interlocuteur dédié." },
   Prestige: { mois: 2690, mensuel: 2990, heures: 90, resume: "Signature + vitrerie, astreinte urgence 24h/24 et reporting mensuel." }
 };
 const ABONNEMENT = { ref: "CTR-2026-008", formule: "Signature", mode: "annuel", debut: DEBUT_ABONNEMENT, fin: dateDans(302), heuresUtilisees: 130 };
@@ -185,7 +193,7 @@ const ABONNEMENT = { ref: "CTR-2026-008", formule: "Signature", mode: "annuel", 
 /* Couleur par statut : rouge = en retard, orange = en attente, vert = terminé/payé, bleu-gris = planifié/en cours */
 const STATUTS = {
   en_retard: { label: 'En retard', ton: 'late' },
-  a_regler: { label: 'À régler', ton: 'wait' },
+  a_regler: { label: 'En attente', ton: 'wait' },
   a_valider: { label: 'À valider', ton: 'wait' },
   demandee: { label: 'En attente', ton: 'wait' },
   non_lu: { label: 'Nouveau', ton: 'wait' },
@@ -201,7 +209,7 @@ const STATUTS = {
 const ORDRE = { late: 0, wait: 1, plan: 2, ok: 3, off: 4 };
 
 const euro = n => Number(n).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-const dateLongue = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const dateLongue = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ');
 const ton = statut => (STATUTS[statut] || { ton: 'off' }).ton;
 const parUrgence = (a, b) => ORDRE[ton(a.statut)] - ORDRE[ton(b.statut)];
 const badge = statut => {
@@ -233,9 +241,9 @@ const chargerPrestations = () => chargerListe('jadeInterventionsV3', DONNEES_DEF
 const enregistrerPrestations = liste => enregistrerListe('jadeInterventionsV3', liste);
 
 /* Statut calculé : une facture non réglée après l'échéance passe en retard, un devis non validé expire */
-const chargerFactures = () => chargerListe('jadeClientFacturesV4', FACTURES_DEFAUT)
+const chargerFactures = () => chargerListe('jadeClientFacturesV5', FACTURES_DEFAUT)
   .map(f => ({ ...f, statut: f.statut === 'a_regler' && f.echeance < dateDans(0) ? 'en_retard' : f.statut }));
-const chargerDevis = () => chargerListe('jadeClientDevisV3', DEVIS_DEFAUT)
+const chargerDevis = () => chargerListe('jadeClientDevisV4', DEVIS_DEFAUT)
   .map(d => ({ ...d, statut: d.statut === 'a_valider' && d.echeance < dateDans(0) ? 'expire' : d.statut }));
 const chargerRapports = () => chargerListe('jadeClientRapportsV3', RAPPORTS_DEFAUT);
 
@@ -271,10 +279,10 @@ function initialiserActions() {
     const [action, id] = el.dataset.action.split(':');
     if (action === 'onglet') return ouvrirOnglet(id);
     if (action === 'valider') {
-      majStatut('jadeClientDevisV3', DEVIS_DEFAUT, id, 'valide');
+      majStatut('jadeClientDevisV4', DEVIS_DEFAUT, id, 'valide');
       afficherNotification(`Le devis ${id} a été accepté.`);
     } else if (action === 'regler') {
-      majStatut('jadeClientFacturesV4', FACTURES_DEFAUT, id, 'reglee');
+      majStatut('jadeClientFacturesV5', FACTURES_DEFAUT, id, 'reglee');
       afficherNotification(`La facture ${id} a été marquée comme réglée.`);
     } else if (action === 'lire') {
       majStatut('jadeClientRapportsV3', RAPPORTS_DEFAUT, id, 'lu');
@@ -299,12 +307,12 @@ function toutAfficher() {
 function carte({ ton: t = 'off', tag = '', titre, statut = '', prix = '', details = [], extra = '', note = '', actions = '' }) {
   return `
     <article class="carte-espace carte-client ton-${t}">
-      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 entete-carte">
-        <div>
+      <div class="d-flex justify-content-between align-items-start gap-3 entete-carte">
+        <div class="flex-grow-1">
           ${tag ? `<span class="client-nom">${tag}</span>` : ''}
           <h3 class="titre-carte">${titre}</h3>
         </div>
-        ${statut ? badge(statut) : ''}
+        ${statut ? `<div class="flex-shrink-0">${badge(statut)}</div>` : ''}
       </div>
       ${prix ? `<p class="prix-client">${prix}</p>` : ''}
       ${extra}
@@ -365,23 +373,16 @@ function afficherApercu() {
 
   const prochaines = prestations.filter(i => ['en_cours', 'planifiee'].includes(i.status))
     .sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
+  const jourCourt = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ');
   document.getElementById('listeProchaines').innerHTML = prochaines.length
-    ? prochaines.map(i => `
-      <div class="mission">
-        <div>
-          <span class="client-nom">${dateLongue(i.date)}</span>
-          <h3 class="titre-carte">${i.service}</h3>
-          <span class="detail">${i.slot} · ${i.rooms}</span>
-        </div>
-        ${badge(i.status)}
-      </div>`).join('')
+    ? `<ul class="fil-interventions">${prochaines.map(i => `<li><strong>${i.service} — ${i.rooms}</strong><span>${jourCourt(i.date)}</span></li>`).join('')}</ul>`
     : vide('Aucune intervention programmée pour le moment.');
 
   const majBadge = (id, n, t) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.textContent = n;
-    el.className = `badge-onglet${n ? ' st-' + t : ' d-none'}`;
+    el.className = `badge-onglet${n ? '' : ' d-none'}`;
   };
   majBadge('badgeDevis', nb.devis, 'wait');
   majBadge('badgeFactures', factOuvertes, nb.retard ? 'late' : 'wait');
@@ -436,7 +437,7 @@ function afficherContrats() {
     extra: `<div class="barre mb-2"><span style="width:${pct}%"></span></div>`,
     details: [
       `${ABONNEMENT.heuresUtilisees} h utilisées sur ${heuresAn} h incluses par an`,
-      `<i class="bi bi-calendar3"></i> Du ${dateLongue(ABONNEMENT.debut)} au ${dateLongue(ABONNEMENT.fin)}`
+      `<i class="bi bi-calendar3"></i> Du ${dateLongue(ABONNEMENT.debut)} au ${dateLongue(ABONNEMENT.fin)}, reconduit automatiquement (préavis de 3 mois)`
     ],
     note: f.resume
   }).replace('>Accepté<', '>Actif<');
@@ -498,8 +499,9 @@ function initialiserFormulaireDemande() {
 
   const dateInput = document.getElementById('demandeDate');
   if (dateInput) {
-    const aujourdhui = new Date().toISOString().split('T')[0];
+    const aujourdhui = dateDans(0);
     dateInput.value = aujourdhui;
+    dateInput.min = aujourdhui;
   }
 
   formulaire.addEventListener('submit', (e) => {

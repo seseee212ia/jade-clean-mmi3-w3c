@@ -370,7 +370,7 @@ function ouvrirModaleProfilUtilisateur(role, nomUtilisateur) {
               </div>
               <div class="mb-2">
                 <label class="form-label" style="font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--jade-grey);">Email</label>
-                <input type="email" id="jadeProfilInputEmail" class="form-control jade-profil-input" required>
+                <input type="email" pattern="[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}" id="jadeProfilInputEmail" class="form-control jade-profil-input" required>
               </div>
             </div>
             <div class="modal-footer border-0 pt-2">

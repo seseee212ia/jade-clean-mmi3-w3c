@@ -108,16 +108,18 @@ document.addEventListener('DOMContentLoaded', () => {
   checkboxes.forEach((cb) => cb.addEventListener('change', updateSelectionBar));
 
   /* ---------- 5. Pré-remplissage vers contact.html ---------- */
-  const sendPrefillToContact = ({ besoin, projet }) => {
+  const sendPrefillToContact = ({ besoin, projet, forfait = '', mode = '' }) => {
     try {
       sessionStorage.setItem(
         PREFILL_STORAGE_KEY,
-        JSON.stringify({ besoin, projet }),
+        JSON.stringify({ besoin, projet, forfait, mode }),
       );
     } catch {
       /* ignore */
     }
     const params = new URLSearchParams({ besoin, projet });
+    if (forfait) params.set('forfait', forfait);
+    if (mode) params.set('mode', mode);
     window.location.href = `contact.html?${params.toString()}`;
   };
 
@@ -128,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (selected.length === 0) return;
 
-    const besoin = selected.length === 1 ? 'ponctuel' : 'forfait';
+    const besoin = 'ponctuel';
     const projet = `Demande de devis pour les prestations suivantes :\n${selected.join('\n')}`;
     sendPrefillToContact({ besoin, projet });
   });
@@ -136,9 +138,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-formule]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      const formule = link.getAttribute('data-formule') || 'Forfait Signature';
-      const projet = `Bonjour, je souhaite obtenir un devis concernant le ${formule}.`;
-      sendPrefillToContact({ besoin: 'abonnement', projet });
+      const forfait = (link.getAttribute('data-formule') || 'Forfait Signature').replace('Forfait ', '');
+      const mode = link.closest('.is-mensuel') ? 'mensuel' : 'annuel';
+      const projet = `Bonjour, je souhaite obtenir un devis pour le forfait ${forfait} en abonnement ${mode}.`;
+      sendPrefillToContact({ besoin: 'abonnement', projet, forfait, mode });
     });
   });
 
