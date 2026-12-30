@@ -100,6 +100,9 @@
           <button class="nav-link" id="btn-demandes" data-bs-toggle="tab" data-bs-target="#onglet-demandes" type="button" role="tab" aria-controls="onglet-demandes" aria-selected="false">Demandes</button>
         </li>
         <li class="nav-item" role="presentation">
+          <button class="nav-link" id="btn-clients" data-bs-toggle="tab" data-bs-target="#onglet-clients" type="button" role="tab" aria-controls="onglet-clients" aria-selected="false">Établissements clients</button>
+        </li>
+        <li class="nav-item" role="presentation">
           <button class="nav-link" id="btn-interventions" data-bs-toggle="tab" data-bs-target="#onglet-interventions" type="button" role="tab" aria-controls="onglet-interventions" aria-selected="false">Interventions</button>
         </li>
         <li class="nav-item" role="presentation">
@@ -159,6 +162,12 @@
           </div>
 
           <div id="listeDemandes"></div>
+        </div>
+
+        <!-- ===== Établissements clients : profils et nouvelles inscriptions ===== -->
+        <div class="tab-pane fade" id="onglet-clients" role="tabpanel" aria-labelledby="btn-clients" tabindex="0">
+          <p class="texte-carte mt-0 mb-3">Les établissements inscrits depuis la page d'inscription apparaissent en premier, avec un profil à compléter.</p>
+          <div id="listeClients"></div>
         </div>
 
         <!-- ===== Interventions : suivi et statuts ===== -->
@@ -269,11 +278,10 @@
 
   <!-- Notification (composant Toast de Bootstrap) -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="notification" class="toast notification" role="status" aria-live="polite" aria-atomic="true">
-      <div class="d-flex">
-        <div class="toast-body" id="texteNotification"></div>
-        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
-      </div>
+    <div id="notification" class="toast jc-popup" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
+      <span class="jc-popup-icon" aria-hidden="true">✓</span>
+      <div class="jc-popup-body"><strong class="jc-popup-title">Espace interne</strong><p class="jc-popup-text" id="texteNotification"></p></div>
+      <button type="button" class="jc-popup-close" data-bs-dismiss="toast" aria-label="Fermer la notification">&times;</button>
     </div>
   </div>
 

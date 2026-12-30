@@ -111,64 +111,13 @@
         </li>
       </ul>
 
-      <div class="tab-content">
-        <div class="tab-pane fade show active" id="onglet-apercu" role="tabpanel" aria-labelledby="btn-apercu" tabindex="0">
-          <div class="row g-3 g-lg-4" id="indicateurs"></div>
-          <div class="row g-3 g-lg-4 mt-2">
-            <div class="col-lg-6">
-              <div class="carte-espace h-100">
-                <h2 class="titre-carte">Prochaines interventions</h2>
-                <div id="listeProchaines"></div>
-                <button type="button" class="bouton-principal mt-3" data-action="onglet:prestations">Voir les prestations</button>
-              </div>
-            </div>
-            <div class="col-lg-6">
-              <div class="carte-espace h-100" id="resumeFormule"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-pane fade" id="onglet-prestations" role="tabpanel" aria-labelledby="btn-prestations" tabindex="0">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-            <h2 class="titre-carte">Suivi des prestations</h2>
-            <div class="toggle-group mb-0" id="filtresPrestations">
-              <button type="button" class="toggle-btn active" data-filtre="a_venir">À venir</button>
-              <button type="button" class="toggle-btn" data-filtre="en_cours">En cours</button>
-              <button type="button" class="toggle-btn" data-filtre="passees">Passées</button>
-            </div>
-          </div>
-          <div id="listeHistorique"></div>
-        </div>
-
-        <div class="tab-pane fade" id="onglet-devis" role="tabpanel" aria-labelledby="btn-devis" tabindex="0">
-          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
-            <div>
-              <h2 class="titre-carte">Vos propositions tarifaires</h2>
-              <p class="texte-carte mt-1">Les devis à valider apparaissent en premier.</p>
-            </div>
-            <a href="contact.html?besoin=Abonnement" class="bouton-principal"><i class="bi bi-plus-lg"></i> Demander un devis</a>
-          </div>
-          <div id="listeDevis"></div>
-        </div>
-
-        <div class="tab-pane fade" id="onglet-contrats" role="tabpanel" aria-labelledby="btn-contrats" tabindex="0">
-          <h2 class="titre-carte mb-3">Votre abonnement</h2>
-          <div id="listeContrats"></div>
-          <h2 class="titre-carte mt-5 mb-1">Nos formules</h2>
-          <p class="texte-carte mt-1 mb-3">Mensuel sans engagement, ou annuel avec engagement de 12 mois et 10 % de remise.</p>
-          <div class="row g-3" id="listeFormules"></div>
-        </div>
-
-        <div class="tab-pane fade" id="onglet-factures" role="tabpanel" aria-labelledby="btn-factures" tabindex="0">
-          <div id="resteARegler"></div>
-          <div id="listeFactures"></div>
-        </div>
-
-        <div class="tab-pane fade" id="onglet-rapports" role="tabpanel" aria-labelledby="btn-rapports" tabindex="0">
-          <h2 class="titre-carte">Comptes rendus qualité</h2>
-          <p class="texte-carte mt-1 mb-3">Un rapport est publié après chaque intervention.</p>
-          <div id="listeRapports"></div>
-        </div>
+      <div class="tab-content client-view">
+        <div class="tab-pane fade show active" id="onglet-apercu" role="tabpanel" aria-labelledby="btn-apercu" tabindex="0"></div>
+        <div class="tab-pane fade" id="onglet-prestations" role="tabpanel" aria-labelledby="btn-prestations" tabindex="0"></div>
+        <div class="tab-pane fade" id="onglet-devis" role="tabpanel" aria-labelledby="btn-devis" tabindex="0"></div>
+        <div class="tab-pane fade" id="onglet-contrats" role="tabpanel" aria-labelledby="btn-contrats" tabindex="0"></div>
+        <div class="tab-pane fade" id="onglet-factures" role="tabpanel" aria-labelledby="btn-factures" tabindex="0"></div>
+        <div class="tab-pane fade" id="onglet-rapports" role="tabpanel" aria-labelledby="btn-rapports" tabindex="0"></div>
       </div>
     </div>
   </main>
@@ -293,6 +242,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/global.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/espace-client-vues.js"></script>
   <script src="js/espace-client.js"></script>
 </body>
 
