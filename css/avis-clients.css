@@ -829,3 +829,10 @@ form select {
   font-weight: 500;
   letter-spacing: 0.14em;
 }
+
+/* Flèche de défilement placée sous le texte de la bannière (comme W3C) */
+@media (min-width: 768px) {
+  .banniere-avis .contenu {
+    bottom: 140px;
+  }
+}

@@ -693,3 +693,32 @@ body.page-cgv {
     transition: none !important;
   }
 }
+
+/* Flèche de défilement placée sous le texte de la bannière (comme W3C) */
+@media (min-width: 768px) {
+  .page-cgv .banniere-cgv .banniere-cgv-inner {
+    padding-bottom: 8.75rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .page-cgv .banniere-cgv {
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 1.75rem;
+  }
+
+  .page-cgv .banniere-cgv .banniere-cgv-inner {
+    padding-bottom: 0;
+  }
+
+  .page-cgv .banniere-cgv .scroll-indicator {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    margin: 2rem auto 0;
+    display: flex;
+    justify-content: center;
+  }
+}
