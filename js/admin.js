@@ -2,7 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const STORAGE_KEY = 'jadeCleanAdminUseCasesV5';
-    const JC_HOTELS_KEY = 'jc-hotels-v3';
+    const JC_HOTELS_KEY = 'jc-hotels-v4';
 
     const FORMULA_PRICES = {
         Essentiel: 890,
@@ -190,6 +190,30 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let state = loadState();
+
+    /* Établissements inscrits depuis la page de connexion : ajoutés à la liste des clients */
+    const syncInscriptions = () => {
+        try {
+            const hotels = JSON.parse(localStorage.getItem(JC_HOTELS_KEY) || '{}');
+            const users = JSON.parse(localStorage.getItem('jc-users-v4') || '[]');
+            Object.values(hotels).forEach((h) => {
+                if (state.clients.some((c) => c.id === h.id)) return;
+                const directeur = users.find((u) => u.hotel === h.id);
+                state.clients.unshift({
+                    id: h.id,
+                    hotel: h.nom,
+                    standing: `Inscrit le ${new Date((h.created || new Date().toISOString().slice(0, 10)) + 'T12:00:00').toLocaleDateString('fr-FR')}`,
+                    referent: directeur ? directeur.nom : h.nom,
+                    formula: 'Nouveau',
+                    access: `Contact : ${h.email}${h.tel ? ` · ${h.tel}` : ''} — profil à compléter (standing, formule, accès).`,
+                });
+                state.activity.unshift({ text: `Nouvelle inscription — ${h.nom}`, time: 'À l’instant' });
+            });
+        } catch {
+            /* ignore */
+        }
+    };
+    syncInscriptions();
     let demandeFilter = 'nouvelles';
     let interventionFilter = 'a-confirmer';
     let financeFilter = 'contrats';
@@ -247,10 +271,17 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const notify = (msg) => {
-        const banner = document.getElementById('adminNotice');
-        if (!banner) return;
-        banner.textContent = msg;
-        banner.hidden = false;
+        document.querySelector('.jc-popup-wrap')?.remove();
+        const wrap = document.createElement('div');
+        wrap.className = 'jc-popup-wrap';
+        wrap.innerHTML = `<div class="jc-popup" role="status" aria-live="polite">
+            <span class="jc-popup-icon" aria-hidden="true">✓</span>
+            <div class="jc-popup-body"><strong class="jc-popup-title">Espace interne</strong><p class="jc-popup-text"></p></div>
+            <button type="button" class="jc-popup-close" aria-label="Fermer la notification">&times;</button>
+        </div>`;
+        wrap.querySelector('.jc-popup-text').textContent = msg;
+        wrap.querySelector('.jc-popup-close').addEventListener('click', () => wrap.remove());
+        document.body.append(wrap);
     };
 
     const escapeHtml = (val) =>

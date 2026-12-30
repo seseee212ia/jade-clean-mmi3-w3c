@@ -38,7 +38,7 @@
 /* Comptes, session et données
    Prototype sans serveur : comptes et données sont enregistrés dans le navigateur (localStorage). */
 const JCAuth = (() => {
-  const K_USERS = 'jc-users-v3', K_HOTELS = 'jc-hotels-v3', K_SESSION = 'jc-session', K_TRY = 'jc-attempts';
+  const K_USERS = 'jc-users-v4', K_HOTELS = 'jc-hotels-v4', K_SESSION = 'jc-session', K_TRY = 'jc-attempts';
   const TTL = 30 * 60 * 1000; /* déconnexion automatique après 30 min d'inactivité */
   const read = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
@@ -62,29 +62,36 @@ const JCAuth = (() => {
   const seedData = () => ({
     seq: { id: 200, dev: 19, fac: 42 },
     prestations: [
-      { id: 1, t: 'Nettoyage quotidien', d: iso(3), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'Planifiée', qte: '24 heures', price: 0, hrs: 24 },
-      { id: 2, t: 'Rangements', d: iso(4), h: 'Après-midi (12h - 18h)', z: 'Dressings, étage 5', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6 },
-      { id: 3, t: 'Remise à blanc', d: iso(7), h: 'Matin (7h - 12h)', z: '24 chambres, étage 2', s: 'Planifiée', qte: '24 chambres', price: 0, hrs: 18 },
-      { id: 4, t: 'Nettoyage des vitres', d: iso(11), h: 'Après-midi (12h - 18h)', z: 'Façade intérieure, patio', s: 'Planifiée', qte: '4 heures', price: 0, hrs: 4 },
-      { id: 5, t: 'Nettoyage quotidien', d: iso(0), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'En cours', qte: '24 heures', price: 0, hrs: 24 },
-      { id: 6, t: 'Traitement des textiles', d: iso(9), h: 'Matin (7h - 12h)', z: 'Rideaux et voilages', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6 },
-      { id: 7, t: 'Remise à blanc', d: iso(-23), h: 'Matin (7h - 12h)', z: '20 chambres, étage 3', s: 'Terminée', qte: '20 chambres', price: 0, hrs: 15 },
-      { id: 8, t: 'Nettoyage des vitres', d: iso(-19), h: 'Après-midi (12h - 18h)', z: 'Façade, patio', s: 'Terminée', qte: '3 heures', price: 0, hrs: 3 }
+      { id: 1, t: 'Nettoyage quotidien', d: iso(3), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'Planifiée', qte: '24 heures', price: 0, hrs: 24, a: 'Élodie T.' },
+      { id: 2, t: 'Rangements', d: iso(4), h: 'Après-midi (12h - 18h)', z: 'Dressings, étage 5', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6, a: 'Karim B.' },
+      { id: 3, t: 'Remise à blanc', d: iso(7), h: 'Matin (7h - 12h)', z: '24 chambres, étage 2', s: 'Planifiée', qte: '24 chambres', price: 0, hrs: 18, a: 'Sarah M. (gouvernante)' },
+      { id: 4, t: 'Nettoyage des vitres', d: iso(11), h: 'Après-midi (12h - 18h)', z: 'Façade intérieure, patio', s: 'Planifiée', qte: '4 heures', price: 0, hrs: 4, a: 'Lucas D.' },
+      { id: 5, t: 'Nettoyage quotidien', d: iso(0), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'En cours', qte: '24 heures', price: 0, hrs: 24, a: 'Élodie T.' },
+      { id: 6, t: 'Traitement des textiles', d: iso(9), h: 'Matin (7h - 12h)', z: 'Rideaux et voilages', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6, a: 'Karim B.' },
+      { id: 7, t: 'Remise à blanc', d: iso(-23), h: 'Matin (7h - 12h)', z: '20 chambres, étage 3', s: 'Terminée', qte: '20 chambres', price: 0, hrs: 15, a: 'Sarah M. (gouvernante)' },
+      { id: 8, t: 'Nettoyage des vitres', d: iso(-19), h: 'Après-midi (12h - 18h)', z: 'Façade, patio', s: 'Terminée', qte: '3 heures', price: 0, hrs: 3, a: 'Lucas D.' },
+      { id: 9, t: 'Lustrage des marbres', d: iso(-36), h: 'Nuit (22h - 6h)', z: 'Hall et spa', s: 'Terminée', qte: '180 m²', price: 640, a: 'Lucas D.' },
+      { id: 10, t: 'Remise en état après événement', d: iso(-57), h: 'Nuit (22h - 6h)', z: 'Salle de bal', s: 'Terminée', price: 1180, a: 'Équipe de nuit (4 agents)' }
     ],
     devis: [
       { id: 11, r: 'DEV-2026-014', t: 'Remise en état après événement', z: 'salons de réception', p: 1240, e: iso(-19), x: iso(11), n: 'Prestation hors forfait. Proposition valable 30 jours, produits et matériel inclus.', s: 'À valider' },
-      { id: 12, r: 'DEV-2026-018', t: 'Shampouinage des moquettes', z: 'couloirs des étages 1 à 3', p: 860, e: iso(-8), x: iso(22), n: 'Prestation hors forfait, réalisée de nuit pour ne pas gêner la clientèle.', s: 'À valider' }
+      { id: 12, r: 'DEV-2026-018', t: 'Shampouinage des moquettes', z: 'couloirs des étages 1 à 3', p: 860, e: iso(-8), x: iso(22), n: 'Prestation hors forfait, réalisée de nuit pour ne pas gêner la clientèle.', s: 'À valider' },
+      { id: 13, r: 'DEV-2026-009', t: 'Lustrage des marbres', z: 'hall et spa', p: 640, e: iso(-48), x: iso(-18), n: 'Cristallisation des sols en marbre sur 180 m², réalisée de nuit.', s: 'Accepté' },
+      { id: 14, r: 'DEV-2026-006', t: 'Remise en état après événement', z: 'salle de bal', p: 1180, e: iso(-75), x: iso(-45), n: 'Nettoyage complet de la salle de bal et des vestiaires après la soirée de gala.', s: 'Accepté' }
     ],
     rapports: [
-      { id: 21, t: 'Remise à blanc — étage 3', d: iso(-23), n: '20 chambres traitées. Deux matelas signalés à remplacer.', lu: false },
-      { id: 22, t: 'Nettoyage des vitres — façade', d: iso(-19), n: 'Façade intérieure et patio. Aucune anomalie.', lu: true }
+      { id: 21, r: 'RAP-2026-031', p: 7, t: 'Remise à blanc', z: '20 chambres, étage 3', d: iso(-23), a: 'Sarah M. (gouvernante)', sc: 97, n: '20 chambres traitées. Deux matelas signalés à remplacer.', lu: false },
+      { id: 22, r: 'RAP-2026-034', p: 8, t: 'Nettoyage des vitres', z: 'Façade, patio', d: iso(-19), a: 'Lucas D.', sc: 99, n: 'Façade intérieure et patio. Aucune anomalie.', lu: true },
+      { id: 23, r: 'RAP-2026-027', p: 9, t: 'Lustrage des marbres', z: 'Hall et spa', d: iso(-36), a: 'Lucas D.', sc: 98.5, n: 'Sols cristallisés sur 180 m². Brillance contrôlée et validée avec la gouvernante.', lu: true },
+      { id: 24, r: 'RAP-2026-022', p: 10, t: 'Remise en état après événement', z: 'Salle de bal', d: iso(-57), a: 'Équipe de nuit (4 agents)', sc: 98, n: 'Salle de bal et vestiaires remis en état après la soirée. Une tache sur la moquette traitée, résultat validé.', lu: true }
     ],
     factures: [
-      { id: 31, r: 'FAC-2026-041', t: echeance(moisEngagement(DEBUT_DEMO)), m: 2690, x: echeanceCGV(iso(-3)), s: 'En attente' },
-      { id: 32, r: 'FAC-2026-036', t: echeance(moisEngagement(DEBUT_DEMO) - 1), m: 2690, x: echeanceCGV(iso(-33)), s: 'Payée' },
-      { id: 33, r: 'FAC-2026-033', t: 'Remise en état après événement — salle de bal', m: 1180, x: echeanceCGV(iso(-55)), s: 'En attente' }
+      { id: 31, r: 'FAC-2026-041', t: echeance(moisEngagement(DEBUT_DEMO)), m: 2690, e: iso(-3), x: echeanceCGV(iso(-3)), s: 'En attente' },
+      { id: 32, r: 'FAC-2026-036', t: echeance(moisEngagement(DEBUT_DEMO) - 1), m: 2690, e: iso(-33), x: echeanceCGV(iso(-33)), s: 'Payée' },
+      { id: 33, r: 'FAC-2026-033', t: 'Remise en état après événement — salle de bal', m: 1180, e: iso(-55), x: echeanceCGV(iso(-55)), s: 'En attente' },
+      { id: 34, r: 'FAC-2026-029', t: 'Lustrage des marbres — hall et spa', m: 640, e: iso(-34), x: echeanceCGV(iso(-34)), s: 'Payée' }
     ],
-    abonnement: { plan: 'prestige', mode: 'annuel', debut: DEBUT_DEMO, fin: finEngagement(DEBUT_DEMO), used: 186 },
+    abonnement: { ref: 'CTR-2026-008', plan: 'prestige', mode: 'annuel', debut: DEBUT_DEMO, fin: finEngagement(DEBUT_DEMO), used: 186 },
     demandes: []
   });
 
@@ -106,7 +113,7 @@ const JCAuth = (() => {
       await mk('gouvernante@hotel-prestige.fr', 'Sophie Martin', 'Gouvernante'),
       await mk('comptabilite@hotel-prestige.fr', 'Paul Girard', 'Comptabilité')
     ]);
-    write(K_HOTELS, { 'h-prestige': { id: 'h-prestige', nom: 'Hôtel Le Prestige', email: 'contact@hotel-prestige.fr', tel: '01 23 45 67 89', data: seedData() } });
+    write(K_HOTELS, { 'h-prestige': { id: 'h-prestige', nom: 'Hôtel Le Prestige', email: 'contact@hotel-prestige.fr', tel: '01 23 45 67 89', adresse: '12 rue de la Paix, 75002 Paris', data: seedData() } });
   }
 
   const PW_MIN = 8, pwError = 'Le mot de passe doit contenir au moins 8 caractères.';
@@ -134,7 +141,7 @@ const JCAuth = (() => {
     if (users.some(u => u.email === email)) return { ok: false, error: 'Un compte existe déjà avec cette adresse e-mail.' };
     const id = 'h-' + Date.now().toString(36);
     const hotels = read(K_HOTELS, {});
-    hotels[id] = { id, nom: f.etab.trim(), email, tel: (f.tel || '').trim(), data: emptyData() };
+    hotels[id] = { id, nom: f.etab.trim(), email, tel: (f.tel || '').trim(), created: iso(0), data: emptyData() };
     users.push({ email, nom: f.nom.trim(), role: 'Directeur', hotel: id, hash: await hash(f.pw, email) });
     if (!write(K_HOTELS, hotels) || !write(K_USERS, users)) return { ok: false, error: 'Création impossible : le stockage du navigateur est désactivé.' };
     write(K_SESSION, { email, exp: Date.now() + TTL });

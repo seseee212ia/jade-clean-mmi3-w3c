@@ -235,7 +235,7 @@
    Pour la mise en production avec de vrais utilisateurs, remplacez les fonctions de JCAuth
    (login, signup, addUser, session, saveHotel) par des appels à votre API sécurisée. */
 const JCAuth = (() => {
-  const K_USERS = 'jc-users-v3', K_HOTELS = 'jc-hotels-v3', K_SESSION = 'jc-session', K_TRY = 'jc-attempts', K_EXPIRED = 'jc-session-expired';
+  const K_USERS = 'jc-users-v4', K_HOTELS = 'jc-hotels-v4', K_SESSION = 'jc-session', K_TRY = 'jc-attempts', K_EXPIRED = 'jc-session-expired';
   const TTL = 25 * 60 * 1000; /* déconnexion automatique après 25 min d'inactivité (possibilité de mettre 30 min ) */
   const TTL_MINUTES = Math.round(TTL / 60000);
   const read = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -260,29 +260,36 @@ const JCAuth = (() => {
   const seedData = () => ({
     seq: { id: 200, dev: 19, fac: 42 },
     prestations: [
-      { id: 1, t: 'Nettoyage quotidien', d: iso(3), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'Planifiée', qte: '24 heures', price: 0, hrs: 24 },
-      { id: 2, t: 'Rangements', d: iso(4), h: 'Après-midi (12h - 18h)', z: 'Dressings, étage 5', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6 },
-      { id: 3, t: 'Remise à blanc', d: iso(7), h: 'Matin (7h - 12h)', z: '24 chambres, étage 2', s: 'Planifiée', qte: '24 chambres', price: 0, hrs: 18 },
-      { id: 4, t: 'Nettoyage des vitres', d: iso(11), h: 'Après-midi (12h - 18h)', z: 'Façade intérieure, patio', s: 'Planifiée', qte: '4 heures', price: 0, hrs: 4 },
-      { id: 5, t: 'Nettoyage quotidien', d: iso(0), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'En cours', qte: '24 heures', price: 0, hrs: 24 },
-      { id: 6, t: 'Traitement des textiles', d: iso(9), h: 'Matin (7h - 12h)', z: 'Rideaux et voilages', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6 },
-      { id: 7, t: 'Remise à blanc', d: iso(-23), h: 'Matin (7h - 12h)', z: '20 chambres, étage 3', s: 'Terminée', qte: '20 chambres', price: 0, hrs: 15 },
-      { id: 8, t: 'Nettoyage des vitres', d: iso(-19), h: 'Après-midi (12h - 18h)', z: 'Façade, patio', s: 'Terminée', qte: '3 heures', price: 0, hrs: 3 }
+      { id: 1, t: 'Nettoyage quotidien', d: iso(3), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'Planifiée', qte: '24 heures', price: 0, hrs: 24, a: 'Élodie T.' },
+      { id: 2, t: 'Rangements', d: iso(4), h: 'Après-midi (12h - 18h)', z: 'Dressings, étage 5', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6, a: 'Karim B.' },
+      { id: 3, t: 'Remise à blanc', d: iso(7), h: 'Matin (7h - 12h)', z: '24 chambres, étage 2', s: 'Planifiée', qte: '24 chambres', price: 0, hrs: 18, a: 'Sarah M. (gouvernante)' },
+      { id: 4, t: 'Nettoyage des vitres', d: iso(11), h: 'Après-midi (12h - 18h)', z: 'Façade intérieure, patio', s: 'Planifiée', qte: '4 heures', price: 0, hrs: 4, a: 'Lucas D.' },
+      { id: 5, t: 'Nettoyage quotidien', d: iso(0), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'En cours', qte: '24 heures', price: 0, hrs: 24, a: 'Élodie T.' },
+      { id: 6, t: 'Traitement des textiles', d: iso(9), h: 'Matin (7h - 12h)', z: 'Rideaux et voilages', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6, a: 'Karim B.' },
+      { id: 7, t: 'Remise à blanc', d: iso(-23), h: 'Matin (7h - 12h)', z: '20 chambres, étage 3', s: 'Terminée', qte: '20 chambres', price: 0, hrs: 15, a: 'Sarah M. (gouvernante)' },
+      { id: 8, t: 'Nettoyage des vitres', d: iso(-19), h: 'Après-midi (12h - 18h)', z: 'Façade, patio', s: 'Terminée', qte: '3 heures', price: 0, hrs: 3, a: 'Lucas D.' },
+      { id: 9, t: 'Lustrage des marbres', d: iso(-36), h: 'Nuit (22h - 6h)', z: 'Hall et spa', s: 'Terminée', qte: '180 m²', price: 640, a: 'Lucas D.' },
+      { id: 10, t: 'Remise en état après événement', d: iso(-57), h: 'Nuit (22h - 6h)', z: 'Salle de bal', s: 'Terminée', price: 1180, a: 'Équipe de nuit (4 agents)' }
     ],
     devis: [
       { id: 11, r: 'DEV-2026-014', t: 'Remise en état après événement', z: 'salons de réception', p: 1240, e: iso(-19), x: iso(11), n: 'Prestation hors forfait. Proposition valable 30 jours, produits et matériel inclus.', s: 'À valider' },
-      { id: 12, r: 'DEV-2026-018', t: 'Shampouinage des moquettes', z: 'couloirs des étages 1 à 3', p: 860, e: iso(-8), x: iso(22), n: 'Prestation hors forfait, réalisée de nuit pour ne pas gêner la clientèle.', s: 'À valider' }
+      { id: 12, r: 'DEV-2026-018', t: 'Shampouinage des moquettes', z: 'couloirs des étages 1 à 3', p: 860, e: iso(-8), x: iso(22), n: 'Prestation hors forfait, réalisée de nuit pour ne pas gêner la clientèle.', s: 'À valider' },
+      { id: 13, r: 'DEV-2026-009', t: 'Lustrage des marbres', z: 'hall et spa', p: 640, e: iso(-48), x: iso(-18), n: 'Cristallisation des sols en marbre sur 180 m², réalisée de nuit.', s: 'Accepté' },
+      { id: 14, r: 'DEV-2026-006', t: 'Remise en état après événement', z: 'salle de bal', p: 1180, e: iso(-75), x: iso(-45), n: 'Nettoyage complet de la salle de bal et des vestiaires après la soirée de gala.', s: 'Accepté' }
     ],
     rapports: [
-      { id: 21, t: 'Remise à blanc — étage 3', d: iso(-23), n: '20 chambres traitées. Deux matelas signalés à remplacer.', lu: false },
-      { id: 22, t: 'Nettoyage des vitres — façade', d: iso(-19), n: 'Façade intérieure et patio. Aucune anomalie.', lu: true }
+      { id: 21, r: 'RAP-2026-031', p: 7, t: 'Remise à blanc', z: '20 chambres, étage 3', d: iso(-23), a: 'Sarah M. (gouvernante)', sc: 97, n: '20 chambres traitées. Deux matelas signalés à remplacer.', lu: false },
+      { id: 22, r: 'RAP-2026-034', p: 8, t: 'Nettoyage des vitres', z: 'Façade, patio', d: iso(-19), a: 'Lucas D.', sc: 99, n: 'Façade intérieure et patio. Aucune anomalie.', lu: true },
+      { id: 23, r: 'RAP-2026-027', p: 9, t: 'Lustrage des marbres', z: 'Hall et spa', d: iso(-36), a: 'Lucas D.', sc: 98.5, n: 'Sols cristallisés sur 180 m². Brillance contrôlée et validée avec la gouvernante.', lu: true },
+      { id: 24, r: 'RAP-2026-022', p: 10, t: 'Remise en état après événement', z: 'Salle de bal', d: iso(-57), a: 'Équipe de nuit (4 agents)', sc: 98, n: 'Salle de bal et vestiaires remis en état après la soirée. Une tache sur la moquette traitée, résultat validé.', lu: true }
     ],
     factures: [
-      { id: 31, r: 'FAC-2026-041', t: echeance(moisEngagement(DEBUT_DEMO)), m: 2690, x: echeanceCGV(iso(-3)), s: 'En attente' },
-      { id: 32, r: 'FAC-2026-036', t: echeance(moisEngagement(DEBUT_DEMO) - 1), m: 2690, x: echeanceCGV(iso(-33)), s: 'Payée' },
-      { id: 33, r: 'FAC-2026-033', t: 'Remise en état après événement — salle de bal', m: 1180, x: echeanceCGV(iso(-55)), s: 'En attente' }
+      { id: 31, r: 'FAC-2026-041', t: echeance(moisEngagement(DEBUT_DEMO)), m: 2690, e: iso(-3), x: echeanceCGV(iso(-3)), s: 'En attente' },
+      { id: 32, r: 'FAC-2026-036', t: echeance(moisEngagement(DEBUT_DEMO) - 1), m: 2690, e: iso(-33), x: echeanceCGV(iso(-33)), s: 'Payée' },
+      { id: 33, r: 'FAC-2026-033', t: 'Remise en état après événement — salle de bal', m: 1180, e: iso(-55), x: echeanceCGV(iso(-55)), s: 'En attente' },
+      { id: 34, r: 'FAC-2026-029', t: 'Lustrage des marbres — hall et spa', m: 640, e: iso(-34), x: echeanceCGV(iso(-34)), s: 'Payée' }
     ],
-    abonnement: { plan: 'prestige', mode: 'annuel', debut: DEBUT_DEMO, fin: finEngagement(DEBUT_DEMO), used: 186 },
+    abonnement: { ref: 'CTR-2026-008', plan: 'prestige', mode: 'annuel', debut: DEBUT_DEMO, fin: finEngagement(DEBUT_DEMO), used: 186 },
     demandes: []
   });
 
@@ -304,7 +311,7 @@ const JCAuth = (() => {
       await mk('gouvernante@hotel-prestige.fr', 'Sophie Martin', 'Gouvernante'),
       await mk('comptabilite@hotel-prestige.fr', 'Paul Girard', 'Comptabilité')
     ]);
-    write(K_HOTELS, { 'h-prestige': { id: 'h-prestige', nom: 'Hôtel Le Prestige', email: 'contact@hotel-prestige.fr', tel: '01 23 45 67 89', data: seedData() } });
+    write(K_HOTELS, { 'h-prestige': { id: 'h-prestige', nom: 'Hôtel Le Prestige', email: 'contact@hotel-prestige.fr', tel: '01 23 45 67 89', adresse: '12 rue de la Paix, 75002 Paris', data: seedData() } });
   }
 
   const PW_MIN = 8, pwError = 'Le mot de passe doit contenir au moins 8 caractères.';
@@ -332,7 +339,7 @@ const JCAuth = (() => {
     if (users.some(u => u.email === email)) return { ok: false, error: 'Un compte existe déjà avec cette adresse e-mail.' };
     const id = 'h-' + Date.now().toString(36);
     const hotels = read(K_HOTELS, {});
-    hotels[id] = { id, nom: f.etab.trim(), email, tel: (f.tel || '').trim(), data: emptyData() };
+    hotels[id] = { id, nom: f.etab.trim(), email, tel: (f.tel || '').trim(), created: iso(0), data: emptyData() };
     users.push({ email, nom: f.nom.trim(), role: 'Directeur', hotel: id, hash: await hash(f.pw, email) });
     if (!write(K_HOTELS, hotels) || !write(K_USERS, users)) return { ok: false, error: 'Création impossible : le stockage du navigateur est désactivé.' };
     write(K_SESSION, { email, exp: Date.now() + TTL });
@@ -947,16 +954,14 @@ if (document.getElementById('avis-form')) {
 })();
 }
 
-/* ===== contact (uniquement sur sa page) ===== */
-if (document.getElementById('devis-form')) {
-(() => {
+/* ===== formulaires de contact et de devis ===== */
+document.querySelectorAll('#infos-form, #devis-form').forEach(form => {
   const ENDPOINT = '';
   const PHONE = '+33 6 89 96 78 21';
 
-  const form = document.getElementById('devis-form');
-  const status = document.getElementById('form-status');
+  const status = form.querySelector('.form_status');
   const submitBtn = form.querySelector('.submit_btn, .btn-submit');
-  const fields = [...form.querySelectorAll('input, select, textarea')].filter(f => f.id !== 'website');
+  const fields = () => [...form.querySelectorAll('input, select, textarea')].filter(f => f.id !== 'website' && f.type !== 'hidden');
 
   function errorBox(field) {
     const id = 'err-' + field.id;
@@ -998,90 +1003,28 @@ if (document.getElementById('devis-form')) {
     status.className = 'form_status' + (type ? ' ' + type : '');
   }
 
-  /* ---------- Pré-remplissage depuis l'URL ou sessionStorage ---------- */
-  const PREFILL_STORAGE_KEY = 'jadeCleanDevisPrefill';
-  const params = new URLSearchParams(window.location.search);
+  form.jcCheck = check;
+  form.jcReset = () => {
+    form.reset();
+    form.querySelectorAll('.has-error, .is-valid').forEach(g => g.classList.remove('has-error', 'is-valid'));
+    form.querySelectorAll('.field-error').forEach(b => { b.textContent = ''; });
+    setStatus('', '');
+  };
 
-  let besoin = params.get('besoin') || '';
-  let projet = params.get('projet') || '';
-  let forfait = params.get('forfait') || '';
-  let mode = params.get('mode') || '';
-
-  if (!besoin && !projet && !forfait) {
-    try {
-      const raw = sessionStorage.getItem(PREFILL_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        besoin = parsed.besoin || '';
-        projet = parsed.projet || '';
-        forfait = parsed.forfait || '';
-        mode = parsed.mode || '';
-        sessionStorage.removeItem(PREFILL_STORAGE_KEY);
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }
-
-  /* Forfait choisi sur l'accueil ou la page Prestations */
-  if (forfait) {
-    forfait = forfait.replace(/^Forfait\s+/i, '');
-    mode = mode === 'mensuel' ? 'mensuel' : 'annuel';
-    besoin = besoin || 'abonnement';
-    if (!projet) projet = `Bonjour, je souhaite obtenir un devis pour le forfait ${forfait} en abonnement ${mode}.`;
-    const badge = document.getElementById('forfaitBadge');
-    if (badge) {
-      document.getElementById('forfaitBadgeText').textContent = `${forfait} · abonnement ${mode}`;
-      badge.hidden = false;
-    }
-    const hidden = document.createElement('input');
-    hidden.type = 'hidden'; hidden.name = 'forfait'; hidden.value = `${forfait} (${mode})`;
-    form.append(hidden);
-  }
-
-  const needField = document.getElementById('besoin') || document.querySelector('[name="besoin"]');
-  const projectField = document.getElementById('message') || document.querySelector('[name="message"]');
-
-  if (needField && besoin) {
-    if (needField.tagName === 'SELECT') {
-      const matchingOption = Array.from(needField.options).find(
-        (opt) => opt.value.toLowerCase() === besoin.toLowerCase() || opt.text.toLowerCase().includes(besoin.toLowerCase())
-      );
-      if (matchingOption) {
-        needField.value = matchingOption.value;
-      } else {
-        const customOpt = document.createElement('option');
-        customOpt.value = besoin;
-        customOpt.textContent = besoin;
-        customOpt.selected = true;
-        needField.appendChild(customOpt);
-      }
-    } else {
-      needField.value = besoin;
-    }
-    check(needField);
-  }
-
-  if (projectField && projet && !projectField.value.trim()) {
-    projectField.value = projet;
-    check(projectField);
-  }
-
-  /* ---------- Contrôle en temps réel lors de la saisie et à la sortie du champ ---------- */
   form.addEventListener('focusout', e => {
-    if (fields.includes(e.target) && (e.target.required || e.target.value !== '' || e.target.closest('.has-error'))) {
+    if (fields().includes(e.target) && (e.target.required || e.target.value !== '' || e.target.closest('.has-error'))) {
       check(e.target);
     }
   });
 
   form.addEventListener('input', e => {
-    if (fields.includes(e.target) && (e.target.value.trim() !== '' || e.target.closest('.has-error, .is-valid'))) {
+    if (fields().includes(e.target) && (e.target.value.trim() !== '' || e.target.closest('.has-error, .is-valid'))) {
       check(e.target);
     }
   });
 
   form.addEventListener('change', e => {
-    if (fields.includes(e.target) && (e.target.type === 'checkbox' || e.target.tagName === 'SELECT')) {
+    if (fields().includes(e.target) && (e.target.type === 'checkbox' || e.target.tagName === 'SELECT')) {
       check(e.target);
     }
   });
@@ -1103,7 +1046,7 @@ if (document.getElementById('devis-form')) {
     e.preventDefault();
     setStatus('', '');
 
-    const invalid = fields.filter(f => !check(f));
+    const invalid = fields().filter(f => !check(f));
     if (invalid.length) {
       setStatus(
         'Envoi impossible : veuillez remplir ou corriger les ' + invalid.length + ' champ' + (invalid.length > 1 ? 's' : '') + ' obligatoire' + (invalid.length > 1 ? 's' : '') + ' signalé' + (invalid.length > 1 ? 's' : '') + '.',
@@ -1124,10 +1067,11 @@ if (document.getElementById('devis-form')) {
 
     try {
       if (!isBot) await send(data);
-      form.reset();
-      form.querySelectorAll('.has-error, .is-valid').forEach(g => g.classList.remove('has-error', 'is-valid'));
-      form.querySelectorAll('.field-error').forEach(b => { b.textContent = ''; });
-      setStatus('Merci, votre demande a bien été envoyée. Nous vous répondons sous 24 h ouvrées.', 'ok');
+      form.jcReset();
+      form.querySelectorAll('input[type=hidden][name=forfait]').forEach(h => h.remove());
+      setStatus(form.id === 'devis-form'
+        ? 'Merci, votre demande de devis a bien été envoyée. Nous vous répondons sous 24 h ouvrées.'
+        : 'Merci, votre message a bien été envoyé. Nous vous répondons sous 24 h ouvrées.', 'ok');
     } catch {
       setStatus('L’envoi a échoué. Réessayez dans un instant ou appelez-nous au ' + PHONE + '.', 'ko');
     } finally {
@@ -1138,16 +1082,13 @@ if (document.getElementById('devis-form')) {
       status.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   });
-})();
-}
+});
 
 /* ===== espace_client (uniquement sur espace_client.html) ===== */
 if (document.getElementById('view')) {
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  /* Icônes : fichiers dans images/ (calendar, clock, group) */
-  const ico = name => `<img class="ico" src="images/${name}.svg" alt="" width="16" height="16">`;
 
   /* ---------- Configuration ----------
      ENDPOINT : adresse de votre API qui reçoit chaque action du client (commande, devis accepté,
@@ -1198,10 +1139,9 @@ if (document.getElementById('view')) {
     signature: { nom: 'Signature', mois: 1700, mensuel: 1890, h: 720, d: 'Essentiel + remises à blanc après départ, textiles délicats et interlocuteur dédié.' },
     prestige: { nom: 'Prestige', mois: 2690, mensuel: 2990, h: 1080, d: 'Signature + vitrerie, astreinte urgence 24h/24 et reporting mensuel.' }
   };
-  const FILTERS = { 'À venir': ['Planifiée', 'Demandée'], 'En cours': ['En cours'], 'Terminées': ['Terminée', 'Annulée'] };
   const UNITS = { chambre: 'Nombre de chambres', 'm²': 'Surface (m²)', heure: 'Nombre d’heures' };
 
-  const state = { tab: ROLES[user.role][0], filter: 'À venir' };
+  const state = { tab: ROLES[user.role][0], f: { presta: 'a-venir', fact: 'a-regler', rap: 'tous' } };
   const can = tab => ROLES[user.role].includes(tab);
   const canOrder = user.role !== 'Comptabilité';
   const isDir = user.role === 'Directeur';
@@ -1210,9 +1150,6 @@ if (document.getElementById('view')) {
   const today = () => JCAuth.iso(0);
   const uid = () => (data.seq.id += 1);
   const euro = n => Number(n).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
-  const dLong = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ') : 'À planifier';
-  const dFull = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ');
-  const byDate = (a, b) => (a.d || '9').localeCompare(b.d || '9');
   const devStatus = q => (q.s === 'À valider' && q.x < today()) ? 'Expiré' : q.s;
   const facStatus = f => (f.s === 'En attente' && f.x < today()) ? 'En retard' : f.s;
   const count = s => data.prestations.filter(p => p.s === s).length;
@@ -1246,86 +1183,27 @@ if (document.getElementById('view')) {
 
   /* ---------- Cartes ---------- */
   const TONE = { 'En retard': 'late', 'Expiré': 'late', 'En attente': 'wait', 'À valider': 'wait', 'Nouveau': 'wait', 'Demandée': 'wait', 'Payée': 'ok', 'Terminée': 'ok', 'Accepté': 'ok', 'Actif': 'ok', 'Planifiée': 'plan', 'En cours': 'plan', 'Enregistrée': 'plan', 'Annulée': 'off', 'Refusé': 'off' };
-  const RANK = { late: 0, wait: 1, plan: 2, ok: 3, off: 4 };
   const tone = s => TONE[s] || 'off';
-  const byTone = get => (a, b) => RANK[tone(get(a))] - RANK[tone(get(b))];
   const badge = s => `<span class="admin-badge st st-${tone(s)}">${esc(s)}</span>`;
   const btn = (a, label, ghost) => `<button type="button" class="${ghost ? 'btn-admin-secondary' : 'btn-admin-primary'}" data-a="${a}">${label}</button>`;
   const cardHTML = ({ tag = '', title, status = '', price = '', details = [], extra = '', note = '', foot = [] }) =>
     `<article class="admin-item-card tone-${status ? tone(status) : 'off'}"><div class="admin-item-top"><div>${tag ? `<span class="admin-item-meta-tag">${tag}</span>` : ''}<h3 class="admin-item-title">${title}</h3></div>${status ? badge(status) : ''}</div>${price ? `<p class="client-price">${price}</p>` : ''}${extra}${details.length ? `<div class="admin-item-details">${details.map(d => `<span>${d}</span>`).join('')}</div>` : ''}${note ? `<p class="admin-item-note">${note}</p>` : ''}${foot.length ? `<div class="admin-item-footer"><div class="admin-actions-row compact">${foot.join('')}</div></div>` : ''}</article>`;
   const empty = t => `<p class="admin-empty-card">${t}</p>`;
   const title2 = t => `<h2 class="client-section-title">${t}</h2>`;
-  const priceLine = p => (p.price === undefined || p.price === null) ? '' : (p.price === 0 ? 'Inclus à l’abonnement' : euro(p.price) + ' HT');
-  function prestaCard(p) {
-    const foot = [];
-    if (p.s === 'Terminée' && can('Rapports')) foot.push(btn('tab:Rapports', 'Voir le rapport'));
-    if (['Planifiée', 'Demandée'].includes(p.s) && canOrder) foot.push(btn('cancel:' + p.id, 'Annuler', true));
-    return cardHTML({ tag: esc(dLong(p.d)), title: esc(p.t), status: p.s, details: [`${ico('clock')} ${esc(p.h)}`, `${ico('group')} ${esc(p.z)}`, p.qte ? esc(p.qte) : '', priceLine(p)].filter(Boolean), note: p.n ? esc(p.n) : '', foot });
-  }
-  function devisCard(q) {
-    const s = devStatus(q);
-    return cardHTML({ tag: `${esc(q.r)} · émis le ${esc(dFull(q.e))}`, title: `${esc(q.t)} — ${esc(q.z)}`, status: s, price: euro(q.p) + ' HT', details: [`${ico('calendar')} Échéance : ${esc(dFull(q.x))}`], note: esc(q.n), foot: s === 'À valider' ? [btn('ok:' + q.id, 'Accepter le devis'), btn('no:' + q.id, 'Refuser', true)] : [] });
-  }
-  function aboCard(full) {
-    const a = data.abonnement, pl = PLANS[a.plan] || PLANS.signature;
-    const annuel = a.mode !== 'mensuel';
-    const pct = Math.min(100, Math.round(a.used / pl.h * 100));
-    const foot = full && isDir ? (annuel
-      ? [btn('req:changement de formule', 'Changer de formule'), btn('req:résiliation', 'Demander la résiliation', true)]
-      : [btn('req:passage en annuel', 'Passer en annuel (-10 %)'), btn('req:changement de formule', 'Changer de formule', true)]) : [];
-    return cardHTML({ tag: annuel ? 'Abonnement annuel · engagement 12 mois' : 'Abonnement mensuel · sans engagement', title: esc(pl.nom), status: 'Actif', price: `${euro(annuel ? pl.mois : pl.mensuel)} HT / mois`, extra: `<div class="client-progress" aria-hidden="true"><i style="width:${pct}%"></i></div>`, details: [annuel ? `Mois ${JCAuth.moisEngagement(a.debut)}/12 de l’engagement` : 'Sans engagement', `${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an`, `${ico('calendar')} ${annuel ? `Du ${esc(dFull(a.debut))} au ${esc(dFull(a.fin))}, reconduit automatiquement (préavis de 3 mois)` : `Depuis le ${esc(dFull(a.debut))}, résiliable chaque mois`}`], foot });
-  }
-  const planCard = id => {
-    const p = PLANS[id];
-    return cardHTML({ tag: 'Formule', title: esc(p.nom), price: `${euro(p.mois)} HT / mois en annuel`, details: [`ou ${euro(p.mensuel)} HT / mois sans engagement`, `${p.h / 12} h de prestations incluses par mois`], note: esc(p.d), foot: isDir ? [btn(`sub:${id}:annuel`, 'Souscrire (annuel, -10 %)'), btn(`sub:${id}:mensuel`, 'Souscrire (mensuel)', true)] : [] });
-  };
-
   /* ---------- Vues ---------- */
+  const ctx = () => ({
+    data, plans: PLANS, grille: GRILLE, inclus, can, canOrder, isDir, toast,
+    filters: state.f, pending,
+    client: { nom: hotel.nom, email: hotel.email, adresse: hotel.adresse || '12 rue de la Paix, 75002 Paris' }
+  });
+  const V = id => () => ECVues.views[id](ctx());
   const views = {
-    'Aperçu'() {
-      const n = pending();
-      const kpis = [
-        [count('Planifiée') + count('En cours'), 'Interventions à venir', 'Prestations'],
-        [n.Devis, 'Devis à valider', 'Devis'],
-        [n.Factures, 'Factures à régler', 'Factures'],
-        [n.Rapports, 'Rapports non lus', 'Rapports']
-      ];
-      const next = data.prestations.filter(p => ['Planifiée', 'En cours'].includes(p.s)).sort(byDate).slice(0, 4);
-      const a = data.abonnement, pl = a && (PLANS[a.plan] || PLANS.signature), annuel = a && a.mode !== 'mensuel';
-      const formule = a
-        ? `<p class="admin-subtitle">${annuel ? `Abonnement annuel, mois ${JCAuth.moisEngagement(a.debut)}/12 de l’engagement` : 'Abonnement mensuel, sans engagement'}.</p><p class="client-price">${esc(pl.nom)} · ${euro(annuel ? pl.mois : pl.mensuel)} <small>HT / mois</small></p><div class="client-progress" aria-hidden="true"><i style="width:${Math.min(100, Math.round(a.used / pl.h * 100))}%"></i></div><p class="admin-toolbar-text">${Math.round(a.used)} h utilisées sur ${pl.h} h incluses par an.</p>`
-        : '<p class="admin-subtitle">Un abonnement inclut des heures de prestation chaque mois et un tarif préférentiel.</p>';
-      return `<div class="kpi-grid">${kpis.map(([v, l, t]) => `<button type="button" class="kpi-card"${can(t) ? ` data-a="tab:${t}"` : ' disabled'}><span class="kpi-number">${v}</span><span class="kpi-label">${l}</span></button>`).join('')}</div>
-<div class="admin-overview-grid">
-<div class="admin-card"><h2>Prochaines interventions</h2><ul class="admin-feed-list">${next.map(p => `<li class="admin-feed-item"><strong>${esc(p.t)} — ${esc(p.z)}</strong><span>${esc(dLong(p.d))}</span></li>`).join('') || '<li class="admin-feed-item">Aucune intervention planifiée.</li>'}</ul>${can('Prestations') ? `<div class="admin-actions-row">${btn('tab:Prestations', 'Voir les prestations')}</div>` : ''}</div>
-${can('Contrats') ? `<div class="admin-card"><h2>Votre formule</h2>${formule}<div class="admin-actions-row">${btn('tab:Contrats', a ? 'Voir le contrat' : 'Voir les formules')}</div></div>` : ''}
-</div>`;
-    },
-    'Prestations'() {
-      const list = data.prestations.filter(p => FILTERS[state.filter].includes(p.s)).sort((a, b) => state.filter === 'Terminées' ? byDate(b, a) : byDate(a, b));
-      return `<div class="admin-subfilters">${Object.keys(FILTERS).map(k => `<button type="button" class="subfilter-btn${k === state.filter ? ' active' : ''}" aria-pressed="${k === state.filter}" data-a="filt:${k}">${k}</button>`).join('')}</div><div class="admin-cards-grid">${list.map(prestaCard).join('') || empty('Aucune prestation dans cette catégorie.')}</div>`;
-    },
-    'Devis'() { return `<p class="admin-toolbar-text">Vos demandes de chiffrage et propositions tarifaires, les plus urgentes en premier.</p><div class="admin-cards-grid">${[...data.devis].sort(byTone(devStatus)).map(devisCard).join('') || empty('Aucun devis pour le moment. Une demande de prestation « sur devis » apparaîtra ici une fois chiffrée.')}</div>`; },
-    'Contrats'() {
-      const tag = g => inclus(g.id) ? 'Inclus dans votre formule' : (g.m === 'devis' ? 'Sur devis' : 'Grille');
-      const gl = g => inclus(g.id) ? 'Décompté de vos heures incluses' : (g.m === 'devis' ? 'Sur devis' : euro(g.p) + ' HT / ' + g.u);
-      return `${title2('Votre abonnement')}${data.abonnement ? aboCard(true) : `<p class="admin-toolbar-text">Vous n’avez pas encore d’abonnement. Mensuel sans engagement, ou annuel avec 10 % de remise :</p><div class="admin-cards-grid">${Object.keys(PLANS).map(planCard).join('')}</div>`}
-${title2('Grille de prestations')}<div class="admin-cards-grid">${GRILLE.map(g => cardHTML({ tag: tag(g), title: esc(g.t), details: [gl(g)] })).join('')}</div>
-${title2('Forfaits')}<div class="admin-cards-grid">${FORFAITS.map(f => cardHTML({ tag: 'Prix ferme', title: esc(f.t), price: euro(f.p) + ' HT', foot: canOrder ? [btn('order:f:' + f.id, 'Commander')] : [] })).join('')}</div>
-${data.demandes.length ? `${title2('Vos demandes')}<div class="admin-cards-grid">${data.demandes.map(r => cardHTML({ tag: esc(dFull(r.date)), title: esc(r.type), status: 'Enregistrée', details: ['Par ' + esc(r.par)] })).join('')}</div>` : ''}`;
-    },
-    'Factures'() {
-      const open = data.factures.filter(f => f.s !== 'Payée');
-      const due = open.reduce((s, f) => s + f.m, 0);
-      const late = open.filter(f => facStatus(f) === 'En retard');
-      const list = [...data.factures].sort(byTone(facStatus));
-      return `${due ? `<div class="client-due ${late.length ? 'al-late' : 'al-wait'}"><div><span class="client-due-label">Montant restant à régler</span><strong>${euro(due)} HT</strong></div><span class="client-due-info">${late.length ? late.length + ' facture' + (late.length > 1 ? 's' : '') + ' en retard' : open.length + ' facture' + (open.length > 1 ? 's' : '') + ' en attente'}</span></div>` : `<div class="client-due al-ok"><div><span class="client-due-label">Situation</span><strong>Tout est réglé</strong></div></div>`}
-<div class="admin-cards-grid">${list.map(f => { const s = facStatus(f); return cardHTML({ tag: esc(f.r), title: esc(f.t), status: s, price: euro(f.m) + ' HT', details: [`${ico('calendar')} Échéance : ${esc(dFull(f.x))}`] }); }).join('') || empty('Aucune facture pour le moment.')}</div>`;
-    },
-    'Rapports'() {
-      const list = [...data.rapports].sort((a, b) => (a.lu === b.lu ? 0 : a.lu ? 1 : -1));
-      return `<p class="admin-toolbar-text">Un rapport est publié après chaque intervention.</p><div class="admin-cards-grid">${list.map(r => cardHTML({ tag: esc(dFull(r.d)), title: esc(r.t), status: r.lu ? '' : 'Nouveau', note: esc(r.n), foot: [r.lu ? '' : btn('lu:' + r.id, 'Marquer comme lu'), btn('req:signalement', 'Signaler un point', true)].filter(Boolean) })).join('') || empty('Aucun rapport pour le moment : ils apparaissent ici après chaque intervention.')}</div>`;
-    },
+    'Aperçu': V('apercu'),
+    'Prestations': V('prestations'),
+    'Devis': V('devis'),
+    'Contrats': V('contrats'),
+    'Factures': V('factures'),
+    'Rapports': V('rapports'),
     'Profil'() {
       const team = JCAuth.usersOf(hotel.id);
       return `${title2('Mon profil')}<div class="admin-card"><dl class="prof flush"><dt>Établissement</dt><dd>${esc(hotel.nom)}</dd><dt>Nom</dt><dd>${esc(user.nom)}</dd><dt>Rôle</dt><dd>${esc(user.role)}</dd><dt>E-mail</dt><dd>${esc(user.email)}</dd>${hotel.tel ? `<dt>Téléphone</dt><dd>${esc(hotel.tel)}</dd>` : ''}</dl></div>
@@ -1370,7 +1248,7 @@ ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id
     if (!q || devStatus(q) !== 'À valider') return;
     if (accept && !window.confirm('Accepter le devis ' + q.r + ' de ' + euro(q.p) + ' HT ?')) return;
     q.s = accept ? 'Accepté' : 'Refusé';
-    if (accept) data.prestations.push({ id: uid(), t: q.t, d: '', h: 'À confirmer', z: q.z, s: 'Demandée', price: q.p });
+    if (accept) data.prestations.push({ id: uid(), t: q.t, d: '', h: 'À confirmer', z: q.z, s: 'Demandée', price: q.p, a: 'À affecter' });
     persist(); notify(accept ? 'devis-accepte' : 'devis-refuse', { ref: q.r });
     toast(accept ? 'Devis accepté : la prestation est ajoutée au planning.' : 'Devis refusé.');
     render();
@@ -1393,8 +1271,17 @@ ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id
     if (!a) return;
     const [k, ...rest] = a.dataset.a.split(':'), v = rest.join(':');
     if (k === 'tab') goTab(v);
-    else if (k === 'filt') { state.filter = v; render(); }
-    else if (k === 'lu') { const r = data.rapports.find(x => x.id === +v); if (r) { r.lu = true; persist(); render(); } }
+    else if (k === 'pf') { state.f.presta = v; render(); }
+    else if (k === 'ff') { state.f.fact = v; render(); }
+    else if (k === 'rf') { state.f.rap = v; render(); }
+    else if (k === 'pdf') {
+      const [type, id, mode] = v.split(':');
+      if (ECVues.openPdf(type, id, mode, ctx()) && type === 'rapport') {
+        const r = data.rapports.find(x => String(x.id) === id);
+        if (r && !r.lu) { r.lu = true; persist(); render(); }
+      }
+    }
+    else if (k === 'formule') demande('changement vers la formule ' + PLANS[v].nom);
     else if (k === 'req') demande(v);
     else if (k === 'sub') subscribe(v);
     else if (k === 'ok') setDevis(v, true);
@@ -1450,7 +1337,7 @@ ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id
     const it = item(), q = Math.max(1, parseInt(qty.value, 10) || 1), qt = quote(it, q);
     const surDevis = it.kind === 'g' && it.m === 'devis' && !inclus(it.id);
     const counted = it.kind === 'g' && !surDevis;
-    const p = { id: uid(), t: it.t, d: $('o-d').value, h: $('o-c').value, z: $('o-z').value.trim(), s: surDevis ? 'Demandée' : 'Planifiée', n: $('o-m').value.trim(), par: user.nom };
+    const p = { id: uid(), t: it.t, d: $('o-d').value, h: $('o-c').value, z: $('o-z').value.trim(), s: surDevis ? 'Demandée' : 'Planifiée', n: $('o-m').value.trim(), par: user.nom, a: 'À affecter' };
     if (counted) p.qte = q + ' ' + (it.u === 'm²' ? 'm²' : it.u + (q > 1 ? 's' : ''));
     if (qt.price !== undefined) p.price = qt.price;
     if (it.kind === 'g' && inclus(it.id)) { p.hrs = q * it.hpu; data.abonnement.used += p.hrs; }
@@ -1458,7 +1345,7 @@ ${isDir ? `${title2('Ajouter un collaborateur')}<form class="admin-form-card" id
     persist(); notify('prestation', p);
     toast(p.s === 'Demandée' ? 'Demande de chiffrage enregistrée : un devis vous sera transmis.' : 'Prestation ajoutée au planning.');
     f.reset(); dlg.close();
-    state.filter = 'À venir';
+    state.f.presta = 'a-venir';
     if (can('Prestations')) goTab('Prestations'); else render();
   });
 

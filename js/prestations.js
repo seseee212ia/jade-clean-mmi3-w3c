@@ -3,8 +3,6 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
-    const PREFILL_STORAGE_KEY = 'jadeCleanDevisPrefill';
-
     /* ---------- 1. Barre de progression de lecture (identique à global.js) ---------- */
     if (!document.querySelector('.barre-lecture')) {
         const barre = document.createElement('div');
@@ -232,20 +230,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
     checkboxes.forEach((cb) => cb.addEventListener('change', updateSelectionBar));
 
-    const sendPrefillToContact = ({ besoin, projet, forfait = '', mode = '' }) => {
-        try {
-            sessionStorage.setItem(
-                PREFILL_STORAGE_KEY,
-                JSON.stringify({ besoin, projet, forfait, mode }),
-            );
-        } catch {
-            /* ignore */
+    /* Pop-up de demande de devis */
+    const modal = document.getElementById('devisModal');
+    const devisForm = document.getElementById('devis-form');
+    let lastTrigger = null;
+
+    const openDevis = ({ besoin = '', projet = '', forfait = '', mode = '', label = 'Forfait sélectionné', badge = '' } = {}) => {
+        if (!modal || !devisForm) return;
+        devisForm.jcReset?.();
+        devisForm.querySelectorAll('input[type=hidden][name=forfait]').forEach((h) => h.remove());
+
+        const besoinField = document.getElementById('besoin');
+        if (besoin && besoinField) besoinField.value = besoin;
+        const message = document.getElementById('message');
+        if (message) message.value = projet;
+
+        const badgeBox = document.getElementById('forfaitBadge');
+        if (forfait) {
+            forfait = forfait.replace(/^Forfait\s+/i, '');
+            mode = mode === 'mensuel' ? 'mensuel' : 'annuel';
+            badge = `${forfait} · abonnement ${mode}`;
+            const hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'forfait';
+            hidden.value = `${forfait} (${mode})`;
+            devisForm.append(hidden);
         }
-        const params = new URLSearchParams({ besoin, projet });
-        if (forfait) params.set('forfait', forfait);
-        if (mode) params.set('mode', mode);
-        window.location.href = `contact.html?${params.toString()}`;
+        if (badgeBox) {
+            badgeBox.hidden = !badge;
+            document.getElementById('forfaitBadgeLabel').textContent = label;
+            document.getElementById('forfaitBadgeText').textContent = badge;
+        }
+
+        lastTrigger = document.activeElement;
+        modal.showModal();
+        document.body.classList.add('devis-modal-open');
+        modal.querySelector('.devis-modal-panel').scrollTop = 0;
+        document.getElementById('etablissement')?.focus();
     };
+
+    const closeDevis = () => modal?.open && modal.close();
+
+    modal?.addEventListener('close', () => {
+        document.body.classList.remove('devis-modal-open');
+        lastTrigger?.focus?.();
+    });
+    modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeDevis();
+    });
+    modal?.querySelectorAll('[data-devis-close]').forEach((btn) => btn.addEventListener('click', closeDevis));
 
     btnDevisSelection?.addEventListener('click', () => {
         const selected = Array.from(checkboxes)
@@ -254,9 +287,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (selected.length === 0) return;
 
-        const besoin = 'ponctuel';
-        const projet = `Demande de devis pour les prestations suivantes :\n${selected.join('\n')}`;
-        sendPrefillToContact({ besoin, projet });
+        openDevis({
+            besoin: 'ponctuel',
+            projet: `Demande de devis pour les prestations suivantes :\n${selected.join('\n')}`,
+            label: selected.length > 1 ? 'Prestations sélectionnées' : 'Prestation sélectionnée',
+            badge: `${selected.length} à la carte`,
+        });
     });
 
     document.querySelectorAll('[data-formule]').forEach((link) => {
@@ -265,9 +301,24 @@ document.addEventListener('DOMContentLoaded', () => {
             const forfait = (link.getAttribute('data-formule') || 'Forfait Signature').replace('Forfait ', '');
             const mode = link.closest('.is-mensuel') ? 'mensuel' : 'annuel';
             const projet = `Bonjour, je souhaite obtenir un devis pour le forfait ${forfait} en abonnement ${mode}.`;
-            sendPrefillToContact({ besoin: 'abonnement', projet, forfait, mode });
+            openDevis({ besoin: 'abonnement', projet, forfait, mode });
         });
     });
+
+    /* Ouverture directe depuis l'accueil (prestations.html?devis=...) */
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('devis')) {
+        const forfait = params.get('forfait') || '';
+        const mode = params.get('mode') || 'annuel';
+        const besoin = ['abonnement', 'forfait', 'ponctuel', 'urgence'].includes(params.get('devis')) ? params.get('devis') : '';
+        openDevis({
+            besoin,
+            forfait,
+            mode,
+            projet: forfait ? `Bonjour, je souhaite obtenir un devis pour le forfait ${forfait} en abonnement ${mode === 'mensuel' ? 'mensuel' : 'annuel'}.` : '',
+        });
+        history.replaceState(null, '', window.location.pathname);
+    }
 
     updateSelectionBar();
 });
