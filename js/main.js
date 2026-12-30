@@ -100,6 +100,17 @@ function initInscription() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    try {
+      const inscrits = JSON.parse(localStorage.getItem('jadeClientsInscrits')) || [];
+      const d = new Date();
+      inscrits.unshift({
+        id: 'CL-' + Date.now().toString(36),
+        hotel: document.getElementById('hotel_name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+      });
+      localStorage.setItem('jadeClientsInscrits', JSON.stringify(inscrits));
+    } catch (err) { /* stockage indisponible */ }
     document.getElementById('registerBtn').disabled = true;
     document.getElementById('registerSuccess').classList.add('visible');
     setTimeout(() => {

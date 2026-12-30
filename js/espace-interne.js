@@ -14,7 +14,21 @@ document.addEventListener('DOMContentLoaded', () => {
    ========================================================= */
 const CLE_STOCKAGE = 'jadeclean-interne';
 
-const CLIENTS = ['Hôtel Le Grand Royal', 'Palais Lumière', 'Maison des Lys', 'Hôtel Rive Gauche'];
+const CLIENTS_INFOS = [
+  { hotel: 'Hôtel Le Grand Royal', standing: '5 étoiles • 64 chambres', referent: 'Claire Dumas', formule: 'Prestige', acces: 'Entrée de service rue Royale — badge à retirer à la conciergerie' },
+  { hotel: 'Palais Lumière', standing: 'Palace • 80 chambres', referent: 'Antoine Mercier', formule: 'Prestige', acces: 'Accès par le quai de livraison dès 6h — vestiaire au niveau -1' },
+  { hotel: 'Maison des Lys', standing: 'Boutique-hôtel • 28 chambres', referent: 'Julie Fabre', formule: 'Signature', acces: 'Code portail 2468# — lingerie au 2e étage' },
+  { hotel: 'Hôtel Rive Gauche', standing: '4 étoiles • 45 chambres', referent: 'Thomas Girard', formule: 'Essentiel', acces: 'Réception 24h/24 — clés remises par le veilleur de nuit' }
+];
+/* Établissements créés depuis la page d'inscription */
+function clientsInscrits() {
+  try {
+    return JSON.parse(localStorage.getItem('jadeClientsInscrits')) || [];
+  } catch (e) {
+    return [];
+  }
+}
+const CLIENTS = [...clientsInscrits().map(c => c.hotel), ...CLIENTS_INFOS.map(c => c.hotel)];
 const CRENEAUX = ['Matin (7h - 12h)', 'Après-midi (12h - 18h)', 'Soirée (18h - 22h)'];
 
 const STATUTS = {
@@ -83,7 +97,7 @@ function trierParDate(a, b) {
 
 function notifier(message) {
   document.getElementById('texteNotification').textContent = message;
-  bootstrap.Toast.getOrCreateInstance(document.getElementById('notification'), { delay: 3000 }).show();
+  bootstrap.Toast.getOrCreateInstance(document.getElementById('notification'), { autohide: false }).show();
 }
 
 /* ---------- Données de départ ---------- */
@@ -172,6 +186,7 @@ function initEspaceInterne() {
 function toutAfficher() {
   afficherApercu();
   afficherDemandes();
+  afficherClients();
   afficherInterventions();
   afficherDocuments();
 }
@@ -428,6 +443,34 @@ function initInterventions() {
 /* =========================================================
    4. Documents — liste et création
    ========================================================= */
+function afficherClients() {
+  const nouveaux = clientsInscrits().map(c => `
+      <article class="carte-espace h-100 mb-0">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+          <div>
+            <span class="client-nom">Inscrit le ${new Date(c.date + 'T12:00:00').toLocaleDateString('fr-FR')}</span>
+            <h3 class="titre-carte">${echapper(c.hotel)}</h3>
+          </div>
+          <span class="statut orange">Nouveau</span>
+        </div>
+        <p class="texte-carte mt-2 mb-1">Contact : ${echapper(c.email)}</p>
+        <p class="note">Profil à compléter : standing, formule et conditions d'accès.</p>
+      </article>`);
+  const existants = CLIENTS_INFOS.map(c => `
+      <article class="carte-espace h-100 mb-0">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+          <div>
+            <span class="client-nom">${echapper(c.standing)}</span>
+            <h3 class="titre-carte">${echapper(c.hotel)}</h3>
+          </div>
+          <span class="statut">${echapper(c.formule)}</span>
+        </div>
+        <p class="texte-carte mt-2 mb-1">Référent : ${echapper(c.referent)}</p>
+        <p class="note">${echapper(c.acces)}</p>
+      </article>`);
+  document.getElementById('listeClients').innerHTML = `<div class="row row-cols-1 row-cols-md-2 g-3">${[...nouveaux, ...existants].map(c => `<div class="col">${c}</div>`).join('')}</div>`;
+}
+
 function afficherDocuments() {
   const liste = donnees.documents.slice().sort((a, b) => b.emis.localeCompare(a.emis));
 

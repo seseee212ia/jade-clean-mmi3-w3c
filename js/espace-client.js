@@ -1,496 +1,199 @@
-const DONNEES_DEFAUT = [
-  {
-    id: 1,
-    client: "Hôtel Le Prestige",
-    service: "Nettoyage quotidien",
-    date: dateDans(0),
-    slot: "Matin (7h - 12h)",
-    rooms: "14 chambres, étage 3",
-    status: "en_cours",
-    agent: "Élodie T."
-  },
-  {
-    id: 2,
-    client: "Hôtel Le Prestige",
-    service: "Remise à blanc",
-    date: dateDans(2),
-    slot: "Après-midi (12h - 18h)",
-    rooms: "Suite Royale",
-    status: "planifiee",
-    agent: "Sarah M. (Gouvernante)"
-  },
-  {
-    id: 3,
-    client: "Hôtel Le Prestige",
-    service: "Entretien des parties communes",
-    date: dateDans(3),
-    slot: "Matin (7h - 12h)",
-    rooms: "Lobby, salons & escalier d'honneur",
-    status: "planifiee",
-    agent: "Karim B."
-  },
-  {
-    id: 4,
-    client: "Hôtel Le Prestige",
-    service: "Nettoyage quotidien",
-    date: dateDans(5),
-    slot: "Matin (7h - 12h)",
-    rooms: "20 chambres, étages 1 & 2",
-    status: "planifiee",
-    agent: "Élodie T."
-  },
-  {
-    id: 5,
-    client: "Hôtel Le Prestige",
-    service: "Lustrage des marbres",
-    date: dateDans(7),
-    slot: "Après-midi (12h - 18h)",
-    rooms: "Spa & réception",
-    status: "planifiee",
-    agent: "Lucas D."
-  },
-  {
-    id: 6,
-    client: "Hôtel Le Prestige",
-    service: "Traitement des textiles",
-    date: dateDans(9),
-    slot: "Matin (7h - 12h)",
-    rooms: "Linge de suite & rideaux",
-    status: "demandee",
-    agent: "Non assigné"
-  },
-  {
-    id: 7,
-    client: "Hôtel Le Prestige",
-    service: "Nettoyage des vitres",
-    date: dateDans(-5),
-    slot: "Matin (7h - 12h)",
-    rooms: "Baies vitrées Lobby & RDC",
-    status: "terminee",
-    agent: "Karim B."
-  },
-  {
-    id: 8,
-    client: "Hôtel Le Prestige",
-    service: "Entretien sanitaire",
-    date: dateDans(-10),
-    slot: "Matin (7h - 12h)",
-    rooms: "Sanitaires communs",
-    status: "terminee",
-    agent: "Lucas D."
-  }
-];
-
+/* Espace client : données de démonstration identiques à la version W3C, rendu via espace-client-vues.js */
+const pad = n => String(n).padStart(2, '0');
+const toISO = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 function dateDans(jours) {
   const d = new Date();
   d.setDate(d.getDate() + jours);
-  return d.toISOString().split('T')[0];
+  return toISO(d);
 }
-
-/* Abonnement commencé il y a deux mois : on est au mois 3/12 de l'engagement */
-const DEBUT_ABONNEMENT = dateDans(-62);
-function moisEngagement(debut) {
-  const a = new Date(debut + 'T12:00:00'), b = new Date();
-  const n = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + (b.getDate() >= a.getDate() ? 1 : 0);
-  return Math.max(1, Math.min(12, n));
-}
-
-/* Paiement à 30 jours fin de mois (CGV, article 4) */
 function echeanceCGV(emis) {
   const d = new Date(emis + 'T12:00:00');
   d.setDate(d.getDate() + 30);
-  const fin = new Date(d.getFullYear(), d.getMonth() + 1, 0, 12);
-  return fin.toISOString().split('T')[0];
+  return toISO(new Date(d.getFullYear(), d.getMonth() + 1, 0, 12));
+}
+function finEngagement(debut) {
+  const d = new Date(debut + 'T12:00:00');
+  d.setFullYear(d.getFullYear() + 1);
+  d.setDate(d.getDate() - 1);
+  return toISO(d);
 }
 
-const DEVIS_DEFAUT = [
-  {
-    id: "DEV-2026-042",
-    titre: "Passage à l'abonnement annuel Prestige",
-    montant: 2690,
-    periode: "HT / mois · engagement 12 mois",
-    emis: dateDans(-6),
-    echeance: dateDans(24),
-    resume: "Signature + vitrerie, astreinte urgence 24h/24 et reporting mensuel. 90 h d'intervention incluses par mois.",
-    statut: "a_valider"
-  },
-  {
-    id: "DEV-2026-045",
-    titre: "Remise en état après événement — salons de réception",
-    montant: 1240,
-    periode: "HT · prestation ponctuelle",
-    emis: dateDans(-2),
-    echeance: dateDans(28),
-    resume: "Prestation hors forfait : nettoyage complet des salons après une soirée privée, lustrage des marbres et contrôle qualité.",
-    statut: "a_valider"
-  },
-  {
-    id: "DEV-2026-031",
-    titre: "Traitement des textiles — rideaux du lobby",
-    montant: 640,
-    periode: "HT · prestation ponctuelle",
-    emis: dateDans(-40),
-    echeance: dateDans(-10),
-    resume: "Nettoyage vapeur et défroissage sur place.",
-    statut: "valide"
-  }
+const CLE_DONNEES = 'jadeClientDataV6';
+const DEBUT_ABONNEMENT = dateDans(-62);
+const echeanceAbonnement = mois => `Abonnement Prestige annuel — échéance du mois (mois ${mois}/12)`;
+
+function donneesDemo() {
+  const iso = dateDans;
+  const mois = ECVues.moisEngagement(DEBUT_ABONNEMENT);
+  return {
+    seq: 200,
+    prestations: [
+      { id: 1, t: 'Nettoyage quotidien', d: iso(3), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'Planifiée', qte: '24 heures', price: 0, hrs: 24, a: 'Élodie T.' },
+      { id: 2, t: 'Rangements', d: iso(4), h: 'Après-midi (12h - 18h)', z: 'Dressings, étage 5', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6, a: 'Karim B.' },
+      { id: 3, t: 'Remise à blanc', d: iso(7), h: 'Matin (7h - 12h)', z: '24 chambres, étage 2', s: 'Planifiée', qte: '24 chambres', price: 0, hrs: 18, a: 'Sarah M. (gouvernante)' },
+      { id: 4, t: 'Nettoyage des vitres', d: iso(11), h: 'Après-midi (12h - 18h)', z: 'Façade intérieure, patio', s: 'Planifiée', qte: '4 heures', price: 0, hrs: 4, a: 'Lucas D.' },
+      { id: 5, t: 'Nettoyage quotidien', d: iso(0), h: 'Matin (7h - 12h)', z: 'Étages 1 à 4', s: 'En cours', qte: '24 heures', price: 0, hrs: 24, a: 'Élodie T.' },
+      { id: 6, t: 'Traitement des textiles', d: iso(9), h: 'Matin (7h - 12h)', z: 'Rideaux et voilages', s: 'Planifiée', qte: '6 heures', price: 0, hrs: 6, a: 'Karim B.' },
+      { id: 7, t: 'Remise à blanc', d: iso(-23), h: 'Matin (7h - 12h)', z: '20 chambres, étage 3', s: 'Terminée', qte: '20 chambres', price: 0, hrs: 15, a: 'Sarah M. (gouvernante)' },
+      { id: 8, t: 'Nettoyage des vitres', d: iso(-19), h: 'Après-midi (12h - 18h)', z: 'Façade, patio', s: 'Terminée', qte: '3 heures', price: 0, hrs: 3, a: 'Lucas D.' },
+      { id: 9, t: 'Lustrage des marbres', d: iso(-36), h: 'Nuit (22h - 6h)', z: 'Hall et spa', s: 'Terminée', qte: '180 m²', price: 640, a: 'Lucas D.' },
+      { id: 10, t: 'Remise en état après événement', d: iso(-57), h: 'Nuit (22h - 6h)', z: 'Salle de bal', s: 'Terminée', price: 1180, a: 'Équipe de nuit (4 agents)' }
+    ],
+    devis: [
+      { id: 11, r: 'DEV-2026-014', t: 'Remise en état après événement', z: 'salons de réception', p: 1240, e: iso(-19), x: iso(11), n: 'Prestation hors forfait. Proposition valable 30 jours, produits et matériel inclus.', s: 'À valider' },
+      { id: 12, r: 'DEV-2026-018', t: 'Shampouinage des moquettes', z: 'couloirs des étages 1 à 3', p: 860, e: iso(-8), x: iso(22), n: 'Prestation hors forfait, réalisée de nuit pour ne pas gêner la clientèle.', s: 'À valider' },
+      { id: 13, r: 'DEV-2026-009', t: 'Lustrage des marbres', z: 'hall et spa', p: 640, e: iso(-48), x: iso(-18), n: 'Cristallisation des sols en marbre sur 180 m², réalisée de nuit.', s: 'Accepté' },
+      { id: 14, r: 'DEV-2026-006', t: 'Remise en état après événement', z: 'salle de bal', p: 1180, e: iso(-75), x: iso(-45), n: 'Nettoyage complet de la salle de bal et des vestiaires après la soirée de gala.', s: 'Accepté' }
+    ],
+    rapports: [
+      { id: 21, r: 'RAP-2026-031', p: 7, t: 'Remise à blanc', z: '20 chambres, étage 3', d: iso(-23), a: 'Sarah M. (gouvernante)', sc: 97, n: '20 chambres traitées. Deux matelas signalés à remplacer.', lu: false },
+      { id: 22, r: 'RAP-2026-034', p: 8, t: 'Nettoyage des vitres', z: 'Façade, patio', d: iso(-19), a: 'Lucas D.', sc: 99, n: 'Façade intérieure et patio. Aucune anomalie.', lu: true },
+      { id: 23, r: 'RAP-2026-027', p: 9, t: 'Lustrage des marbres', z: 'Hall et spa', d: iso(-36), a: 'Lucas D.', sc: 98.5, n: 'Sols cristallisés sur 180 m². Brillance contrôlée et validée avec la gouvernante.', lu: true },
+      { id: 24, r: 'RAP-2026-022', p: 10, t: 'Remise en état après événement', z: 'Salle de bal', d: iso(-57), a: 'Équipe de nuit (4 agents)', sc: 98, n: 'Salle de bal et vestiaires remis en état après la soirée. Une tache sur la moquette traitée, résultat validé.', lu: true }
+    ],
+    factures: [
+      { id: 31, r: 'FAC-2026-041', t: echeanceAbonnement(mois), m: 2690, e: iso(-3), x: echeanceCGV(iso(-3)), s: 'En attente' },
+      { id: 32, r: 'FAC-2026-036', t: echeanceAbonnement(mois - 1), m: 2690, e: iso(-33), x: echeanceCGV(iso(-33)), s: 'Payée' },
+      { id: 33, r: 'FAC-2026-033', t: 'Remise en état après événement — salle de bal', m: 1180, e: iso(-55), x: echeanceCGV(iso(-55)), s: 'En attente' },
+      { id: 34, r: 'FAC-2026-029', t: 'Lustrage des marbres — hall et spa', m: 640, e: iso(-34), x: echeanceCGV(iso(-34)), s: 'Payée' }
+    ],
+    abonnement: { ref: 'CTR-2026-008', plan: 'prestige', mode: 'annuel', debut: DEBUT_ABONNEMENT, fin: finEngagement(DEBUT_ABONNEMENT), used: 186 },
+    demandes: []
+  };
+}
+
+const GRILLE = [
+  { id: 'quotidien', t: 'Nettoyage quotidien', m: 'grille', u: 'heure', p: 32 },
+  { id: 'sanitaire', t: 'Entretien sanitaire', m: 'grille', u: 'heure', p: 34 },
+  { id: 'blanc', t: 'Remise à blanc', m: 'grille', u: 'chambre', p: 38 },
+  { id: 'rangements', t: 'Rangements', m: 'grille', u: 'heure', p: 30 },
+  { id: 'vitres', t: 'Nettoyage des vitres', m: 'grille', u: 'heure', p: 42 },
+  { id: 'textiles', t: 'Traitement des textiles', m: 'devis', u: 'heure' }
 ];
-
-const FACTURES_DEFAUT = [
-  {
-    id: "FAC-2026-104",
-    titre: `Abonnement Signature annuel — échéance du mois (mois ${moisEngagement(DEBUT_ABONNEMENT)}/12)`,
-    montant: 1700,
-    emis: dateDans(-3),
-    echeance: echeanceCGV(dateDans(-3)),
-    statut: "a_regler"
-  },
-  {
-    id: "FAC-2026-102",
-    titre: `Abonnement Signature annuel — échéance du mois (mois ${moisEngagement(DEBUT_ABONNEMENT) - 1}/12)`,
-    montant: 1700,
-    emis: dateDans(-33),
-    echeance: echeanceCGV(dateDans(-33)),
-    statut: "reglee"
-  },
-  {
-    id: "FAC-2026-097",
-    titre: "Remise en état après événement — salle de bal",
-    montant: 1180,
-    emis: dateDans(-60),
-    echeance: echeanceCGV(dateDans(-60)),
-    statut: "a_regler"
-  }
-];
-
-const RAPPORTS_DEFAUT = [
-  {
-    id: "RAP-2026-089",
-    titre: "Audit qualité mensuel — chambres & suites",
-    score: "98,5 %",
-    emis: dateDans(-6),
-    resume: "Contrôle effectué sur 24 chambres et 3 suites. Dressage du linge, désinfection des sanitaires et dépoussiérage conformes aux standards.",
-    statut: "non_lu"
-  },
-  {
-    id: "RAP-2026-074",
-    titre: "Rapport de remise à blanc — Suite Royale",
-    score: "99,2 %",
-    emis: dateDans(-30),
-    resume: "Intervention complète après départ : lustrage des marbres, traitement vapeur des rideaux et contrôle qualité certifié.",
-    statut: "lu"
-  }
-];
-
-/* Abonnement du client : mois = annuel (engagement 12 mois), mensuel = sans engagement */
-const FORMULES = {
-  Essentiel: { mois: 890, mensuel: 990, heures: 30, resume: "Parties communes, couloirs et sanitaires, contrôle qualité mensuel." },
-  Signature: { mois: 1700, mensuel: 1890, heures: 60, resume: "Essentiel + remises à blanc après départ, textiles délicats, interlocuteur dédié." },
-  Prestige: { mois: 2690, mensuel: 2990, heures: 90, resume: "Signature + vitrerie, astreinte urgence 24h/24 et reporting mensuel." }
+const INCLUS = {
+  essentiel: ['quotidien', 'sanitaire'],
+  signature: ['quotidien', 'sanitaire', 'blanc', 'rangements', 'textiles'],
+  prestige: ['quotidien', 'sanitaire', 'blanc', 'rangements', 'textiles', 'vitres']
 };
-const ABONNEMENT = { ref: "CTR-2026-008", formule: "Signature", mode: "annuel", debut: DEBUT_ABONNEMENT, fin: dateDans(302), heuresUtilisees: 130 };
-
-/* Couleur par statut : rouge = en retard, orange = en attente, vert = terminé/payé, bleu-gris = planifié/en cours */
-const STATUTS = {
-  en_retard: { label: 'En retard', ton: 'late' },
-  a_regler: { label: 'En attente', ton: 'wait' },
-  a_valider: { label: 'À valider', ton: 'wait' },
-  demandee: { label: 'En attente', ton: 'wait' },
-  non_lu: { label: 'Nouveau', ton: 'wait' },
-  planifiee: { label: 'Planifiée', ton: 'plan' },
-  en_cours: { label: 'En cours', ton: 'plan' },
-  reglee: { label: 'Payée', ton: 'ok' },
-  valide: { label: 'Accepté', ton: 'ok' },
-  terminee: { label: 'Terminée', ton: 'ok' },
-  lu: { label: 'Consulté', ton: 'off' },
-  expire: { label: 'Expiré', ton: 'off' },
-  annulee: { label: 'Annulée', ton: 'off' }
+/* mois = tarif mensuel avec engagement 12 mois, mensuel = sans engagement, h = heures incluses par an */
+const PLANS = {
+  essentiel: { nom: 'Essentiel', mois: 890, mensuel: 990, h: 360, d: 'Parties communes, couloirs et sanitaires, contrôle qualité mensuel.' },
+  signature: { nom: 'Signature', mois: 1700, mensuel: 1890, h: 720, d: 'Essentiel + remises à blanc après départ, textiles délicats et interlocuteur dédié.' },
+  prestige: { nom: 'Prestige', mois: 2690, mensuel: 2990, h: 1080, d: 'Signature + vitrerie, astreinte urgence 24h/24 et reporting mensuel.' }
 };
-const ORDRE = { late: 0, wait: 1, plan: 2, ok: 3, off: 4 };
+const ONGLETS = { 'Aperçu': 'apercu', 'Prestations': 'prestations', 'Devis': 'devis', 'Contrats': 'contrats', 'Factures': 'factures', 'Rapports': 'rapports' };
 
-const euro = n => Number(n).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-const dateLongue = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ');
-const ton = statut => (STATUTS[statut] || { ton: 'off' }).ton;
-const parUrgence = (a, b) => ORDRE[ton(a.statut)] - ORDRE[ton(b.statut)];
-const badge = statut => {
-  const info = STATUTS[statut] || { label: statut, ton: 'off' };
-  return `<span class="statut st-${info.ton}">${info.label}</span>`;
-};
-const vide = texte => `<p class="vide">${texte}</p>`;
-const grille = cartes => `<div class="row row-cols-1 row-cols-md-2 g-3">${cartes.map(c => `<div class="col">${c}</div>`).join('')}</div>`;
+let donnees;
+const filtres = { presta: 'a-venir', fact: 'a-regler', rap: 'tous' };
+const nomUtilisateur = () => ((typeof lireDonneeSession === 'function') ? lireDonneeSession('jadeUserName') : localStorage.getItem('jadeUserName')) || 'Marie Laurent';
 
-function chargerListe(cle, defaut) {
-  const stock = localStorage.getItem(cle);
-  if (stock) {
-    try {
-      const donnees = JSON.parse(stock);
-      if (Array.isArray(donnees) && donnees.length > 0) {
-        return donnees;
-      }
-    } catch (e) {}
-  }
-  localStorage.setItem(cle, JSON.stringify(defaut));
-  return JSON.parse(JSON.stringify(defaut));
+function charger() {
+  try {
+    const stock = JSON.parse(localStorage.getItem(CLE_DONNEES));
+    if (stock && Array.isArray(stock.prestations)) return stock;
+  } catch (e) { /* données illisibles : on repart de la démo */ }
+  const demo = donneesDemo();
+  enregistrer(demo);
+  return demo;
 }
 
-function enregistrerListe(cle, liste) {
-  localStorage.setItem(cle, JSON.stringify(liste));
+function enregistrer(d = donnees) {
+  try { localStorage.setItem(CLE_DONNEES, JSON.stringify(d)); } catch (e) { /* stockage indisponible */ }
 }
 
-const chargerPrestations = () => chargerListe('jadeInterventionsV3', DONNEES_DEFAUT);
-const enregistrerPrestations = liste => enregistrerListe('jadeInterventionsV3', liste);
-
-/* Statut calculé : une facture non réglée après l'échéance passe en retard, un devis non validé expire */
-const chargerFactures = () => chargerListe('jadeClientFacturesV5', FACTURES_DEFAUT)
-  .map(f => ({ ...f, statut: f.statut === 'a_regler' && f.echeance < dateDans(0) ? 'en_retard' : f.statut }));
-const chargerDevis = () => chargerListe('jadeClientDevisV4', DEVIS_DEFAUT)
-  .map(d => ({ ...d, statut: d.statut === 'a_valider' && d.echeance < dateDans(0) ? 'expire' : d.statut }));
-const chargerRapports = () => chargerListe('jadeClientRapportsV3', RAPPORTS_DEFAUT);
-
-function majStatut(cle, defaut, id, statut) {
-  enregistrerListe(cle, chargerListe(cle, defaut).map(x => x.id === id ? { ...x, statut } : x));
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  verifierConnexion();
-  initialiserFiltres();
-  initialiserActions();
-  toutAfficher();
-  initialiserFormulaireDemande();
+const enAttente = () => ({
+  Devis: donnees.devis.filter(q => ECVues.devStatus(q) === 'À valider').length,
+  Rapports: donnees.rapports.filter(r => !r.lu).length,
+  Factures: donnees.factures.filter(f => f.s !== 'Payée').length
 });
 
-function verifierConnexion() {
-  const nom = (typeof lireDonneeSession === 'function') ? lireDonneeSession('jadeUserName') : localStorage.getItem('jadeUserName');
+const contexte = () => ({
+  data: donnees,
+  plans: PLANS,
+  grille: GRILLE,
+  inclus: id => !!(donnees.abonnement && (INCLUS[donnees.abonnement.plan] || []).includes(id)),
+  can: () => true,
+  canOrder: true,
+  isDir: true,
+  toast: afficherNotification,
+  filters: filtres,
+  pending: enAttente,
+  client: { nom: 'Hôtel Le Prestige', email: 'contact@hotel-prestige.fr', adresse: '12 rue de la Paix, 75002 Paris' }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  donnees = charger();
   const infoEl = document.getElementById('infoUtilisateur');
-  if (infoEl) infoEl.textContent = `Connecté · ${nom || 'Hôtel Le Prestige'} (Directeur)`;
+  if (infoEl) infoEl.textContent = `Connecté · ${nomUtilisateur()} (Directeur)`;
+  document.querySelector('.page-client').addEventListener('click', agir);
+  initialiserFormulaireDemande();
+  toutAfficher();
+});
+
+function toutAfficher() {
+  const c = contexte();
+  Object.values(ONGLETS).forEach(id => {
+    const vue = document.getElementById(`onglet-${id}`);
+    if (vue) vue.innerHTML = ECVues.views[id](c);
+  });
+  const n = enAttente();
+  [['badgeDevis', n.Devis], ['badgeFactures', n.Factures], ['badgeRapports', n.Rapports]].forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = v;
+    el.className = `badge-onglet${v ? '' : ' d-none'}`;
+  });
 }
 
 function ouvrirOnglet(nom) {
-  const bouton = document.getElementById(`btn-${nom}`);
+  const bouton = document.getElementById(`btn-${ONGLETS[nom] || nom}`);
   if (bouton) bootstrap.Tab.getOrCreateInstance(bouton).show();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* Un seul écouteur pour les boutons générés (ouvrir un onglet, valider, régler, lire) */
-function initialiserActions() {
-  document.querySelector('.page-client').addEventListener('click', e => {
-    const el = e.target.closest('[data-action]');
-    if (!el) return;
-    const [action, id] = el.dataset.action.split(':');
-    if (action === 'onglet') return ouvrirOnglet(id);
-    if (action === 'valider') {
-      majStatut('jadeClientDevisV4', DEVIS_DEFAUT, id, 'valide');
-      afficherNotification(`Le devis ${id} a été accepté.`);
-    } else if (action === 'regler') {
-      majStatut('jadeClientFacturesV5', FACTURES_DEFAUT, id, 'reglee');
-      afficherNotification(`La facture ${id} a été marquée comme réglée.`);
-    } else if (action === 'lire') {
-      majStatut('jadeClientRapportsV3', RAPPORTS_DEFAUT, id, 'lu');
-      afficherNotification(`Le rapport ${id} a été marqué comme consulté.`);
-    } else if (action === 'formule') {
-      afficherNotification(`Votre demande de changement vers la formule ${id} a été transmise.`);
-      return;
-    }
-    toutAfficher();
-  });
+function demande(type) {
+  donnees.demandes.unshift({ id: ++donnees.seq, type, date: dateDans(0), par: nomUtilisateur() });
+  enregistrer();
+  afficherNotification(`Votre demande de ${type} a été enregistrée.`);
+  toutAfficher();
 }
 
-function toutAfficher() {
-  afficherApercu();
-  afficherPrestations();
-  afficherDevis();
-  afficherContrats();
-  afficherFactures();
-  afficherRapports();
-}
-
-function carte({ ton: t = 'off', tag = '', titre, statut = '', prix = '', details = [], extra = '', note = '', actions = '' }) {
-  return `
-    <article class="carte-espace carte-client ton-${t}">
-      <div class="d-flex justify-content-between align-items-start gap-3 entete-carte">
-        <div class="flex-grow-1">
-          ${tag ? `<span class="client-nom">${tag}</span>` : ''}
-          <h3 class="titre-carte">${titre}</h3>
-        </div>
-        ${statut ? `<div class="flex-shrink-0">${badge(statut)}</div>` : ''}
-      </div>
-      ${prix ? `<p class="prix-client">${prix}</p>` : ''}
-      ${extra}
-      ${details.length ? `<div class="infos">${details.map(d => `<span>${d}</span>`).join('')}</div>` : ''}
-      ${note ? `<div class="note">${note}</div>` : ''}
-      ${actions ? `<div class="actions justify-content-end flex-wrap mt-3">${actions}</div>` : ''}
-    </article>`;
-}
-
-function carteIntervention(i) {
-  return carte({
-    ton: ton(i.status),
-    tag: dateLongue(i.date),
-    titre: i.service,
-    statut: i.status,
-    details: [
-      i.slot ? `<i class="bi bi-clock"></i> ${i.slot}` : '',
-      i.rooms ? `<i class="bi bi-door-open"></i> ${i.rooms}` : '',
-      i.agent ? `<i class="bi bi-person-check"></i> ${i.agent}` : ''
-    ].filter(Boolean)
-  });
-}
-
-function afficherApercu() {
-  const prestations = chargerPrestations();
-  const devis = chargerDevis(), factures = chargerFactures(), rapports = chargerRapports();
-  const nb = {
-    venir: prestations.filter(i => ['planifiee', 'en_cours'].includes(i.status)).length,
-    devis: devis.filter(d => d.statut === 'a_valider').length,
-    retard: factures.filter(f => f.statut === 'en_retard').length,
-    regler: factures.filter(f => f.statut === 'a_regler').length,
-    rapports: rapports.filter(r => r.statut === 'non_lu').length
-  };
-  const factOuvertes = nb.retard + nb.regler;
-
-  const kpi = [
-    [nb.venir, 'Interventions à venir', 'prestations'],
-    [nb.devis, 'Devis à valider', 'devis'],
-    [factOuvertes, 'Factures à régler', 'factures'],
-    [nb.rapports, 'Rapports non lus', 'rapports']
-  ];
-  document.getElementById('indicateurs').innerHTML = kpi.map(([n, libelle, onglet]) => `
-    <div class="col-6 col-lg-3">
-      <button type="button" class="carte-espace indicateur" data-action="onglet:${onglet}">
-        <div class="chiffre">${n}</div>
-        <div class="libelle">${libelle}</div>
-      </button>
-    </div>`).join('');
-
-  const f = FORMULES[ABONNEMENT.formule], annuel = ABONNEMENT.mode === 'annuel';
-  document.getElementById('resumeFormule').innerHTML = `
-    <h2 class="titre-carte">Votre formule</h2>
-    <p class="texte-carte">${annuel ? `Abonnement annuel, mois ${moisEngagement(ABONNEMENT.debut)}/12 de l'engagement` : 'Abonnement mensuel, sans engagement'}.</p>
-    <p class="prix-client">${ABONNEMENT.formule} · ${euro(annuel ? f.mois : f.mensuel)} <small>HT / mois</small></p>
-    <div class="barre mb-2"><span style="width:${Math.min(100, Math.round(ABONNEMENT.heuresUtilisees / (f.heures * 12) * 100))}%"></span></div>
-    <p class="texte-carte">${ABONNEMENT.heuresUtilisees} h utilisées sur ${f.heures * 12} h incluses par an.</p>
-    <button type="button" class="bouton-principal mt-2" data-action="onglet:contrats">Voir le contrat</button>`;
-
-  const prochaines = prestations.filter(i => ['en_cours', 'planifiee'].includes(i.status))
-    .sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
-  const jourCourt = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ');
-  document.getElementById('listeProchaines').innerHTML = prochaines.length
-    ? `<ul class="fil-interventions">${prochaines.map(i => `<li><strong>${i.service} — ${i.rooms}</strong><span>${jourCourt(i.date)}</span></li>`).join('')}</ul>`
-    : vide('Aucune intervention programmée pour le moment.');
-
-  const majBadge = (id, n, t) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = n;
-    el.className = `badge-onglet${n ? '' : ' d-none'}`;
-  };
-  majBadge('badgeDevis', nb.devis, 'wait');
-  majBadge('badgeFactures', factOuvertes, nb.retard ? 'late' : 'wait');
-  majBadge('badgeRapports', nb.rapports, 'wait');
-}
-
-let filtrePrestations = 'a_venir';
-function initialiserFiltres() {
-  document.getElementById('filtresPrestations').addEventListener('click', e => {
-    const btn = e.target.closest('[data-filtre]');
-    if (!btn) return;
-    filtrePrestations = btn.dataset.filtre;
-    btn.parentElement.querySelectorAll('.toggle-btn').forEach(b => b.classList.toggle('active', b === btn));
-    afficherPrestations();
-  });
-}
-
-function afficherPrestations() {
-  const groupes = { a_venir: ['demandee', 'planifiee'], en_cours: ['en_cours'], passees: ['terminee', 'annulee'] };
-  const liste = chargerPrestations().filter(i => groupes[filtrePrestations].includes(i.status))
-    .sort((a, b) => filtrePrestations === 'passees' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
-  document.getElementById('listeHistorique').innerHTML = liste.length
-    ? grille(liste.map(carteIntervention))
-    : vide('Aucune prestation dans cette catégorie.');
-}
-
-function afficherDevis() {
-  const liste = chargerDevis().sort(parUrgence);
-  document.getElementById('listeDevis').innerHTML = liste.length ? grille(liste.map(d => carte({
-    ton: ton(d.statut),
-    tag: `${d.id} · émis le ${dateLongue(d.emis)}`,
-    titre: d.titre,
-    statut: d.statut,
-    prix: `${euro(d.montant)} <small>${d.periode}</small>`,
-    details: [`<i class="bi bi-calendar3"></i> Valable jusqu'au ${dateLongue(d.echeance)}`],
-    note: d.resume,
-    actions: d.statut === 'a_valider' ? `<button type="button" class="bouton-principal" data-action="valider:${d.id}">Accepter le devis</button>` : ''
-  }))) : vide('Aucun devis pour le moment.');
-}
-
-function afficherContrats() {
-  const f = FORMULES[ABONNEMENT.formule];
-  const annuel = ABONNEMENT.mode === 'annuel';
-  const heuresAn = f.heures * 12;
-  const pct = Math.min(100, Math.round(ABONNEMENT.heuresUtilisees / heuresAn * 100));
-  document.getElementById('listeContrats').innerHTML = carte({
-    ton: 'ok',
-    tag: `${ABONNEMENT.ref} · ${annuel ? `abonnement annuel, mois ${moisEngagement(ABONNEMENT.debut)}/12 de l'engagement` : 'abonnement mensuel, sans engagement'}`,
-    titre: `Forfait ${ABONNEMENT.formule}`,
-    statut: 'valide',
-    prix: `${euro(annuel ? f.mois : f.mensuel)} <small>HT / mois${annuel ? ` · soit ${euro(f.mois * 12)} HT / an` : ''}</small>`,
-    extra: `<div class="barre mb-2"><span style="width:${pct}%"></span></div>`,
-    details: [
-      `${ABONNEMENT.heuresUtilisees} h utilisées sur ${heuresAn} h incluses par an`,
-      `<i class="bi bi-calendar3"></i> Du ${dateLongue(ABONNEMENT.debut)} au ${dateLongue(ABONNEMENT.fin)}, reconduit automatiquement (préavis de 3 mois)`
-    ],
-    note: f.resume
-  }).replace('>Accepté<', '>Actif<');
-
-  document.getElementById('listeFormules').innerHTML = Object.entries(FORMULES).map(([nom, x]) => `
-    <div class="col-md-4">
-      <div class="carte-espace h-100 formule${nom === ABONNEMENT.formule ? ' actuelle' : ''}">
-        <span class="client-nom">${nom === ABONNEMENT.formule ? 'Votre formule' : `${x.heures} h incluses / mois`}</span>
-        <h3 class="titre-carte">${nom}</h3>
-        <p class="prix-client mb-0">${euro(x.mois)} <small>HT / mois en annuel</small></p>
-        <p class="texte-carte mt-1">ou ${euro(x.mensuel)} HT / mois sans engagement</p>
-        <p class="texte-carte">${x.resume}</p>
-        ${nom === ABONNEMENT.formule ? '' : `<button type="button" class="bouton-secondaire mt-2" data-action="formule:${nom}">Demander ce changement</button>`}
-      </div>
-    </div>`).join('');
-}
-
-function afficherFactures() {
-  const liste = chargerFactures().sort(parUrgence);
-  const ouvertes = liste.filter(f => f.statut !== 'reglee');
-  const retard = ouvertes.filter(f => f.statut === 'en_retard');
-  const total = ouvertes.reduce((s, f) => s + f.montant, 0);
-  const t = retard.length ? 'late' : (ouvertes.length ? 'wait' : 'ok');
-  document.getElementById('resteARegler').innerHTML = `
-    <div class="reste-a-regler al-${t}">
-      <div>
-        <span class="label-reste">${total ? 'Montant restant à régler' : 'Situation'}</span>
-        <strong>${total ? euro(total) + ' HT' : 'Tout est réglé'}</strong>
-      </div>
-      ${total ? `<span class="info-reste">${retard.length ? `${retard.length} facture${retard.length > 1 ? 's' : ''} en retard` : `${ouvertes.length} facture${ouvertes.length > 1 ? 's' : ''} en attente`}</span>` : ''}
-    </div>`;
-  document.getElementById('listeFactures').innerHTML = liste.length ? grille(liste.map(f => carte({
-    ton: ton(f.statut),
-    tag: f.id,
-    titre: f.titre,
-    statut: f.statut,
-    prix: `${euro(f.montant)} <small>HT</small>`,
-    details: [`<i class="bi bi-calendar3"></i> Émise le ${dateLongue(f.emis)} · échéance le ${dateLongue(f.echeance)}`],
-    actions: f.statut === 'reglee' ? '' : `<button type="button" class="bouton-principal" data-action="regler:${f.id}">Régler la facture</button>`
-  }))) : vide('Aucune facture pour le moment.');
-}
-
-function afficherRapports() {
-  const liste = chargerRapports().sort(parUrgence);
-  document.getElementById('listeRapports').innerHTML = liste.length ? grille(liste.map(r => carte({
-    ton: ton(r.statut),
-    tag: `${r.id} · ${dateLongue(r.emis)}`,
-    titre: r.titre,
-    statut: r.statut,
-    prix: `${r.score} <small>indice de conformité</small>`,
-    note: r.resume,
-    actions: r.statut === 'non_lu' ? `<button type="button" class="bouton-secondaire" data-action="lire:${r.id}">Marquer comme consulté</button>` : ''
-  }))) : vide('Aucun rapport pour le moment.');
+function agir(e) {
+  const el = e.target.closest('[data-a]');
+  if (!el) return;
+  const [k, ...reste] = el.dataset.a.split(':');
+  const v = reste.join(':');
+  if (k === 'tab') return ouvrirOnglet(v);
+  if (k === 'pf') filtres.presta = v;
+  else if (k === 'ff') filtres.fact = v;
+  else if (k === 'rf') filtres.rap = v;
+  else if (k === 'pdf') {
+    const [type, id, mode] = v.split(':');
+    if (!ECVues.openPdf(type, id, mode, contexte()) || type !== 'rapport') return;
+    const r = donnees.rapports.find(x => String(x.id) === id);
+    if (!r || r.lu) return;
+    r.lu = true;
+    enregistrer();
+  } else if (k === 'ok' || k === 'no') {
+    const q = donnees.devis.find(x => String(x.id) === v);
+    if (!q || ECVues.devStatus(q) !== 'À valider') return;
+    if (k === 'ok' && !window.confirm(`Accepter le devis ${q.r} de ${q.p.toLocaleString('fr-FR')} € HT ?`)) return;
+    q.s = k === 'ok' ? 'Accepté' : 'Refusé';
+    if (k === 'ok') donnees.prestations.push({ id: ++donnees.seq, t: q.t, d: '', h: 'À confirmer', z: q.z, s: 'Demandée', price: q.p, a: 'À affecter' });
+    enregistrer();
+    afficherNotification(k === 'ok' ? 'Devis accepté : la prestation est ajoutée au planning.' : 'Devis refusé.');
+  } else if (k === 'cancel') {
+    const p = donnees.prestations.find(x => String(x.id) === v);
+    if (!p || !['Planifiée', 'Demandée'].includes(p.s)) return;
+    if (!window.confirm(`Annuler cette prestation (${p.t}) ?`)) return;
+    p.s = 'Annulée';
+    if (p.hrs && donnees.abonnement) donnees.abonnement.used = Math.max(0, donnees.abonnement.used - p.hrs);
+    enregistrer();
+    afficherNotification('Prestation annulée.');
+  } else if (k === 'req') return demande(v);
+  else if (k === 'formule') return demande('changement vers la formule ' + PLANS[v].nom);
+  else return;
+  toutAfficher();
 }
 
 function initialiserFormulaireDemande() {
@@ -499,42 +202,32 @@ function initialiserFormulaireDemande() {
 
   const dateInput = document.getElementById('demandeDate');
   if (dateInput) {
-    const aujourdhui = dateDans(0);
-    dateInput.value = aujourdhui;
-    dateInput.min = aujourdhui;
+    dateInput.value = dateDans(0);
+    dateInput.min = dateDans(0);
   }
 
   formulaire.addEventListener('submit', (e) => {
     e.preventDefault();
-    const service = document.getElementById('demandePrestation').value;
-    const date = document.getElementById('demandeDate').value;
-    const slot = document.getElementById('demandeCreneau').value;
-    const rooms = document.getElementById('demandeZones').value;
-    const notes = document.getElementById('demandeNotes')?.value || '';
+    donnees.prestations.push({
+      id: ++donnees.seq,
+      t: document.getElementById('demandePrestation').value,
+      d: document.getElementById('demandeDate').value,
+      h: document.getElementById('demandeCreneau').value,
+      z: document.getElementById('demandeZones').value.trim(),
+      n: document.getElementById('demandeNotes')?.value.trim() || '',
+      s: 'Demandée',
+      a: 'À affecter'
+    });
+    enregistrer();
 
-    const nouvelleIntervention = {
-      id: Date.now(),
-      client: "Hôtel Le Prestige",
-      service,
-      date,
-      slot,
-      rooms,
-      notes,
-      agent: "Non assigné",
-      status: "demandee"
-    };
-
-    const liste = chargerPrestations();
-    liste.unshift(nouvelleIntervention);
-    enregistrerPrestations(liste);
-
-    const modalEl = document.getElementById('modalDemande');
-    const modal = bootstrap.Modal.getInstance(modalEl);
+    const modal = bootstrap.Modal.getInstance(document.getElementById('modalDemande'));
     if (modal) modal.hide();
 
+    filtres.presta = 'a-venir';
     toutAfficher();
-
+    ouvrirOnglet('Prestations');
     formulaire.reset();
+    if (dateInput) dateInput.value = dateDans(0);
     afficherNotification("Votre demande d'intervention a été transmise.");
   });
 }
